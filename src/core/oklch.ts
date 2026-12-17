@@ -11,7 +11,8 @@ export interface Oklch {
   h: number;
 }
 
-export type Variation = "none" | "value" | "saturation" | "hue";
+export const VARIATIONS = ["none", "value", "saturation", "hue"] as const;
+export type Variation = (typeof VARIATIONS)[number];
 
 export function toOklch(hex: string): Oklch {
   const [r, g, b] = linear(hex);
