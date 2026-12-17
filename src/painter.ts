@@ -77,7 +77,7 @@ export class Painter {
 }
 
 /** The theme's own backgrounds. Read with Plumage's classes off, so its colours are never mistaken for the theme's. */
-function readTheme(doc: Document): Theme {
+export function readTheme(doc: Document): Theme {
   const dark = doc.body.hasClass("theme-dark");
   return {
     surface: readColor(doc, "--background-secondary") ?? (dark ? "#282828" : "#f6f6f6"),
