@@ -1,17 +1,17 @@
 import { Plugin } from "obsidian";
 import { inkFor, mix, parseHex, toHex } from "./core/colour";
+import { randomColor } from "./core/random";
+import { readSettings, type Settings } from "./core/settings";
 
-// Trial of the Frame look (PLU-2). The colour comes from data.json so it can be changed without a settings page.
-const FALLBACK = "#7448e0";
 const CLASS = "plumage-frame";
 const PROPS = ["--plumage-color", "--plumage-ink", "--plumage-color-dim", "--plumage-ink-dim"];
 
 export default class PlumagePlugin extends Plugin {
-  private color = FALLBACK;
+  settings: Settings = readSettings(null);
   private docs = new Set<Document>();
 
   async onload() {
-    await this.load_();
+    this.settings = readSettings(await this.loadData());
     this.app.workspace.onLayoutReady(() => {
       this.docs.add(this.app.workspace.containerEl.doc);
       this.app.workspace.iterateAllLeaves((leaf) => void this.docs.add(leaf.view.containerEl.doc));
@@ -27,14 +27,23 @@ export default class PlumagePlugin extends Plugin {
   }
 
   async onExternalSettingsChange() {
-    await this.load_();
+    this.settings = readSettings(await this.loadData());
     this.paintAll();
   }
 
-  private async load_() {
-    const data: unknown = await this.loadData();
-    const color = data && typeof data === "object" && "color" in data ? data.color : null;
-    this.color = (typeof color === "string" && parseHex(color)) || FALLBACK;
+  /** Gives the vault a colour from a typed or picked hex value. Returns false, changing nothing, if it is not one. */
+  async setColor(value: string): Promise<boolean> {
+    const color = parseHex(value);
+    if (!color) return false;
+    this.settings.color = color;
+    this.paintAll();
+    await this.saveData(this.settings);
+    return true;
+  }
+
+  async setRandomColor() {
+    const { color: current, favourites, randomFrom: source } = this.settings;
+    await this.setColor(randomColor({ source, favourites, current }));
   }
 
   private paintAll() {
@@ -42,10 +51,12 @@ export default class PlumagePlugin extends Plugin {
   }
 
   private paint(doc: Document) {
-    const dim = mix(this.color, this.themeSurface(doc), 0.6);
+    const { color } = this.settings;
+    if (!color) return this.clear(doc);
+    const dim = mix(color, this.themeSurface(doc), 0.6);
     doc.body.setCssProps({
-      "--plumage-color": this.color,
-      "--plumage-ink": inkFor(this.color),
+      "--plumage-color": color,
+      "--plumage-ink": inkFor(color),
       "--plumage-color-dim": dim,
       "--plumage-ink-dim": inkFor(dim),
     });

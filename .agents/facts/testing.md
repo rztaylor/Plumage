@@ -2,5 +2,5 @@
 
 - Default validation: `npm test`, `npm run build`, `node scripts/obsidian-lint.mjs` (installs its tools in a temporary folder).
 - Unit tests in `test/*.test.ts` cover `src/core/` only.
-- Effects are checked by hand in Obsidian: light and dark, window focused and unfocused, sidebars open and collapsed, a popout window. No test vault exists yet.
+- Effects are checked by hand in Obsidian: light and dark, window focused and unfocused, sidebars open and collapsed, a popout window. Use `test-vault/`, which has the plugin linked in; run `npm run build` first. Other projects also have a vault called `test-vault`, so target this one by its ID, not its name, with the `obsidian` command.
 - CI: `.github/workflows/ci.yml` runs the default validation.

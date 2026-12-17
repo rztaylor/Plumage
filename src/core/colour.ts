@@ -15,12 +15,17 @@ export function toHex(rgb: number[]): string {
   return "#" + rgb.map((v) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, "0")).join("");
 }
 
-/** WCAG relative luminance, 0 to 1. */
-export function luminance(hex: string): number {
-  const [r, g, b] = channels(hex).map((v) => {
+/** Red, green and blue from 0 to 1, with sRGB's gamma curve removed. */
+export function linear(hex: string): number[] {
+  return channels(hex).map((v) => {
     const x = v / 255;
     return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
   });
+}
+
+/** WCAG relative luminance, 0 to 1. */
+export function luminance(hex: string): number {
+  const [r, g, b] = linear(hex);
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
