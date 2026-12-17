@@ -34,7 +34,7 @@ jobs:
       - name: Obsidian lint
         run: node scripts/obsidian-lint.mjs
       # A signed record that these files were built by this workflow from this commit.
-      # The community directory checks it; verify with `gh attestation verify <file> --repo <owner>/<repo>`.
+      # The community directory checks it; verify with `gh attestation verify <file> --repo rztaylor/Plumage`.
       - name: Attest release files
         uses: actions/attest@v4
         with:

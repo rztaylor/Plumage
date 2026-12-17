@@ -13,7 +13,7 @@ Read `.agents/facts/*.md` before changing structure, docs, release or workflow.
 
 ## Rules
 
-- Work on a feature branch and open a pull request once the repository has a remote.
+- Each ticket gets its own branch and pull request: commit, push, open the pull request, and record it on the ticket. The user merges.
 - Pure logic lives in `src/core/` with tests in `test/`.
 - Never write to the user's notes, theme or Appearance settings. Turning Plumage off leaves the vault as it was.
 - Text on a coloured surface must stay readable in light and dark.
