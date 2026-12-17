@@ -51,6 +51,14 @@ export type LookName = keyof typeof LOOKS;
 /** "custom" is the user's own mix, kept beside the look's name. */
 export type Look = LookName | "custom";
 
+export const LOOK_NAMES: Record<Look, string> = {
+  ribbon: "Ribbon",
+  halo: "Halo",
+  frame: "Frame",
+  full: "Full plumage",
+  custom: "Custom",
+};
+
 /** Element choices from saved data. A damaged one falls back to Frame's. */
 export function readElements(data: unknown): Elements {
   const saved: Record<string, unknown> = data && typeof data === "object" ? { ...data } : {};

@@ -75,6 +75,10 @@ Settings are stored in the vault's `data.json`. Favourites are therefore per vau
 
 Choose colour, random colour, lighten, darken, copy colour, save colour to favourites, change look, turn colours on or off. No default hotkeys.
 
+- Choose colour searches favourites and presets by name, and takes a typed hex colour.
+- Lighten and darken move one small step and stop before white and black.
+- A command that would do nothing is not offered: without a colour, only choose and random; with colours off, not change look.
+
 ## Behaviour
 
 - Works in light and dark, and follows a theme change without a reload.

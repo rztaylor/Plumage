@@ -1,0 +1,15 @@
+# Commands
+
+Open Obsidian's command palette and type "Plumage". None has a hotkey until you set one in Obsidian's **Hotkeys** settings.
+
+| Command | What it does |
+|---|---|
+| Choose colour | Searches your favourites and the presets by name. You can also type a hex colour, such as `#0f9d8a`. |
+| Use a random colour | Picks one from the source chosen in settings |
+| Make colour lighter, Make colour darker | Moves one small step. Run it again to go further. |
+| Copy colour | Copies the hex colour, so you can paste it elsewhere |
+| Save colour to favourites | Keeps the colour in this vault's favourites |
+| Change look | Switches between Ribbon, Halo, Frame, Full plumage and your own mix |
+| Turn colours on or off | Shows the plain theme, and brings your colour back |
+
+A command that would do nothing is left out. With no colour yet, you see only the first two.
