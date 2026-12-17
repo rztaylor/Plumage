@@ -5,4 +5,4 @@
 - Any private Obsidian or Electron lookup goes in one guarded adapter file, `src/obsidian.ts`, when first needed.
 - Boundary documents: `BOUNDARY.md` per `src/` subfolder, `<name>.boundary.md` for standalone files. Exempt: `scripts/`, `test/`.
 - Storage: Obsidian's `data.json`, which is per vault and travels with the vault if plugin settings are synced.
-- Styling: CSS classes and properties use the `plumage-` prefix. Prefer overriding Obsidian's CSS variables to targeting its elements.
+- Styling: CSS classes and properties use the `plumage-` prefix. Paint Obsidian's title bar, ribbon and status bar directly, setting background and text in the same rule; see "Surfaces are painted directly" in `docs/dev/decisions.md`.

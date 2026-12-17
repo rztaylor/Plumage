@@ -1,1 +1,5 @@
-{"theme":"obsidian"}
+{
+  "theme": "obsidian",
+  "showRibbon": true,
+  "cssTheme": ""
+}

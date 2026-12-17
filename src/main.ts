@@ -4,7 +4,7 @@ import { inkFor, mix, parseHex, toHex } from "./core/colour";
 // Trial of the Frame look (PLU-2). The colour comes from data.json so it can be changed without a settings page.
 const FALLBACK = "#7448e0";
 const CLASS = "plumage-frame";
-const PROPS = ["--plumage-color", "--plumage-ink", "--plumage-color-dim", "--plumage-ink-dim", "--plumage-initial"];
+const PROPS = ["--plumage-color", "--plumage-ink", "--plumage-color-dim", "--plumage-ink-dim"];
 
 export default class PlumagePlugin extends Plugin {
   private color = FALLBACK;
@@ -48,7 +48,6 @@ export default class PlumagePlugin extends Plugin {
       "--plumage-ink": inkFor(this.color),
       "--plumage-color-dim": dim,
       "--plumage-ink-dim": inkFor(dim),
-      "--plumage-initial": JSON.stringify([...this.app.vault.getName()][0]?.toUpperCase() ?? ""),
     });
     doc.body.addClass(CLASS);
   }
@@ -60,8 +59,11 @@ export default class PlumagePlugin extends Plugin {
 
   /** The theme's own sidebar colour, which the unfocused window fades towards. */
   private themeSurface(doc: Document): string {
-    const probe = doc.body.createDiv({ cls: "plumage-probe" });
-    const rgb = /^rgba?\((\d+), (\d+), (\d+)/.exec(getComputedStyle(probe).backgroundColor);
+    // Read from the theme, not through a class: Obsidian may load styles.css after the plugin starts.
+    const surface = getComputedStyle(doc.body).getPropertyValue("--background-secondary");
+    const probe = doc.body.createDiv();
+    probe.setCssProps({ "background-color": surface });
+    const rgb = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(getComputedStyle(probe).backgroundColor);
     probe.remove();
     if (rgb) return toHex(rgb.slice(1, 4).map(Number));
     return doc.body.hasClass("theme-dark") ? "#282828" : "#f6f6f6";

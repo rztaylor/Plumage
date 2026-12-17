@@ -1,27 +1,11 @@
-/* Plumage. Every class and custom property starts with "plumage-". */
-
-.plumage-probe {
-  position: absolute;
-  visibility: hidden;
-  background-color: var(--background-secondary);
-}
+/* Plumage. Every class and custom property starts with "plumage-".
+   Surfaces are painted directly, not through Obsidian's variables: themes such as Minimal and Composure
+   set those variables on inner elements, which would leave our text colour on their background.
+   The repeated class outranks theme rules without using !important. */
 
 body.plumage-frame {
   --plumage-now: var(--plumage-color-dim);
   --plumage-ink-now: var(--plumage-ink-dim);
-  /* The theme's own values, for the active tab, which keeps the note's background. */
-  --plumage-theme-icon: var(--icon-color);
-  --plumage-theme-icon-hover: var(--icon-color-hover);
-  --plumage-theme-tab-text: var(--tab-text-color-focused-active-current);
-  --titlebar-background: var(--plumage-now);
-  --titlebar-background-focused: var(--plumage-now);
-  --titlebar-text-color: var(--plumage-ink-now);
-  --titlebar-text-color-focused: var(--plumage-ink-now);
-  --ribbon-background: var(--plumage-now);
-  --ribbon-background-collapsed: var(--plumage-now);
-  --status-bar-background: var(--plumage-now);
-  --status-bar-text-color: var(--plumage-ink-now);
-  --status-bar-border-color: transparent;
 }
 
 body.plumage-frame.is-focused {
@@ -29,12 +13,22 @@ body.plumage-frame.is-focused {
   --plumage-ink-now: var(--plumage-ink);
 }
 
-/* Text and icons on the coloured surfaces. */
-.plumage-frame .workspace-tabs.mod-top > .workspace-tab-header-container,
-.plumage-frame .sidebar-toggle-button,
-.plumage-frame .workspace-ribbon.mod-left,
-.plumage-frame .titlebar,
-.plumage-frame .status-bar {
+/* The theme's own values, kept for the active tab, which keeps the note's background. */
+.plumage-frame .workspace-tabs.mod-top {
+  --plumage-theme-icon: var(--icon-color);
+  --plumage-theme-icon-hover: var(--icon-color-hover);
+  --plumage-theme-tab-text: var(--tab-text-color-focused-active-current);
+}
+
+/* Title bar, ribbon and status bar: background, text and icons together. */
+.plumage-frame.plumage-frame.plumage-frame .workspace-tabs.mod-top > .workspace-tab-header-container,
+.plumage-frame.plumage-frame.plumage-frame .workspace-ribbon.mod-primary,
+.plumage-frame.plumage-frame.plumage-frame .workspace-ribbon.mod-primary::before,
+.plumage-frame.plumage-frame.plumage-frame .titlebar-button-container.mod-right,
+.plumage-frame.plumage-frame.plumage-frame .workspace-tabs.mod-top .sidebar-toggle-button.mod-right,
+.plumage-frame.plumage-frame.plumage-frame .status-bar {
+  background-color: var(--plumage-now);
+  color: var(--plumage-ink-now);
   --icon-color: var(--plumage-ink-now);
   --icon-color-hover: var(--plumage-ink-now);
   --icon-color-active: var(--plumage-ink-now);
@@ -46,10 +40,12 @@ body.plumage-frame.is-focused {
   --tab-text-color-focused-active: var(--plumage-ink-now);
   --tab-text-color-focused-active-current: var(--plumage-ink-now);
   --tab-divider-color: color-mix(in srgb, var(--plumage-ink-now) 35%, transparent);
+  --status-bar-text-color: var(--plumage-ink-now);
+  --status-bar-border-color: transparent;
   --background-modifier-hover: color-mix(in srgb, var(--plumage-ink-now) 15%, transparent);
 }
 
-.plumage-frame .mod-root .workspace-tabs.mod-top > .workspace-tab-header-container .workspace-tab-header.is-active {
+.plumage-frame.plumage-frame.plumage-frame .mod-root .workspace-tabs.mod-top > .workspace-tab-header-container .workspace-tab-header.is-active {
   --icon-color: var(--plumage-theme-icon);
   --icon-color-hover: var(--plumage-theme-icon-hover);
   --tab-text-color-active: var(--plumage-theme-tab-text);
@@ -57,21 +53,27 @@ body.plumage-frame.is-focused {
   --tab-text-color-focused-active-current: var(--plumage-theme-tab-text);
 }
 
-.plumage-frame .status-bar-item.mod-clickable:hover {
+/* Obsidian's translucent window makes these surfaces see-through with !important, which would lose the colour
+   and leave our text on whatever is behind the window. */
+.plumage-frame.plumage-frame.plumage-frame.is-translucent .workspace-tabs.mod-top > .workspace-tab-header-container,
+.plumage-frame.plumage-frame.plumage-frame.is-translucent .workspace-tabs.mod-top .sidebar-toggle-button.mod-right,
+.plumage-frame.plumage-frame.plumage-frame.is-translucent .workspace-ribbon.mod-primary,
+.plumage-frame.plumage-frame.plumage-frame.is-translucent .workspace-ribbon.mod-primary::before {
+  background-color: var(--plumage-now) !important;
+}
+
+/* Includes Obsidian's red "sync off" icon, which is hard to see on a coloured bar. */
+.plumage-frame.plumage-frame.plumage-frame .status-bar .status-bar-item-icon,
+.plumage-frame.plumage-frame.plumage-frame .status-bar .status-bar-item:hover {
   color: var(--plumage-ink-now);
 }
 
 /* Vault badge. */
 .plumage-frame .workspace-drawer-vault-switcher::before {
-  content: var(--plumage-initial);
+  content: "";
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 14px;
+  height: 14px;
   border-radius: var(--radius-s);
   background-color: var(--plumage-now);
-  color: var(--plumage-ink-now);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 20px;
-  text-align: center;
 }

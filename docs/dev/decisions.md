@@ -2,6 +2,18 @@
 
 Product and design decisions, newest first. Each records what was decided, why, and what it rules out.
 
+## 2026-12-17: Surfaces are painted directly, not through Obsidian's variables (PLU-2)
+
+- Decision: Plumage sets the background and text of the title bar, ribbon and status bar on those elements, with selectors strong enough to beat a theme. `!important` is used only where Obsidian uses it, for translucent windows.
+- Why: in the trial, overriding variables failed on two of three themes. Minimal and Composure set the same variables on inner elements, so our text colour landed on their background (1.2:1 in Composure light). Painted directly, all three themes and the default passed in light and dark.
+- Cost: the selectors depend on Obsidian's class names, so check them after major Obsidian updates.
+
+## 2026-12-17: The vault badge has no letter (PLU-2)
+
+- Decision: the badge is a plain square of the vault's colour. The mockups that show a letter are superseded on this point.
+- Why: the user did not want it. The full vault name is right beside the badge.
+- Rules out: the first-letter badge.
+
 ## 2026-12-17: The README and directory listing name VS Code's Peacock as the inspiration (PLU-11)
 
 - Decision: the README and the community plugin description both say Plumage is inspired by the Peacock extension for VS Code, using the words "Peacock" and "VS Code".
