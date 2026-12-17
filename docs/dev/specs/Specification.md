@@ -65,6 +65,8 @@ Obsidian installs plugins per vault, so Plumage can only colour vaults where it 
 4. **Adjustments:** variation (only while a sidebar is coloured), dim when not focused.
 5. **New vaults:** what to do without a colour.
 
+The colour selector has a visual area, HSV sliders, and RGB, HSV and hex fields that stay in step. The window shows the colour at once; only Done saves it, and closing it any other way goes back.
+
 A look whose coloured parts are all hidden says so under the looks, as does one that colours a hidden ribbon.
 
 Changes apply at once. Settings are searchable in Obsidian's settings search.
@@ -73,11 +75,11 @@ Settings are stored in the vault's `data.json`. Favourites are therefore per vau
 
 ## Commands
 
-Choose colour, random colour, lighten, darken, copy colour, save colour to favourites, change look, turn colours on or off. No default hotkeys.
+Choose colour, open colour selector, random colour, lighten, darken, copy colour, save colour to favourites, change look, turn colours on or off. No default hotkeys.
 
 - Choose colour searches favourites and presets by name, and takes a typed hex colour.
 - Lighten and darken move one small step and stop before white and black.
-- A command that would do nothing is not offered: without a colour, only choose and random; with colours off, not change look.
+- A command that would do nothing is not offered: without a colour, only choose, the selector and random; with colours off, not change look.
 
 ## Behaviour
 

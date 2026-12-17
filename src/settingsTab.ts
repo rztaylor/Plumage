@@ -65,7 +65,7 @@ export class PlumageSettingTab extends PluginSettingTab {
           this.row({ name: "Colour this vault", desc: "Turning this off keeps your colour for later.", aliases: ["on", "off", "enable", "disable"] }, (setting) =>
             this.drawToggle(setting, () => this.plugin.settings.on, (on) => this.plugin.update({ on })),
           ),
-          this.row({ name: "Vault colour", aliases: ["hex", "color", "picker", "random"] }, (setting) => this.drawColour(setting)),
+          this.row({ name: "Vault colour", aliases: ["hex", "rgb", "hsv", "color", "picker", "selector", "eyedropper", "random"] }, (setting) => this.drawColour(setting)),
           this.row({ name: "Presets", aliases: PRESETS.map((preset) => preset.name) }, (setting) => this.drawPresets(setting)),
           this.row({ name: "Favourites", aliases: ["favorites", "saved colours"] }, (setting) => this.drawFavourites(setting)),
           this.row({ name: "Random colours come from", aliases: ["shuffle"] }, (setting) =>
@@ -179,17 +179,8 @@ export class PlumageSettingTab extends PluginSettingTab {
         setting.setDesc("That is not a hex colour, so nothing has changed. Use six digits, like #0f9d8a.");
       });
     });
-    let pick: (color: string) => void = () => {};
-    setting.addColorPicker((picker) => {
-      let quiet = false;
-      picker.onChange((value) => void (quiet || plugin.setColor(value)));
-      pick = (color) => {
-        if (picker.getValue() === color) return;
-        quiet = true;
-        picker.setValue(color);
-        quiet = false;
-      };
-    });
+    const pick = setting.controlEl.createEl("button", { cls: "plumage-pick", attr: { "aria-label": "Open the colour selector" } });
+    pick.addEventListener("click", () => plugin.openSelector());
     setting.addButton((button) => button.setButtonText("Random").onClick(() => plugin.setRandomColor()));
     let star: (saved: boolean, disabled: boolean) => void = () => {};
     setting.addExtraButton((button) => {
@@ -208,7 +199,7 @@ export class PlumageSettingTab extends PluginSettingTab {
       const { color, favourites } = plugin.settings;
       refuse(false);
       hex.value = color ?? "";
-      if (color) pick(color);
+      pick.setCssProps({ "--plumage-swatch": color ?? "transparent" });
       star(color !== null && favourites.includes(color), color === null);
       setting.setDesc(color ? (presetName(color) ?? "Your own colour") : "None yet. Pick one, or press random.");
     };

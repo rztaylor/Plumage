@@ -26,6 +26,7 @@ export function addCommands(plugin: PlumagePlugin) {
   };
 
   plugin.addCommand({ id: "choose-colour", name: "Choose colour", callback: () => new ColourPicker(plugin).open() });
+  plugin.addCommand({ id: "open-selector", name: "Open colour selector", callback: () => plugin.openSelector() });
   plugin.addCommand({ id: "random-colour", name: "Use a random colour", callback: () => void plugin.setRandomColor() });
   withColour("lighten", "Make colour lighter", (color) => step(color, "lighter"));
   withColour("darken", "Make colour darker", (color) => step(color, "darker"));

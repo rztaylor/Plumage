@@ -2,6 +2,14 @@
 
 Product and design decisions, newest first. Each records what was decided, why, and what it rules out.
 
+## 2026-12-17: Plumage has its own colour selector (PLU-13)
+
+- Decision: build a small selector with RGB, HSV and hex instead of using Obsidian's `ColorComponent`. No library.
+- Why: Obsidian's picker is Chromium's popup for `<input type="color">`. Seen on macOS, it offers a visual area, RGB, HSL, hex and an eyedropper, but no HSV. It reports each change as it happens, so going back to the old colour would need our own handling. In one test, only opening it changed `#0f9d8a` to `#0ea08c`.
+- Windows and Linux: Chromium's source (`color_picker.js`) has the same three formats. Not seen running there.
+- Kept: the eyedropper, through the browser's `EyeDropper`, where there is one.
+- Why no library: the conversions are about 30 lines, and a library would still need styling to match Obsidian.
+
 ## 2026-12-17: Colours vary only while a sidebar is coloured (PLU-4)
 
 - Decision: the ribbon, status bar and sidebars take a varied shade only when at least one sidebar is coloured. Before, the specification said Full plumage and Custom always varied.
