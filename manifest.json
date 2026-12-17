@@ -1,0 +1,9 @@
+{
+  "id": "plumage",
+  "name": "Plumage",
+  "version": "0.1.0",
+  "minAppVersion": "1.13.0",
+  "description": "Give each vault its own colour, so you can tell your windows apart even when they share a theme.",
+  "author": "rztaylor",
+  "isDesktopOnly": true
+}
