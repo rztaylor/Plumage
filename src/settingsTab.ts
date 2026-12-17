@@ -1,13 +1,14 @@
-import { type App, PluginSettingTab, type Setting, type SettingDefinitionItem, type SettingDefinitionRender, setTooltip } from "obsidian";
+import { type App, PluginSettingTab, type Setting, type SettingDefinitionItem, type SettingDefinitionRender } from "obsidian";
 import { inkFor } from "./core/colour";
 import { CHOICES, LOOKS, showing, type ElementName, type Elements, type Look, type LookName } from "./core/looks";
 import type { Variation } from "./core/oklch";
 import { presetName, PRESETS } from "./core/presets";
 import type { RandomSource } from "./core/random";
-import { elementsOf, withFavourite, withoutFavourite } from "./core/settings";
+import { elementsOf, type NewVault, withFavourite, withoutFavourite } from "./core/settings";
 import { shadesFor } from "./core/shades";
 import type PlumagePlugin from "./main";
 import { readTheme } from "./painter";
+import { addSwatch } from "./swatch";
 
 /** Shows what the looks do before the vault has a colour. */
 const EXAMPLE = "#0f9d8a";
@@ -30,6 +31,7 @@ const PARTS: Record<ElementName, { name: string; desc?: string; aliases?: string
 const CHOICE_NAMES = { off: "Off", tint: "Tint", solid: "Solid", line: "Line", glow: "Line with glow", badge: "Badge" } as const;
 const VARIATION_NAMES: Record<Variation, string> = { none: "None", value: "Darker", saturation: "Softer", hue: "Neighbouring hue" };
 const RANDOM_NAMES: Record<RandomSource, string> = { presets: "Presets", favourites: "Favourites", any: "Any colour" };
+const NEW_VAULT_NAMES: Record<NewVault, string> = { random: "Use a random colour", ask: "Ask me", nothing: "Do nothing" };
 
 /** Draws a row and returns a function that brings it up to date, so a change never redraws the page under the user. */
 type Draw = (setting: Setting) => () => void;
@@ -62,6 +64,9 @@ export class PlumageSettingTab extends PluginSettingTab {
         type: "group",
         heading: "Colour",
         items: [
+          this.row({ name: "Colour this vault", desc: "Turning this off keeps your colour for later.", aliases: ["on", "off", "enable", "disable"] }, (setting) =>
+            this.drawToggle(setting, () => this.plugin.settings.on, (on) => this.plugin.update({ on })),
+          ),
           this.row({ name: "Vault colour", aliases: ["hex", "color", "picker", "random"] }, (setting) => this.drawColour(setting)),
           this.row({ name: "Presets", aliases: PRESETS.map((preset) => preset.name) }, (setting) => this.drawPresets(setting)),
           this.row({ name: "Favourites", aliases: ["favorites", "saved colours"] }, (setting) => this.drawFavourites(setting)),
@@ -77,7 +82,7 @@ export class PlumageSettingTab extends PluginSettingTab {
           this.row({ name: "Look", desc: "How much of the window is coloured.", aliases: [...Object.values(LOOK_NAMES), "theme", "style"] }, (setting) =>
             this.drawLooks(setting),
           ),
-          this.row({ name: "Not everything is showing", searchable: false, visible: () => this.showing() !== "ok" }, (setting) => {
+          this.row({ name: "Not everything is showing", searchable: false, visible: () => this.plugin.settings.on && this.showing() !== "ok" }, (setting) => {
             setting.settingEl.addClass("plumage-warning");
             this.updateWarning = () => {
               setting.setDesc(
@@ -99,6 +104,10 @@ export class PlumageSettingTab extends PluginSettingTab {
         type: "group",
         heading: "Adjustments",
         items: [
+          this.row({ name: "Fade when the window is not in use", aliases: ["dim", "unfocused"] }, (setting) =>
+            this.drawToggle(setting, () => this.plugin.settings.dimUnfocused, (dimUnfocused) => this.plugin.update({ dimUnfocused })),
+          ),
+          // Last, because hiding the first row leaves its divider behind.
           this.row(
             {
               name: "Shade of the ribbon, sidebars and status bar",
@@ -109,8 +118,20 @@ export class PlumageSettingTab extends PluginSettingTab {
             (setting) =>
               this.drawChoice(setting, VARIATION_NAMES, () => this.plugin.settings.variation, (variation) => this.plugin.update({ variation })),
           ),
-          this.row({ name: "Fade when the window is not in use", aliases: ["dim", "unfocused"] }, (setting) =>
-            this.drawToggle(setting, () => this.plugin.settings.dimUnfocused, (dimUnfocused) => this.plugin.update({ dimUnfocused })),
+        ],
+      },
+      {
+        type: "group",
+        heading: "New vaults",
+        items: [
+          this.row(
+            {
+              name: "When this vault has no colour",
+              desc: "Happens when the vault opens. Useful if you copy these settings, without the colour, into new vaults.",
+              aliases: ["automatic", "auto", "random", "ask"],
+            },
+            (setting) =>
+              this.drawChoice(setting, NEW_VAULT_NAMES, () => this.plugin.settings.newVault, (newVault) => this.plugin.update({ newVault })),
           ),
         ],
       },
@@ -228,12 +249,7 @@ export class PlumageSettingTab extends PluginSettingTab {
   }
 
   private swatch(parent: HTMLElement, name: string, color: string): HTMLButtonElement {
-    const button = parent.createEl("button", { cls: "plumage-swatch", text: name });
-    button.setCssProps({ "--plumage-swatch": color, "--plumage-swatch-ink": inkFor(color) });
-    // The tooltip is also what screen readers announce, so it keeps the name.
-    setTooltip(button, name === color ? color : `${name} ${color}`);
-    button.addEventListener("click", () => this.plugin.setColor(color));
-    return button;
+    return addSwatch(parent, name, color, () => this.plugin.setColor(color));
   }
 
   private drawLooks(setting: Setting): () => void {

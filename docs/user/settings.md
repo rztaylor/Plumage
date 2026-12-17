@@ -4,6 +4,7 @@ Open Obsidian's settings and choose **Plumage**. Changes show at once, and belon
 
 ## Colour
 
+- **Colour this vault:** turn it off to go back to the plain theme. Your colour is kept, and choosing a colour turns it on again.
 - **Vault colour:** type a hex colour and press Enter, pick one with the round button, or press **Random**. The star saves the colour to your favourites.
 - **Presets:** 24 colours named after birds.
 - **Favourites:** colours you saved. Press × to remove one.
@@ -29,5 +30,11 @@ Change any part and the look becomes **Custom**. This starts from the look you w
 
 - **Shade of the ribbon, sidebars and status bar:** sets them apart from the title bar. Shown only while a sidebar is coloured.
 - **Fade when the window is not in use:** softens the colours while you work in another window.
+
+## New vaults
+
+When Plumage opens in a vault with no colour, it picks a random one and tells you which. **When this vault has no colour** changes that to asking you, or doing nothing.
+
+Settings belong to one vault, so a new vault starts with a random colour whatever you chose elsewhere. To use your own choice, copy `.obsidian/plugins/plumage/data.json` into the new vault and delete its `color` line.
 
 Plumage never changes your notes, your theme or Obsidian's own settings.

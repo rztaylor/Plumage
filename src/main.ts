@@ -1,8 +1,10 @@
-import { debounce, Plugin } from "obsidian";
+import { debounce, Notice, Plugin } from "obsidian";
+import { AskModal } from "./askModal";
 import { parseHex } from "./core/colour";
 import type { ElementName, Elements } from "./core/looks";
+import { presetName } from "./core/presets";
 import { randomColor } from "./core/random";
-import { readSettings, withElement, type Settings } from "./core/settings";
+import { onOpen, readSettings, withElement, type NewVault, type Settings } from "./core/settings";
 import { Painter } from "./painter";
 import { PlumageSettingTab } from "./settingsTab";
 
@@ -14,12 +16,14 @@ export default class PlumagePlugin extends Plugin {
   private save = debounce(() => void this.saveData(this.settings), 300, true);
 
   async onload() {
-    this.settings = readSettings(await this.loadData());
+    const data: unknown = await this.loadData();
+    this.settings = readSettings(data);
     this.addSettingTab(this.settingTab);
     const { workspace } = this.app;
     workspace.onLayoutReady(() => {
       this.painter.add(workspace.containerEl.doc);
       workspace.iterateAllLeaves((leaf) => this.painter.add(leaf.view.containerEl.doc));
+      this.colourNewVault(onOpen(data));
     });
     this.registerEvent(workspace.on("window-open", (_w, win) => this.painter.add(win.document)));
     this.registerEvent(workspace.on("window-close", (_w, win) => this.painter.remove(win.document)));
@@ -41,16 +45,32 @@ export default class PlumagePlugin extends Plugin {
     this.save();
   }
 
+  private colourNewVault(choice: NewVault) {
+    // The settings may have changed while Obsidian was still opening.
+    if (choice === "nothing" || this.settings.color) return;
+    if (choice === "ask") {
+      const modal = new AskModal(this);
+      modal.open();
+      this.register(() => modal.close());
+      return;
+    }
+    const color = this.setRandomColor();
+    new Notice(`Plumage gave this vault a colour: ${presetName(color) ?? color}. You can change it in Plumage's settings.`, 10000);
+  }
+
   /** Gives the vault a colour from a typed or picked hex value. Returns false, changing nothing, if it is not one. */
   setColor(value: string): boolean {
     const color = parseHex(value);
-    if (color) this.update({ color });
+    if (color) this.update({ color, on: true });
     return color !== null;
   }
 
-  setRandomColor() {
+  /** Gives the vault a random colour and returns it. */
+  setRandomColor(): string {
     const { color: current, favourites, randomFrom: source } = this.settings;
-    this.update({ color: randomColor({ source, favourites, current }) });
+    const color = randomColor({ source, favourites, current });
+    this.update({ color, on: true });
+    return color;
   }
 
   /** Changes one part of the window, which turns the look into "custom". */

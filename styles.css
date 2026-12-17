@@ -310,6 +310,10 @@
   grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
 }
 
+.modal-content > .plumage-swatches {
+  margin-bottom: var(--size-4-4);
+}
+
 .plumage-swatches:empty {
   display: none;
 }

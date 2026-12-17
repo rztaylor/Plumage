@@ -49,17 +49,21 @@ When the chosen look has nothing visible, for example Ribbon with the ribbon hid
 
 ## Vaults without a colour
 
-On load, if the vault has no colour: assign a random one and say so in a notice (default), ask, or do nothing.
+When the vault opens without a colour: assign a random one and say so in a notice (default), ask, or do nothing.
+
+- A vault with a colour, with colours turned off, or with a settings file that cannot be read is left alone.
+- Asking shows the presets and Random. "Not now" changes nothing, and it asks again next time.
+- Turning colours off keeps the colour. Choosing a colour turns them back on.
 
 Obsidian installs plugins per vault, so Plumage can only colour vaults where it is installed and enabled. A vault folder copied with its settings keeps the original's colour.
 
 ## Settings
 
-1. **Colour:** current colour, presets, favourites, random, and where random colours come from.
+1. **Colour:** on or off, current colour, presets, favourites, random, and where random colours come from.
 2. **Look:** the four looks and Custom, each with a small picture in the vault's colour.
 3. **Parts of the window:** the element switches.
 4. **Adjustments:** variation (only while a sidebar is coloured), dim when not focused.
-5. **New vaults:** what to do without a colour. Arrives with the behaviour itself (PLU-6).
+5. **New vaults:** what to do without a colour.
 
 A look whose coloured parts are all hidden says so under the looks, as does one that colours a hidden ribbon.
 
