@@ -17,6 +17,10 @@ updates:
       # eslint-plugin-obsidianmd's own parts support eslint 9 only. Remove once it supports the next major.
       - dependency-name: eslint
         update-types: ["version-update:semver-major"]
+      # typescript-eslint 8 supports TypeScript below 6.1, which is why these tools have a TypeScript of their own.
+      # Remove once it supports the project's TypeScript.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
