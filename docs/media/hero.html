@@ -1,23 +1,103 @@
 <!DOCTYPE html>
-<!-- The README's hero: listing slides 1 and 2 side by side, one vault per colour and the four looks.
-     Render with: node scripts/render-media.mjs, which renders the slides first.
+<!-- The README's hero, 1800 by 600, in three columns: three vaults each in its own colour (left), the text of
+     listing slides 1 and 2 with the 24 presets (middle), and one vault in each of the four looks (right).
+     Render with: node scripts/render-media.mjs. Captures are in listing/captures/.
      Styles stay in this file so the page looks the same in any viewer. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Plumage hero</title>
 <style>
+/* An Obsidian window from a capture, with macOS's window buttons drawn where capturePage leaves them out. */
+.win {
+  position: absolute; overflow: hidden; border-radius: 9px; container-type: inline-size;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 20px 60px rgba(0, 0, 0, 0.65);
+}
+.win img { display: block; width: 100%; }
+.win::before {
+  content: ""; position: absolute; top: 1.4cqw; left: 1.4cqw; width: 1.2cqw; height: 1.2cqw; border-radius: 50%;
+  background: #ff5f57;
+  box-shadow: 2cqw 0 0 #febc2e, 4cqw 0 0 #28c840;
+}
+
   * { box-sizing: border-box; margin: 0; }
   html, body { background: #050506; }
-  body { width: 1800px; height: 600px; overflow: hidden; display: flex; }
-  img { display: block; width: 900px; height: 600px; }
-  /* A hairline between the two slides, so the change of glow reads as a join, not a smudge. */
-  img + img { border-left: 2px solid #1d1d22; width: 900px; }
+  body {
+    width: 1800px; height: 600px; overflow: hidden; position: relative;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased; color: #fff;
+    /* A glow behind each side, in the colour of its key words. */
+    background:
+      radial-gradient(ellipse 460px 380px at 300px 300px, rgba(15, 157, 138, 0.24), transparent 70%),
+      radial-gradient(ellipse 460px 380px at 1500px 300px, rgba(18, 150, 212, 0.2), transparent 70%),
+      #050506;
+  }
+
+  .copy {
+    position: absolute; left: 600px; width: 600px; top: 0; bottom: 0; padding: 0 40px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+  /* The directory icon: a Lucide icon on a coloured tile. Feather on Peacock until PLU-27 settles it. */
+  .tile {
+    width: 42px; height: 42px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    background-color: #0f9d8a;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.18));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+  h1, p.sub { text-wrap: balance; }
+  h1 { font-size: 40px; line-height: 1.08; font-weight: 700; letter-spacing: -0.025em; }
+  h1 em { font-style: normal; }
+  h1.a em { color: #2fc4ae; }
+  h1.b em { color: #4cb8ef; }
+  p.sub { margin-top: 10px; font-size: 18px; line-height: 1.4; color: #a3a3ab; }
+
+  /* The 24 presets, in the order Plumage shows them. */
+  .swatches { margin: 24px 0 6px; display: grid; grid-template-columns: repeat(12, 26px); gap: 5px; }
+  .swatches span { height: 26px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+  p.note { font-size: 15px; color: #8b8b94; margin-bottom: 26px; }
+
+  .label {
+    position: absolute; font-size: 14px; font-weight: 600; letter-spacing: 0.01em;
+    padding: 5px 11px; border-radius: 999px; background: var(--c); color: var(--t, #fff);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  }
 </style>
 </head>
 <body>
-  <img src="listing/slide-1.png" alt="">
-  <img src="listing/slide-2.png" alt="">
+  <!-- Left: three vaults, each in its own colour. -->
+  <div class="win" style="left: 42px; top: 66px; width: 360px"><img src="listing/captures/work-frame-dark.jpg" alt=""></div>
+  <div class="win" style="left: 102px; top: 160px; width: 360px"><img src="listing/captures/personal-frame-dark.jpg" alt=""></div>
+  <div class="win" style="left: 162px; top: 254px; width: 360px"><img src="listing/captures/research-frame-dark.jpg" alt=""></div>
+
+  <!-- Middle: the words of slides 1 and 2, with the presets between them. -->
+  <div class="copy">
+    <div class="brand">
+      <span class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg></span>
+      Plumage
+    </div>
+    <h1 class="a">Every vault in <em>its own colour</em></h1>
+    <p class="sub">Tell your windows apart, even when they share a theme.<br>Inspired by Peacock for VS&nbsp;Code.</p>
+    <div class="swatches">
+      <span style="background:#96202f"></span><span style="background:#d63a2e"></span><span style="background:#f2897b"></span><span style="background:#ec7416"></span><span style="background:#9c5221"></span><span style="background:#f2b705"></span><span style="background:#8b8a22"></span><span style="background:#b5d43a"></span><span style="background:#5fa82e"></span><span style="background:#14804a"></span><span style="background:#17594a"></span><span style="background:#5dd0a5"></span>
+      <span style="background:#0f9d8a"></span><span style="background:#1296d4"></span><span style="background:#7fc1f0"></span><span style="background:#2560d6"></span><span style="background:#2c3f8c"></span><span style="background:#7448e0"></span><span style="background:#b29cf0"></span><span style="background:#a92fb8"></span><span style="background:#6f2a6b"></span><span style="background:#e64c88"></span><span style="background:#f3a8c7"></span><span style="background:#64748b"></span>
+    </div>
+    <p class="note">24 bird presets, or any colour you like.</p>
+    <h1 class="b">From a faint halo to <em>full plumage</em></h1>
+    <p class="sub">Four looks, from a thin line round the window to nearly every part coloured.</p>
+  </div>
+
+  <!-- Right: one vault in each of the four looks, each in a different preset. -->
+  <span class="label" style="left: 1240px; top: 62px; --c: #ec7416; --t: #0b0b0c">Halo</span>
+  <div class="win" style="left: 1240px; top: 96px; width: 250px"><img src="listing/captures/work-halo-oriole-dark.jpg" alt=""></div>
+  <span class="label" style="left: 1506px; top: 62px; --c: #1296d4; --t: #0b0b0c">Ribbon</span>
+  <div class="win" style="left: 1506px; top: 96px; width: 250px"><img src="listing/captures/work-ribbon-kingfisher-dark.jpg" alt=""></div>
+  <span class="label" style="left: 1240px; top: 316px; --c: #7448e0">Frame</span>
+  <div class="win" style="left: 1240px; top: 350px; width: 250px"><img src="listing/captures/work-frame-starling-dark.jpg" alt=""></div>
+  <span class="label" style="left: 1506px; top: 316px; --c: #14804a">Full plumage</span>
+  <div class="win" style="left: 1506px; top: 350px; width: 250px"><img src="listing/captures/work-full-quetzal-dark.jpg" alt=""></div>
+
 <script>
   // In a narrow window, shrink the hero to fit so it is seen whole. Rendering at 1800 wide leaves it as is.
   const fit = () => { document.body.style.zoom = String(Math.min(1, document.documentElement.clientWidth / 1800)); };

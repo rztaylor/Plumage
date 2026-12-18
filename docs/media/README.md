@@ -9,7 +9,7 @@ Pictures of Plumage for the README and the community directory listing. All are 
 - **Window:** 1000 by 760 at 2x (a Retina display), captured with Electron's `capturePage` through the `obsidian` command line, for example `obsidian vault=Work eval code="…"`. That capture leaves out the macOS window buttons, so each page draws them in its own styles.
 - **Fading:** "Fade when the window is not in use" is turned off while capturing, so each window looks as it does in use, then turned back on. Only the custom parts capture shows the setting, and it shows it on.
 - **Files:** scaled to 1400 wide, JPEG at quality 86, progressive, with libjpeg-turbo's `cjpeg`, which writes no metadata. Each is under 300 KB.
-- **Composites:** `node scripts/render-media.mjs` renders the listing slides from `listing/slides.html`, then the hero from `hero.html`, which places slides 1 and 2 side by side.
+- **Composites:** `node scripts/render-media.mjs` renders the listing slides from `listing/slides.html`, then the hero from `hero.html`, which lays out the pictures and words of slides 1 and 2 in three columns.
 
 ## Captures
 
@@ -44,7 +44,7 @@ In `listing/captures/`. Default theme unless the table says otherwise.
 
 | File | Shows | Made from |
 |---|---|---|
-| `hero.jpg` | The README's hero, 1800 by 600: listing slides 1 and 2 side by side (a colour per vault, and the four looks) | `hero.html`, from `listing/slide-1.png` and `slide-2.png` |
+| `hero.jpg` | The README's hero, 1800 by 600, in three columns: three vaults each in its own colour; the words of slides 1 and 2 with the 24 presets; the four looks | `hero.html`, from the three `*-frame-dark.jpg` and the four look captures of slide 2 |
 
 Not checked: Windows and Linux, which draw the title bar differently.
 

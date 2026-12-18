@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Render the listing slides (docs/media/listing/slides.html), then the README hero made from two of
-// them (docs/media/hero.html), with a headless Chromium, and check their size.
+// Render the listing slides (docs/media/listing/slides.html) and the README hero (docs/media/hero.html)
+// with a headless Chromium, and check their size.
 // The pages use the captures in docs/media/listing/captures/ (see docs/media/README.md).
 //
 // Usage: node scripts/render-media.mjs
@@ -68,7 +68,6 @@ function render(url, out, width, height, maxBytes) {
   console.log(`${name}  ${w}x${h}  ${(bytes / 1024).toFixed(0)} KB`);
 }
 
-// The slides first: the hero is made from two of them.
 const slides = join(media, "listing", "slides.html");
 const page = pathToFileURL(slides).href;
 const ids = [...readFileSync(slides, "utf8").matchAll(/<section class="slide[^"]*" id="slide-([\w-]+)"/g)].map((m) => m[1]);
