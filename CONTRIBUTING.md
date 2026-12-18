@@ -8,5 +8,6 @@ Before opening a pull request, run `npm test`, `npm run build` and `node scripts
 - Pure logic goes in `src/core/`, with tests in `test/`.
 - Include light and dark screenshots for any visible change.
 - Update `CHANGELOG.md` (under Unreleased) when behaviour changes.
+- When the look of Plumage changes, retake the pictures as `docs/media/README.md` describes, then run `node scripts/render-media.mjs`.
 
 By contributing you agree that your work is released under the [MIT licence](LICENSE).
