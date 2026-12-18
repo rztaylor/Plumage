@@ -28,7 +28,7 @@ const PARTS: Record<ElementName, { name: string; desc?: string; aliases?: string
 
 const CHOICE_NAMES = { off: "Off", tint: "Tint", solid: "Solid", line: "Line", glow: "Line with glow", badge: "Badge" } as const;
 const VARIATION_NAMES: Record<Variation, string> = { none: "None", value: "Darker", saturation: "Softer", hue: "Neighbouring hue" };
-const RANDOM_NAMES: Record<RandomSource, string> = { presets: "Presets", favourites: "Favourites", any: "Any colour" };
+const RANDOM_NAMES: Record<RandomSource, string> = { any: "Any colour", presets: "Presets", favourites: "Saved colours" };
 const NEW_VAULT_NAMES: Record<NewVault, string> = { random: "Use a random colour", ask: "Ask me", nothing: "Do nothing" };
 
 /** Draws a row and returns a function that brings it up to date, so a change never redraws the page under the user. */
@@ -65,12 +65,17 @@ export class PlumageSettingTab extends PluginSettingTab {
           this.row({ name: "Colour this vault", desc: "Turning this off keeps your colour for later.", aliases: ["on", "off", "enable", "disable"] }, (setting) =>
             this.drawToggle(setting, () => this.plugin.settings.on, (on) => this.plugin.update({ on })),
           ),
+          this.row(
+            {
+              name: "Random colours come from",
+              desc: "What Random picks from. Use the star to save randomly generated colours that you like, then choose Saved colours to pick only from those. With none saved, the presets are used.",
+              aliases: ["shuffle"],
+            },
+            (setting) => this.drawChoice(setting, RANDOM_NAMES, () => this.plugin.settings.randomFrom, (randomFrom) => this.plugin.update({ randomFrom })),
+          ),
           this.row({ name: "Vault colour", aliases: ["hex", "rgb", "hsv", "color", "picker", "selector", "eyedropper", "random"] }, (setting) => this.drawColour(setting)),
           this.row({ name: "Presets", aliases: PRESETS.map((preset) => preset.name) }, (setting) => this.drawPresets(setting)),
-          this.row({ name: "Favourites", aliases: ["favorites", "saved colours"] }, (setting) => this.drawFavourites(setting)),
-          this.row({ name: "Random colours come from", aliases: ["shuffle"] }, (setting) =>
-            this.drawChoice(setting, RANDOM_NAMES, () => this.plugin.settings.randomFrom, (randomFrom) => this.plugin.update({ randomFrom })),
-          ),
+          this.row({ name: "Saved colours", aliases: ["favourites", "favorites"] }, (setting) => this.drawFavourites(setting)),
         ],
       },
       {
@@ -191,7 +196,7 @@ export class PlumageSettingTab extends PluginSettingTab {
         plugin.update({ favourites: change(plugin.settings, color).favourites });
       });
       star = (saved, disabled) => {
-        button.setDisabled(disabled).setTooltip(saved ? "Remove from favourites" : "Save to favourites");
+        button.setDisabled(disabled).setTooltip(saved ? "Remove from saved colours" : "Save this colour");
         button.extraSettingsEl.toggleClass("plumage-starred", saved);
       };
     });

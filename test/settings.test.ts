@@ -4,7 +4,7 @@ import { LOOKS } from "../src/core/looks.ts";
 import { elementsOf, onOpen, readSettings, withElement, withFavourite, withoutFavourite } from "../src/core/settings.ts";
 
 const DEFAULTS = {
-  on: true, color: null, favourites: [], randomFrom: "presets", look: "frame", custom: LOOKS.frame, variation: "value",
+  on: true, color: null, favourites: [], randomFrom: "any", look: "frame", custom: LOOKS.frame, variation: "value",
   dimUnfocused: true, newVault: "random",
 };
 
@@ -14,15 +14,15 @@ test("missing or unusable data gives the defaults", () => {
 
 test("good settings are kept", () => {
   const saved = {
-    on: false, color: "#0f9d8a", favourites: ["#112233"], randomFrom: "any", look: "custom",
+    on: false, color: "#0f9d8a", favourites: ["#112233"], randomFrom: "presets", look: "custom",
     custom: { ...LOOKS.full, activeTab: true }, variation: "hue", dimUnfocused: false, newVault: "ask",
   };
   assert.deepEqual(readSettings(saved), saved);
 });
 
 test("one damaged field does not cost the others", () => {
-  assert.deepEqual(readSettings({ color: "teal", favourites: ["#112233"], randomFrom: "any" }), {
-    ...DEFAULTS, favourites: ["#112233"], randomFrom: "any",
+  assert.deepEqual(readSettings({ color: "teal", favourites: ["#112233"], randomFrom: "presets" }), {
+    ...DEFAULTS, favourites: ["#112233"], randomFrom: "presets",
   });
   assert.deepEqual(readSettings({ color: "#0F9D8A", favourites: "no", randomFrom: 4 }), { ...DEFAULTS, color: "#0f9d8a" });
 });

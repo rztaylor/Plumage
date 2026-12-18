@@ -12,6 +12,7 @@ export interface Settings {
   on: boolean;
   /** The vault's colour, or null before one is chosen. */
   color: string | null;
+  /** Colours the user saved, shown as "Saved colours". */
   favourites: string[];
   randomFrom: RandomSource;
   look: Look;
@@ -30,7 +31,7 @@ export function readSettings(data: unknown): Settings {
     on: saved.on !== false,
     color: readColor(saved.color),
     favourites: [...new Set(favourites)],
-    randomFrom: RANDOM_SOURCES.find((source) => source === saved.randomFrom) ?? "presets",
+    randomFrom: RANDOM_SOURCES.find((source) => source === saved.randomFrom) ?? "any",
     look: readLook(saved.look),
     custom: readElements(saved.custom),
     variation: VARIATIONS.find((variation) => variation === saved.variation) ?? "value",

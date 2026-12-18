@@ -1,7 +1,7 @@
 import { fromOklch, toOklch } from "./oklch.ts";
 import { PRESETS } from "./presets.ts";
 
-export const RANDOM_SOURCES = ["presets", "favourites", "any"] as const;
+export const RANDOM_SOURCES = ["any", "presets", "favourites"] as const;
 export type RandomSource = (typeof RANDOM_SOURCES)[number];
 
 /** Below this a colour reads as grey. */
