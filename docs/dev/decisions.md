@@ -2,7 +2,6 @@
 
 Product and design decisions, newest first. Each records what was decided, why, and what it rules out.
 
-
 ## 2026-12-18: Keep the shared storage the directory's scan remarks on (PLU-47)
 
 - Decision: Plumage keeps using the browser's local storage, directly, for what vaults share: each vault's colour and the day it was last open, the saved colours, and the order of names in window titles. Settings stay in the vault's `data.json`.
