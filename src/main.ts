@@ -5,7 +5,7 @@ import { parseHex } from "./core/colour";
 import type { ElementName, Elements } from "./core/looks";
 import { presetName, PRESETS } from "./core/presets";
 import { randomColor } from "./core/random";
-import { onOpen, readSettings, withElement, type NewVault, type Settings } from "./core/settings";
+import { canSave, onOpen, readSettings, withElement, withFavourite, withoutFavourite, type NewVault, type Settings } from "./core/settings";
 import { Painter } from "./painter";
 import { ColourSelector } from "./selector";
 import { PlumageSettingTab } from "./settingsTab";
@@ -80,6 +80,18 @@ export default class PlumagePlugin extends Plugin {
     const color = randomColor({ source, favourites, current });
     this.update({ color, on: true });
     return color;
+  }
+
+  /** Adds the vault's colour to the saved colours. Returns false, changing nothing, if it has none or it cannot be saved. */
+  saveFavourite(): boolean {
+    const { color } = this.settings;
+    if (!color || !canSave(this.settings)) return false;
+    this.update(withFavourite(this.settings, color));
+    return true;
+  }
+
+  removeFavourite(color: string) {
+    this.update(withoutFavourite(this.settings, color));
   }
 
   openSelector() {
