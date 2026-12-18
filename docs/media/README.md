@@ -41,3 +41,19 @@ In `listing/captures/`. Default theme unless the table says otherwise.
 | `hero.jpg` | Three vaults on the same theme, each in its own colour | `hero.html`: the three `*-frame-dark.jpg` captures |
 
 Not checked: Windows and Linux, which draw the title bar differently.
+
+## Listing slides
+
+`listing/slides.html`, rendered to `listing/slide-*.png` (1200 by 800) by `node scripts/render-media.mjs`. Open the HTML in a browser to see them all; `?slide=3` shows one.
+
+| Slide | Headline | Captures |
+|---|---|---|
+| 1 | Every vault in its own colour | The three `*-frame-dark.jpg` |
+| 2 | From a faint halo to full plumage | `work-halo`, `work-ribbon`, `work-frame`, `work-full` |
+| 2b (alternative to 2) | Four looks, or mix your own | `settings-parts-dark.jpg` |
+| 3 | Any colour, seen before you keep it | `work-selector-dark.jpg` |
+| 3b (alternative to 3) | Your colour, over any theme | `work-border`, `personal-minimal`, `research-things` |
+| 4 | Pick a colour, and you're done | `work-prompt-light.jpg` |
+| 5 | Turn it off, nothing has changed | `personal-off-light.jpg`, `personal-on-light.jpg` |
+
+The tile on slide 1 is the Lucide feather on Peacock, until the listing's icon is chosen (PLU-27).
