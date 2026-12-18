@@ -10,4 +10,5 @@ All notable changes are recorded here. Format follows Keep a Changelog.
 - A vault without a colour gets a random one when it opens. Plumage can ask or do nothing instead.
 - Turn the colours off for a vault without losing the one you chose.
 - Four looks, from Ribbon to Full plumage, and a switch for each part of the window.
+- Commands to choose, randomise, lighten, darken, copy and save the colour, change the look, and turn the colours on or off.
 - Settings to shade the sidebars differently and to fade the colours when the window is not in use.

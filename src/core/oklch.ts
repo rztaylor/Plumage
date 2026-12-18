@@ -68,3 +68,17 @@ export function vary(hex: string, variation: Variation, amount: number): string 
   if (variation === "saturation") return fromOklch({ l, c: c * (1 + 0.5 * amount), h });
   return fromOklch({ l, c, h: h + 30 * amount });
 }
+
+const STEP = 0.05;
+/** Beyond these, a colour looks black or white rather than like itself. */
+const DARKEST = 0.2;
+const LIGHTEST = 0.95;
+
+/** One step lighter or darker. Returns the colour unchanged once it is as light or dark as it goes. */
+export function shift(hex: string, direction: "lighter" | "darker"): string {
+  const colour = toOklch(hex);
+  const lighter = direction === "lighter";
+  if (lighter ? colour.l >= LIGHTEST - 0.005 : colour.l <= DARKEST + 0.005) return hex;
+  // Black and white start outside the range, so their first step lands on its nearest end.
+  return fromOklch({ ...colour, l: Math.min(LIGHTEST, Math.max(DARKEST, colour.l + (lighter ? STEP : -STEP))) });
+}

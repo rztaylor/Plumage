@@ -443,3 +443,25 @@ button.plumage-look {
 .plumage-warning .setting-item-name {
   color: var(--text-warning);
 }
+
+/* Lists opened by commands. */
+.plumage-suggestion {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+
+.plumage-dot {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  border: 1px solid var(--background-modifier-border-hover);
+  border-radius: 50%;
+  background-color: var(--plumage-swatch);
+}
+
+.plumage-note {
+  margin-inline-start: auto;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}

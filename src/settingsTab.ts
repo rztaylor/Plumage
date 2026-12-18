@@ -1,6 +1,6 @@
 import { type App, PluginSettingTab, type Setting, type SettingDefinitionItem, type SettingDefinitionRender } from "obsidian";
 import { inkFor } from "./core/colour";
-import { CHOICES, LOOKS, showing, type ElementName, type Elements, type Look, type LookName } from "./core/looks";
+import { CHOICES, LOOK_NAMES, LOOKS, showing, type ElementName, type Elements, type Look } from "./core/looks";
 import type { Variation } from "./core/oklch";
 import { presetName, PRESETS } from "./core/presets";
 import type { RandomSource } from "./core/random";
@@ -12,8 +12,6 @@ import { addSwatch } from "./swatch";
 
 /** Shows what the looks do before the vault has a colour. */
 const EXAMPLE = "#0f9d8a";
-
-const LOOK_NAMES: Record<LookName, string> = { ribbon: "Ribbon", halo: "Halo", frame: "Frame", full: "Full plumage" };
 
 const PARTS: Record<ElementName, { name: string; desc?: string; aliases?: string[] }> = {
   edge: { name: "Window edge", aliases: ["border", "glow", "outline"] },
@@ -254,10 +252,10 @@ export class PlumageSettingTab extends PluginSettingTab {
 
   private drawLooks(setting: Setting): () => void {
     const grid = wideRow(setting, "plumage-looks");
-    const cards = [...(Object.keys(LOOKS) as LookName[]), "custom" as const].map((look) => {
+    const cards = (Object.keys(LOOK_NAMES) as Look[]).map((look) => {
       const card = grid.createEl("button", { cls: "plumage-look" });
       const picture = card.createDiv({ cls: "plumage-mini", attr: { "aria-hidden": "true" } });
-      card.createSpan({ text: look === "custom" ? "Custom" : LOOK_NAMES[look] });
+      card.createSpan({ text: LOOK_NAMES[look] });
       card.addEventListener("click", () => this.plugin.update({ look }));
       return { look, card, picture };
     });

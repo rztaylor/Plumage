@@ -1,5 +1,6 @@
 import { debounce, Notice, Plugin } from "obsidian";
 import { AskModal } from "./askModal";
+import { addCommands } from "./commands";
 import { parseHex } from "./core/colour";
 import type { ElementName, Elements } from "./core/looks";
 import { presetName } from "./core/presets";
@@ -19,6 +20,7 @@ export default class PlumagePlugin extends Plugin {
     const data: unknown = await this.loadData();
     this.settings = readSettings(data);
     this.addSettingTab(this.settingTab);
+    addCommands(this);
     const { workspace } = this.app;
     workspace.onLayoutReady(() => {
       this.painter.add(workspace.containerEl.doc);

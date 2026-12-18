@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { contrast, inkFor, toHex } from "../src/core/colour.ts";
-import { fromOklch, toOklch, vary } from "../src/core/oklch.ts";
+import { fromOklch, shift, toOklch, vary } from "../src/core/oklch.ts";
 import { PRESETS } from "../src/core/presets.ts";
 
 test("matches known OKLCH values", () => {
@@ -43,4 +43,25 @@ test("text stays readable on every variation of every preset", () => {
     const varied = vary(color, kind, amount);
     assert.ok(contrast(varied, inkFor(varied)) >= 4.5, `${color} ${kind} ${amount}`);
   }
+});
+
+test("a step lighter or darker keeps the hue, and a step back returns close to the start", () => {
+  const start = toOklch("#336699");
+  const lighter = toOklch(shift("#336699", "lighter"));
+  assert.ok(Math.abs(lighter.l - start.l - 0.05) < 0.005 && Math.abs(lighter.h - start.h) < 2);
+  assert.ok(Math.abs(toOklch(shift(shift("#336699", "lighter"), "darker")).l - start.l) < 0.005);
+});
+
+test("steps stop before black and white, for every preset and the extremes", () => {
+  for (const color of [...PRESETS.map((preset) => preset.color), "#000000", "#ffffff"]) {
+    for (const direction of ["lighter", "darker"] as const) {
+      let at = color;
+      for (let i = 0; i < 25; i++) at = shift(at, direction);
+      assert.equal(shift(at, direction), at, `${color} ${direction} settles`);
+      const { l } = toOklch(at);
+      assert.ok(direction === "lighter" ? l > 0.94 : l < 0.21, `${color} ${direction} reaches the end`);
+    }
+  }
+  assert.equal(shift("#000000", "darker"), "#000000");
+  assert.equal(shift("#ffffff", "lighter"), "#ffffff");
 });
