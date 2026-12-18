@@ -513,8 +513,47 @@ button.plumage-pick:focus-visible {
   pointer-events: none;
 }
 
+.plumage-switch {
+  display: flex;
+  align-self: flex-start;
+  gap: var(--size-2-1);
+  padding: var(--size-2-1);
+  border-radius: var(--radius-m);
+  background-color: var(--background-modifier-hover);
+}
+
+.plumage-switch button {
+  height: auto;
+  padding: var(--size-2-2) var(--size-4-3);
+  border-radius: var(--radius-s);
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.plumage-switch button.is-active {
+  background-color: var(--interactive-normal);
+  box-shadow: var(--input-shadow);
+  color: var(--text-normal);
+}
+
+.plumage-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-3);
+}
+
+.plumage-selector:not(.plumage-rgb) .plumage-bars-rgb,
+.plumage-selector:not(.plumage-rgb) .plumage-values-hsv,
+.plumage-rgb .plumage-bars-hsv,
+.plumage-rgb .plumage-values-rgb {
+  display: none;
+}
+
 .plumage-slider,
 .plumage-fields,
+.plumage-values,
 .plumage-field {
   display: flex;
   align-items: center;
@@ -526,12 +565,23 @@ button.plumage-pick:focus-visible {
   justify-content: space-between;
 }
 
+.plumage-values {
+  gap: var(--size-4-4);
+}
+
+/* The letters differ in width, so the bars would end at different places without this. */
+.plumage-slider .plumage-letter,
+.plumage-values .plumage-letter {
+  width: 1em;
+  text-align: center;
+}
+
 .plumage-field input[type="text"] {
   width: 6ch;
   font-family: var(--font-monospace);
 }
 
-.plumage-fields .plumage-field:last-child input[type="text"] {
+.plumage-fields > .plumage-field input[type="text"] {
   width: 10ch;
 }
 
@@ -555,6 +605,18 @@ button.plumage-pick:focus-visible {
 
 .plumage-slider input.plumage-range-v {
   background: linear-gradient(to right, #000000, var(--plumage-v-to));
+}
+
+.plumage-slider input.plumage-range-r {
+  background: linear-gradient(to right, var(--plumage-r-from), var(--plumage-r-to));
+}
+
+.plumage-slider input.plumage-range-g {
+  background: linear-gradient(to right, var(--plumage-g-from), var(--plumage-g-to));
+}
+
+.plumage-slider input.plumage-range-b {
+  background: linear-gradient(to right, var(--plumage-b-from), var(--plumage-b-to));
 }
 
 .plumage-message {

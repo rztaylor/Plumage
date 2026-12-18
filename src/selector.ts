@@ -1,6 +1,6 @@
 import { Modal, Notice, Setting } from "obsidian";
 import { channels, inkFor, parseHex, toHex } from "./core/colour";
-import { pickHex, pickHsv, readNumber, type Hsv, type Picked } from "./core/hsv";
+import { pickHex, pickHsv, readNumber, type Picked } from "./core/hsv";
 import { presetName } from "./core/presets";
 import type PlumagePlugin from "./main";
 
@@ -15,10 +15,26 @@ const HSV = [
   { key: "v", label: "V", name: "Value", max: 100 },
 ] as const;
 const RGB = [
-  { label: "R", name: "Red" },
-  { label: "G", name: "Green" },
-  { label: "B", name: "Blue" },
+  { key: "r", label: "R", name: "Red", max: 255 },
+  { key: "g", label: "G", name: "Green", max: 255 },
+  { key: "b", label: "B", name: "Blue", max: 255 },
 ] as const;
+
+type Model = "hsv" | "rgb";
+const MODEL_NAMES: Record<Model, string> = { hsv: "HSV", rgb: "RGB" };
+
+/** One number of a colour: where it lives and how to change it. */
+interface Part {
+  key: string;
+  label: string;
+  name: string;
+  max: number;
+  get: () => number;
+  set: (value: number) => void;
+}
+
+/** Which bars show. Kept while Obsidian runs, so the selector opens the way it was left. */
+let bars: Model = "hsv";
 
 /** Picks any colour by eye or by number. The window shows it at once; only Done keeps it. */
 export class ColourSelector extends Modal {
@@ -36,8 +52,22 @@ export class ColourSelector extends Modal {
     this.containerEl.addClass("plumage-selector-container");
     this.contentEl.addClass("plumage-selector");
     this.addArea();
-    for (const part of HSV) this.addSlider(part);
-    this.addFields();
+    this.addSwitch();
+    const models: Model[] = ["hsv", "rgb"];
+    for (const model of models) {
+      const group = this.contentEl.createDiv(`plumage-bars plumage-bars-${model}`);
+      for (const part of this.parts(model)) this.addSlider(group, part);
+    }
+    const fields = this.contentEl.createDiv("plumage-fields");
+    for (const model of models) {
+      const group = fields.createDiv(`plumage-values plumage-values-${model}`);
+      for (const part of this.parts(model)) this.addNumber(group, part);
+    }
+    this.addField(fields, "Hex", "Hex colour", "That is not a hex colour. Use six digits, like #0f9d8a.", () => this.picked.hex, (text) => {
+      const hex = parseHex(text);
+      if (hex) this.pick(pickHex(hex, this.picked.hsv));
+      return hex !== null;
+    });
     this.contentEl.append(this.messageEl);
     this.addButtons();
     this.updates.forEach((update) => update());
@@ -55,8 +85,45 @@ export class ColourSelector extends Modal {
     this.plugin.preview(picked.hex);
   }
 
-  private pickPart(key: keyof Hsv, value: number) {
-    this.pick(pickHsv({ ...this.picked.hsv, [key]: value }));
+  private parts(model: Model): Part[] {
+    if (model === "hsv") {
+      return HSV.map((part) => ({
+        ...part,
+        get: () => this.picked.hsv[part.key],
+        set: (value) => this.pick(pickHsv({ ...this.picked.hsv, [part.key]: value })),
+      }));
+    }
+    return RGB.map((part, i) => ({
+      ...part,
+      get: () => channels(this.picked.hex)[i],
+      set: (value) => this.pick(pickHex(this.withChannel(i, value), this.picked.hsv)),
+    }));
+  }
+
+  private withChannel(i: number, value: number): string {
+    const rgb = channels(this.picked.hex);
+    rgb[i] = value;
+    return toHex(rgb);
+  }
+
+  /** Chooses the bars: HSV or RGB. The other numbers move to the row below, so all six stay in reach. */
+  private addSwitch() {
+    const group = this.contentEl.createDiv({ cls: "plumage-switch", attr: { role: "group", "aria-label": "Bars" } });
+    const buttons = (Object.keys(MODEL_NAMES) as Model[]).map((model) => {
+      const button = group.createEl("button", { text: MODEL_NAMES[model] });
+      button.addEventListener("click", () => {
+        bars = model;
+        this.updates.forEach((update) => update());
+      });
+      return { model, button };
+    });
+    this.updates.push(() => {
+      this.contentEl.toggleClass("plumage-rgb", bars === "rgb");
+      for (const { model, button } of buttons) {
+        button.toggleClass("is-active", model === bars);
+        button.setAttribute("aria-pressed", String(model === bars));
+      }
+    });
   }
 
   /** Saturation across and value up. For the mouse: the sliders below do the same by keyboard. */
@@ -85,6 +152,7 @@ export class ColourSelector extends Modal {
         "--plumage-s-from": pickHsv({ ...hsv, s: 0 }).hex,
         "--plumage-s-to": pickHsv({ ...hsv, s: 100 }).hex,
         "--plumage-v-to": pickHsv({ ...hsv, v: 100 }).hex,
+        ...Object.fromEntries(RGB.flatMap(({ key }, i) => [[`--plumage-${key}-from`, this.withChannel(i, 0)], [`--plumage-${key}-to`, this.withChannel(i, 255)]])),
         "--plumage-picked": hex,
         "--plumage-picked-ink": inkFor(hex),
         "--plumage-x": `${hsv.s}%`,
@@ -93,34 +161,18 @@ export class ColourSelector extends Modal {
     });
   }
 
-  private addSlider({ key, label, name, max }: (typeof HSV)[number]) {
-    const row = this.contentEl.createDiv("plumage-slider");
-    const slider = row.createEl("input", { cls: `plumage-range-${key}`, type: "range", attr: { min: 0, max, "aria-label": name } });
-    slider.addEventListener("input", () => this.pickPart(key, Number(slider.value)));
+  private addSlider(group: HTMLElement, part: Part) {
+    const row = group.createDiv("plumage-slider");
+    const slider = row.createEl("input", { cls: `plumage-range-${part.key}`, type: "range", attr: { min: 0, max: part.max, "aria-label": part.name } });
+    slider.addEventListener("input", () => part.set(Number(slider.value)));
     this.updates.push(() => {
-      const value = Math.round(this.picked.hsv[key]);
+      const value = Math.round(part.get());
       if (Number(slider.value) !== value) slider.value = String(value);
     });
-    this.addNumber(row, label, name, max, () => this.picked.hsv[key], (value) => this.pickPart(key, value));
+    this.addNumber(row, part);
   }
 
-  private addFields() {
-    const row = this.contentEl.createDiv("plumage-fields");
-    RGB.forEach(({ label, name }, i) =>
-      this.addNumber(row, label, name, 255, () => channels(this.picked.hex)[i], (value) => {
-        const rgb = channels(this.picked.hex);
-        rgb[i] = value;
-        this.pick(pickHex(toHex(rgb), this.picked.hsv));
-      }),
-    );
-    this.addField(row, "Hex", "Hex colour", "That is not a hex colour. Use six digits, like #0f9d8a.", () => this.picked.hex, (text) => {
-      const hex = parseHex(text);
-      if (hex) this.pick(pickHex(hex, this.picked.hsv));
-      return hex !== null;
-    });
-  }
-
-  private addNumber(row: HTMLElement, label: string, name: string, max: number, get: () => number, set: (value: number) => void) {
+  private addNumber(row: HTMLElement, { label, name, max, get, set }: Part) {
     const input = this.addField(row, label, name, `${name} is a whole number from 0 to ${max}.`, () => String(Math.round(get())), (text) => {
       const value = readNumber(text, max);
       if (value !== null) set(value);
@@ -137,7 +189,8 @@ export class ColourSelector extends Modal {
 
   /** A typed value applies on Enter or on leaving the field. One that is refused stays to be corrected, and the colour stays too. */
   private addField(row: HTMLElement, label: string, name: string, problem: string, get: () => string, set: (text: string) => boolean) {
-    const field = row.createEl("label", { cls: "plumage-field", text: label });
+    const field = row.createEl("label", { cls: "plumage-field" });
+    field.createSpan({ cls: "plumage-letter", text: label });
     const input = field.createEl("input", { type: "text", attr: { "aria-label": name, spellcheck: "false" } });
     const refuse = (refused: boolean) => {
       input.toggleClass("plumage-invalid", refused);
