@@ -4,17 +4,17 @@ All notable changes are recorded here. Format follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-18
+
+The first release. Needs Obsidian 1.13 or later, on desktop. Tested on macOS; Windows and Linux have not been checked yet, so please report anything that looks wrong there.
+
 ### Added
 
 - Give a vault its own colour: one of 24 presets named after birds, a colour you pick or type, or a random one. Save colours you like for later.
+- Four looks, from Halo to Full plumage, or your own mix with a switch for each part of the window.
+- A colour selector with a visual area, bars for HSV or RGB, hex, and a pipette for picking from the screen. The window shows the colour before you keep it.
 - A vault without a colour asks you to choose one when it opens. Plumage can pick a random colour or do nothing instead.
 - Turn the colours off for a vault without losing the one you chose.
-- A colour selector with a visual area, bars for HSV or RGB, hex, and a pipette for picking from the screen. The window shows the colour before you keep it.
-- Four looks, from Halo to Full plumage, and a switch for each part of the window.
 - Commands to choose, randomise, lighten, darken, copy and save the colour, change the look, and turn the colours on or off.
-- Plumage's colours replace the theme's own on the parts it colours, so community themes such as Border are coloured in full.
-- The open note's tab keeps the theme's own colours, in use or not, on every theme checked.
-- Text, icons and rows inside a coloured sidebar take Plumage's colours, so themes that colour them their own way stay readable.
-- Matched words in search results and backlinks are shown in reverse in a coloured sidebar, so they stay readable.
-- Links in notes take the vault colour on every theme checked, and stay readable on the line being edited.
+- Works over the default theme and the 20 most downloaded community themes. Plumage's colour wins on the parts it colours, and text, icons, matched words and links there stay readable. The open note's tab keeps the theme's own colours.
 - Settings to shade the sidebars differently and to fade the colours when the window is not in use.
