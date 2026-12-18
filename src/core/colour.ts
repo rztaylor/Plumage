@@ -7,7 +7,8 @@ export function parseHex(value: string): string | null {
   return "#" + (h.length === 3 ? [...h].map((c) => c + c).join("") : h);
 }
 
-function channels(hex: string): number[] {
+/** Red, green and blue, 0 to 255. */
+export function channels(hex: string): number[] {
   return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 }
 

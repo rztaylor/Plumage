@@ -465,3 +465,113 @@ button.plumage-look {
   color: var(--text-muted);
   font-size: var(--font-ui-smaller);
 }
+
+/* Colour selector. */
+button.plumage-pick {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--background-modifier-border-hover);
+  border-radius: 50%;
+  background-color: var(--plumage-swatch);
+  box-shadow: none;
+}
+
+button.plumage-pick:focus-visible {
+  box-shadow: 0 0 0 3px var(--background-modifier-border-focus);
+}
+
+.plumage-selector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-3);
+}
+
+.plumage-area {
+  position: relative;
+  height: 180px;
+  border-radius: var(--radius-s);
+  background:
+    linear-gradient(to top, #000000, transparent),
+    linear-gradient(to right, #ffffff, transparent),
+    var(--plumage-hue);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.plumage-area-thumb {
+  position: absolute;
+  left: var(--plumage-x);
+  top: var(--plumage-y);
+  width: 16px;
+  height: 16px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background-color: var(--plumage-picked);
+  box-shadow: 0 0 0 1px #000000;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.plumage-slider,
+.plumage-fields,
+.plumage-field {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+
+.plumage-fields {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.plumage-field input[type="text"] {
+  width: 6ch;
+  font-family: var(--font-monospace);
+}
+
+.plumage-fields .plumage-field:last-child input[type="text"] {
+  width: 10ch;
+}
+
+.plumage-field input.plumage-invalid {
+  border-color: var(--text-error);
+}
+
+.plumage-slider input[type="range"] {
+  flex: 1;
+  height: 12px;
+  border-radius: 6px;
+}
+
+.plumage-slider input.plumage-range-h {
+  background: linear-gradient(to right, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+}
+
+.plumage-slider input.plumage-range-s {
+  background: linear-gradient(to right, var(--plumage-s-from), var(--plumage-s-to));
+}
+
+.plumage-slider input.plumage-range-v {
+  background: linear-gradient(to right, #000000, var(--plumage-v-to));
+}
+
+.plumage-message {
+  min-height: 1.5em;
+  color: var(--text-error);
+  font-size: var(--font-ui-small);
+}
+
+.plumage-sample {
+  display: inline-block;
+  padding: var(--size-4-1) var(--size-4-3);
+  border-radius: var(--radius-s);
+  background-color: var(--plumage-picked);
+  color: var(--plumage-picked-ink);
+}
+
+/* Obsidian dims the window behind a dialog, which would hide the true colour. */
+.plumage-selector-container .modal-bg {
+  background-color: transparent;
+}

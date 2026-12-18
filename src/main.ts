@@ -3,17 +3,23 @@ import { AskModal } from "./askModal";
 import { addCommands } from "./commands";
 import { parseHex } from "./core/colour";
 import type { ElementName, Elements } from "./core/looks";
-import { presetName } from "./core/presets";
+import { presetName, PRESETS } from "./core/presets";
 import { randomColor } from "./core/random";
 import { onOpen, readSettings, withElement, type NewVault, type Settings } from "./core/settings";
 import { Painter } from "./painter";
+import { ColourSelector } from "./selector";
 import { PlumageSettingTab } from "./settingsTab";
 
 export default class PlumagePlugin extends Plugin {
   settings: Settings = readSettings(null);
-  private painter = new Painter(() => this.settings);
+  /** A colour being tried out. It is shown at full strength, even in a window that is not in use, and never saved. */
+  private trying: string | null = null;
+  private selector: ColourSelector | null = null;
+  private painter = new Painter(() =>
+    this.trying ? { ...this.settings, on: true, color: this.trying, dimUnfocused: false } : this.settings,
+  );
   private settingTab = new PlumageSettingTab(this.app, this);
-  /** Dragging in the colour picker changes the colour many times a second, so saving waits for a pause. */
+  /** A command held down changes the colour many times a second, so saving waits for a pause. */
   private save = debounce(() => void this.saveData(this.settings), 300, true);
 
   async onload() {
@@ -33,6 +39,7 @@ export default class PlumagePlugin extends Plugin {
     this.registerEvent(workspace.on("resize", () => this.settingTab.layoutChanged()));
     this.register(() => this.painter.removeAll());
     this.register(() => void this.save.run());
+    this.register(() => this.selector?.close());
   }
 
   async onExternalSettingsChange() {
@@ -73,6 +80,18 @@ export default class PlumagePlugin extends Plugin {
     const color = randomColor({ source, favourites, current });
     this.update({ color, on: true });
     return color;
+  }
+
+  openSelector() {
+    this.selector?.close();
+    this.selector = new ColourSelector(this, this.settings.color ?? PRESETS[0].color);
+    this.selector.open();
+  }
+
+  /** Shows a colour without keeping it, or with null goes back to the vault's own. */
+  preview(color: string | null) {
+    this.trying = color;
+    this.painter.paintAll();
   }
 
   /** Changes one part of the window, which turns the look into "custom". */
