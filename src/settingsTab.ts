@@ -273,17 +273,17 @@ export class PlumageSettingTab extends PluginSettingTab {
     for (const part of ["title-bar", "ribbon", "left-sidebar", "note", "right-sidebar", "status-bar"] as const) {
       const el = picture.createDiv(`plumage-mini-${part}`);
       const surface = part === "note" ? undefined : shades.surfaces[part];
-      if (surface) el.setCssProps({ "background-color": surface.bg });
-      if (part === "note" && elements.links) el.createDiv("plumage-mini-link").setCssProps({ "background-color": shades.accent });
+      if (surface) el.setCssProps({ "--plumage-mini-fill": surface.bg });
+      if (part === "note" && elements.links) el.createDiv("plumage-mini-link").setCssProps({ "--plumage-mini-fill": shades.accent });
       if (part === "left-sidebar" && elements.vaultName !== "off") {
-        el.createDiv(`plumage-mini-${elements.vaultName}`).setCssProps({ "background-color": shades.plain });
+        el.createDiv(`plumage-mini-${elements.vaultName}`).setCssProps({ "--plumage-mini-fill": shades.plain });
       }
     }
     const tab = shades.surfaces["active-tab"];
-    if (tab) picture.createDiv("plumage-mini-tab").setCssProps({ "background-color": tab.bg });
+    if (tab) picture.createDiv("plumage-mini-tab").setCssProps({ "--plumage-mini-fill": tab.bg });
     picture.toggleClass("plumage-mini-dividers", elements.dividers);
     picture.setCssProps({ "--plumage-mini-divider": shades.plain });
-    if (elements.edge !== "off") picture.createDiv(`plumage-mini-edge plumage-mini-${elements.edge}`).setCssProps({ color: shades.plain });
+    if (elements.edge !== "off") picture.createDiv(`plumage-mini-edge plumage-mini-${elements.edge}`).setCssProps({ "--plumage-mini-fill": shades.plain });
   }
 
   /** A card for each part, drawn with that part alone. Pressing one steps to its next choice, and the dots show where it is. */
