@@ -6,7 +6,7 @@ An Obsidian plugin that gives each vault its own colour, so you can tell your wi
 
 ## Themes
 
-Checked with the default theme and the 20 most downloaded community themes. Frame, the default look, colours the window on all of them. Plumage's colours replace the theme's on the parts it colours. Some themes have text or icons that are hard to read with some colours. The [theme check](docs/dev/theme-check.md) lists them.
+Checked with the default theme and the 20 most downloaded community themes. Frame, the default look, colours the window on all of them. Plumage's colours replace the theme's on the parts it colours. Text and icons on the coloured parts stay readable on all of them. The [theme check](docs/dev/theme-check.md) lists them.
 
 ## Development
 
