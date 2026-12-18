@@ -324,6 +324,103 @@ body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar:not(.plum
   color: var(--plumage-t-text-normal) !important;
 }
 
+/* Inside a coloured sidebar. Themes colour rows, icons and boxes there by their own rules, which would leave
+   their text on our background or our text on theirs. So each kind of element is given both from us. */
+
+/* Panels and rows are see-through, so the sidebar's colour shows. */
+:is(
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tab-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tab-container
+) :is(.workspace-leaf, .workspace-leaf-content, .view-content, .nav-header, .nav-buttons-container, .nav-files-container, .search-result-container, .search-results-children, .backlink-pane, .outgoing-link-pane, .tag-container, .tree-item, .tree-item-self, .tree-item-inner, .tree-item-children, .search-input-container, .search-row) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+:is(
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tab-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tab-container
+) .tree-item-self {
+  color: var(--plumage-ink) !important;
+  opacity: 1 !important;
+}
+
+:is(
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tab-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tab-container
+) :is(.nav-file-title, .nav-folder-title):not(.is-active, .is-selected, .has-focus, :hover) {
+  color: var(--plumage-muted) !important;
+}
+
+:is(
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tab-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tab-container
+) .tree-item-self:is(.is-active, .is-selected, .has-focus, .is-clickable:hover, .tappable:hover) {
+  background-color: var(--plumage-hover) !important;
+}
+
+:is(
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tab-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tab-container
+) :is(.tree-item-inner, .tree-item-inner-text, .nav-file-title-content, .nav-folder-title-content) {
+  color: inherit !important;
+  opacity: 1 !important;
+}
+
+:is(
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tab-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tab-container
+) :is(.tree-item-inner-subtext, .tree-item-flair, .nav-file-tag, .pane-empty, .search-empty-state, .search-result-file-match, .tree-item-icon, .collapse-icon, .clickable-icon) {
+  color: var(--plumage-muted) !important;
+  opacity: 1 !important;
+}
+
+:is(
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tab-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tab-container
+) .clickable-icon:is(.is-active, :hover) {
+  color: var(--plumage-ink) !important;
+  background-color: var(--plumage-hover) !important;
+}
+
+:is(
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tab-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tab-container
+) .search-result-file-match {
+  background-color: var(--plumage-hover) !important;
+  background-image: none !important;
+}
+
+:is(
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tab-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tab-container
+) input:is([type="search"], [type="text"]) {
+  background-color: var(--plumage-hover) !important;
+  background-image: none !important;
+  color: var(--plumage-ink) !important;
+  border-color: color-mix(in srgb, var(--plumage-ink) 30%, transparent) !important;
+}
+
+:is(
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tab-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tab-container
+) input::placeholder {
+  color: var(--plumage-muted) !important;
+  opacity: 1 !important;
+}
+
+/* Icons drawn with their own colour take the colour of what holds them. */
+:is(
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tab-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tab-container
+) :is(.tree-item-icon, .collapse-icon, .clickable-icon) svg,
+:is(
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar .workspace-tabs.mod-top > .workspace-tab-header-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container
+) .workspace-tab-header:not(.mod-root .workspace-tab-header.is-active) .workspace-tab-header-inner-icon svg {
+  color: inherit !important;
+}
+
 /* The sidebar itself, behind its contents. Text is left alone here: the tab strip above may not be coloured. */
 body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split {
   background-color: var(--plumage-left-sidebar-bg) !important;
