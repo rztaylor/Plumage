@@ -4,6 +4,10 @@ All notable changes are recorded here. Format follows Keep a Changelog.
 
 ## [Unreleased]
 
+### Fixed
+
+- A theme or snippet that builds its sidebar or note background with a colour mix or an OKLCH colour is now read as its real colour. Before, Plumage took it for Obsidian's default white or dark grey, so tinted sidebars, faded windows and link colours were worked out against the wrong background.
+
 ## [1.0.2] - 2026-12-18
 
 ### Removed

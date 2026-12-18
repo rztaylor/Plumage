@@ -24,6 +24,11 @@ export function linear(hex: string): number[] {
   });
 }
 
+/** The colour as hex from red, green and blue with the gamma curve removed: the reverse of `linear`. */
+export function fromLinear(rgb: number[]): string {
+  return toHex(rgb.map((v) => 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055)));
+}
+
 /** WCAG relative luminance, 0 to 1. */
 export function luminance(hex: string): number {
   const [r, g, b] = linear(hex);

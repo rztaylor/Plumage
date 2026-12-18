@@ -1,4 +1,4 @@
-import { mix, toHex } from "./core/colour";
+import { readReported } from "./core/reported";
 import { elementsOf, type Settings } from "./core/settings";
 import { shadesFor, type Theme } from "./core/shades";
 
@@ -108,16 +108,15 @@ function registerProbe(doc: Document) {
 /** A colour the theme sets, as hex. A see-through colour is laid over `over`, or not read without it. */
 function readColor(doc: Document, property: string, over?: string): string | null {
   // Read from the theme, not through a class: Obsidian may load styles.css after the plugin starts.
-  // A custom property registered as a colour computes to rgb() or rgba(), as background-color does,
-  // without setting a style on an element (the community directory's scan forbids that).
+  // A custom property registered as a colour computes to a colour the browser has resolved (variables followed,
+  // names and hsl() turned into rgb()), without setting a style on an element, which the directory's scan forbids.
+  // A colour mix or an ok* colour is reported in its own form: `readReported` knows which forms.
   const value = getComputedStyle(doc.body).getPropertyValue(property);
+  if (value.trim() === "") return null;
   registerProbe(doc);
   const probe = doc.body.createDiv();
   probe.setCssProps({ [PROBE]: value });
-  const rgb = /^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/.exec(getComputedStyle(probe).getPropertyValue(PROBE).trim());
+  const reported = getComputedStyle(probe).getPropertyValue(PROBE);
   probe.remove();
-  if (!rgb || value.trim() === "") return null;
-  const hex = toHex(rgb.slice(1, 4).map(Number));
-  if (rgb[4] === undefined) return hex;
-  return over && Number(rgb[4]) > 0 ? mix(hex, over, Number(rgb[4])) : null;
+  return readReported(reported, over);
 }
