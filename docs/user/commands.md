@@ -6,7 +6,7 @@ Open Obsidian's command palette and type "Plumage". None has a hotkey until you 
 |---|---|
 | Choose colour | Searches your saved colours and the presets by name. You can also type a hex colour, such as `#0f9d8a`. |
 | Open colour selector | Picks any colour by eye, or as RGB, HSV or hex |
-| Use a random colour | Picks one from the source chosen in settings |
+| Use a random colour | Picks one from the source chosen in settings, keeping clear of your other vaults' colours |
 | Make colour lighter, Make colour darker | Moves one small step. Run it again to go further. |
 | Save colour | Keeps a colour of your own in this vault's saved colours. Presets do not need saving |
 | Change look | Switches between Halo, Ribbon, Frame, Full plumage and your own mix |

@@ -9,6 +9,7 @@ import { canSave, onOpen, readSettings, withElement, withFavourite, withoutFavou
 import { Painter } from "./painter";
 import { ColourSelector } from "./selector";
 import { PlumageSettingTab } from "./settingsTab";
+import { Sharing } from "./sharing";
 
 export default class PlumagePlugin extends Plugin {
   settings: Settings = readSettings(null);
@@ -19,20 +20,24 @@ export default class PlumagePlugin extends Plugin {
     this.trying ? { ...this.settings, on: true, color: this.trying, dimUnfocused: false } : this.settings,
   );
   private settingTab = new PlumageSettingTab(this.app, this);
+  private sharing = new Sharing(this.app);
   /** A command held down changes the colour many times a second, so saving waits for a pause. */
   private save = debounce(() => void this.saveData(this.settings), 300, true);
 
   async onload() {
     const data: unknown = await this.loadData();
     this.settings = readSettings(data);
+    this.settings.favourites = this.sharing.joinSaved(this.settings.favourites);
     this.addSettingTab(this.settingTab);
     addCommands(this);
     const { workspace } = this.app;
     workspace.onLayoutReady(() => {
       this.painter.add(workspace.containerEl.doc);
       workspace.iterateAllLeaves((leaf) => this.painter.add(leaf.view.containerEl.doc));
+      this.sharing.announce(this.settings);
       this.colourNewVault(onOpen(data));
     });
+    this.registerDomEvent(window, "storage", (event) => this.otherVaultChanged(event));
     this.registerEvent(workspace.on("window-open", (_w, win) => this.painter.add(win.document)));
     this.registerEvent(workspace.on("window-close", (_w, win) => this.painter.remove(win.document)));
     this.registerEvent(workspace.on("css-change", () => this.refresh()));
@@ -43,13 +48,33 @@ export default class PlumagePlugin extends Plugin {
   }
 
   async onExternalSettingsChange() {
-    this.settings = readSettings(await this.loadData());
+    const settings = readSettings(await this.loadData());
+    // The file may come from another computer, whose saved colours are its own. Not saved back, or two computers
+    // that sync this file would each keep correcting the other.
+    this.settings = { ...settings, favourites: this.sharing.joinSaved(settings.favourites) };
+    this.sharing.announce(this.settings);
+    this.refresh();
+  }
+
+  /** Another vault on this computer changed its colour or the saved colours. */
+  private otherVaultChanged(event: StorageEvent) {
+    const what = this.sharing.changed(event);
+    if (what === "nothing") return;
+    // Our note was removed, by Forget in another vault or by hand, and this vault still has its colour.
+    if (what === "own") this.sharing.announce(this.settings);
+    const saved = what === "colours" ? null : this.sharing.joinSaved(this.settings.favourites);
+    if (saved && saved.join() !== this.settings.favourites.join()) {
+      // Kept in this vault's file too, so the colours survive if the shared list is lost.
+      this.settings = { ...this.settings, favourites: saved };
+      this.save();
+    }
     this.refresh();
   }
 
   /** Applies changed settings at once and saves them. */
   update(changes: Partial<Settings>) {
     this.settings = { ...this.settings, ...changes };
+    this.sharing.announce(this.settings);
     this.refresh();
     this.save();
   }
@@ -77,21 +102,36 @@ export default class PlumagePlugin extends Plugin {
   /** Gives the vault a random colour and returns it. */
   setRandomColor(): string {
     const { color: current, favourites, randomFrom: source } = this.settings;
-    const color = randomColor({ source, favourites, current });
+    const color = randomColor({ source, favourites, current, taken: this.sharing.taken() });
     this.update({ color, on: true });
     return color;
   }
 
-  /** Adds the vault's colour to the saved colours. Returns false, changing nothing, if it has none or it cannot be saved. */
+  /** The colours other vaults on this computer use, which a random colour keeps clear of. */
+  othersColours(): string[] {
+    return this.sharing.taken();
+  }
+
+  /** Forgets the colours of other vaults. Those that are open say theirs again at once. */
+  forgetOthers() {
+    this.sharing.forgetOthers();
+    this.refresh();
+  }
+
+  /** Adds the vault's colour to the saved colours, for every vault. Returns false, changing nothing, if it has none or it cannot be saved. */
   saveFavourite(): boolean {
     const { color } = this.settings;
     if (!color || !canSave(this.settings)) return false;
-    this.update(withFavourite(this.settings, color));
+    this.editFavourites((favourites) => withFavourite({ ...this.settings, favourites: [...favourites] }, color).favourites);
     return true;
   }
 
   removeFavourite(color: string) {
-    this.update(withoutFavourite(this.settings, color));
+    this.editFavourites((favourites) => withoutFavourite({ ...this.settings, favourites: [...favourites] }, color).favourites);
+  }
+
+  private editFavourites(edit: (favourites: readonly string[]) => string[]) {
+    this.update({ favourites: this.sharing.editSaved(this.settings.favourites, edit) });
   }
 
   openSelector() {
