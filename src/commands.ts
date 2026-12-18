@@ -30,7 +30,6 @@ export function addCommands(plugin: PlumagePlugin) {
   plugin.addCommand({ id: "random-colour", name: "Use a random colour", callback: () => void plugin.setRandomColor() });
   withColour("lighten", "Make colour lighter", (color) => step(color, "lighter"));
   withColour("darken", "Make colour darker", (color) => step(color, "darker"));
-  withColour("copy-colour", "Copy colour", (color) => void copy(color));
   withColour("save-favourite", "Save colour", (color) => {
     const preset = presetName(color);
     if (canSave(plugin.settings)) plugin.update({ favourites: withFavourite(plugin.settings, color).favourites });
@@ -39,14 +38,4 @@ export function addCommands(plugin: PlumagePlugin) {
   });
   withColour("change-look", "Change look", () => new LookPicker(plugin).open(), () => plugin.settings.on);
   withColour("toggle", "Turn colours on or off", () => plugin.update({ on: !plugin.settings.on }));
-}
-
-async function copy(color: string) {
-  try {
-    // The window in use, because a window in the background may not write to the clipboard.
-    await activeWindow.navigator.clipboard.writeText(color);
-    new Notice(`Copied ${color}.`);
-  } catch {
-    new Notice(`Could not copy the colour. It is ${color}.`);
-  }
 }

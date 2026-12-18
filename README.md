@@ -56,7 +56,7 @@ Turn off **Colour this vault**, or Plumage itself, and the window is exactly as 
 2. To change the colour or the look, open Settings and choose **Plumage**. Changes show at once.
 3. Do the same in your other vaults. Each vault keeps its own colour and settings.
 
-Everything is also in the command palette: type "Plumage" to choose a colour by name or hex, pick a random one, make it lighter or darker, copy it, change the look, or turn the colours off. None has a hotkey until you set one.
+Everything is also in the command palette: type "Plumage" to choose a colour by name or hex, pick a random one, make it lighter or darker, save it, change the look, or turn the colours off. None has a hotkey until you set one.
 
 The user guide has the details: [settings](https://github.com/rztaylor/Plumage/blob/main/docs/user/settings.md), [commands](https://github.com/rztaylor/Plumage/blob/main/docs/user/commands.md) and [themes](https://github.com/rztaylor/Plumage/blob/main/docs/user/themes.md).
 
@@ -72,7 +72,7 @@ The default theme and the 20 most downloaded community themes, in light and dark
 - **Each vault has its own settings.** A new vault doesn't know the colours or look you chose elsewhere, and two vaults can end up with the same colour.
 - **CSS snippets** cannot restyle a part Plumage colours unless they use `!important`. Switching that part off in **Custom** is simpler.
 
-Plumage makes no network requests. It writes to the clipboard only when you run **Copy colour**.
+Plumage makes no network requests and does not use the clipboard.
 
 ## Manual install
 
