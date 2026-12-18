@@ -1,7 +1,7 @@
 {
   "id": "plumage",
   "name": "Plumage",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.13.0",
   "description": "Give each vault its own colour, so you can tell your windows apart even when they share a theme. Inspired by Peacock for VS Code.",
   "author": "rztaylor",

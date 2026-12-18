@@ -4,6 +4,12 @@ All notable changes are recorded here. Format follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-18
+
+### Fixed
+
+- Plumage passes the community directory's release check. The pictures in Plumage's settings and the way it reads your theme's colours now style elements through CSS, as the directory requires; nothing you see changes.
+
 ## [1.0.0] - 2026-12-18
 
 The first release. Needs Obsidian 1.13 or later, on desktop. Tested on macOS; Windows and Linux have not been checked yet, so please report anything that looks wrong there.

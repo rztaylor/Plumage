@@ -1,6 +1,6 @@
 {
   "name": "plumage",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Plumage: give each Obsidian vault its own colour so you can tell them apart",
   "private": true,
   "license": "MIT",
