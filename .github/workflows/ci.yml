@@ -20,6 +20,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      # The community directory rebuilds main.js and compares it byte for byte; compare this with a local build.
+      - name: Release files' hashes
+        run: sha256sum main.js manifest.json styles.css
       # Obsidian's lint rules, as the community directory's scan runs them (about 10 seconds).
       - name: Obsidian lint
         run: node scripts/obsidian-lint.mjs

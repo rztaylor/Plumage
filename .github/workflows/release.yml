@@ -1,9 +1,14 @@
 name: Release
 
+# A pushed tag (1.2.3) builds, attests and publishes a release.
+# A push to the release-dry-run branch rehearses the same steps for manifest.json's version and publishes
+# nothing: the version and changelog checks report without stopping the run, and no release is created.
 on:
   push:
     tags:
       - "[0-9]+.[0-9]+.[0-9]+*"
+    branches:
+      - release-dry-run
 
 permissions:
   contents: write # create the GitHub release
@@ -13,19 +18,30 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      DRY_RUN: ${{ github.ref_type != 'tag' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
-      - name: Tag must match manifest.json, package.json and versions.json
-        run: node scripts/check-version.mjs "$GITHUB_REF_NAME"
-      - name: Release notes from the changelog
+      - name: Version being released
         run: |
-          awk -v head="## [$GITHUB_REF_NAME]" '/^## /{on = index($0, head) == 1; next} on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if [ "$DRY_RUN" = true ]; then
+            echo "VERSION=$(node -p 'require("./manifest.json").version')" >> "$GITHUB_ENV"
+          else
+            echo "VERSION=$GITHUB_REF_NAME" >> "$GITHUB_ENV"
+          fi
+      - name: Tag must match manifest.json, package.json and versions.json
+        continue-on-error: ${{ github.ref_type != 'tag' }}
+        run: node scripts/check-version.mjs "$VERSION"
+      - name: Release notes from the changelog
+        continue-on-error: ${{ github.ref_type != 'tag' }}
+        run: |
+          awk -v head="## [$VERSION]" '/^## /{on = index($0, head) == 1; next} on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
           if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
-            echo "CHANGELOG.md has no section for $GITHUB_REF_NAME" >&2
+            echo "CHANGELOG.md has no section for $VERSION" >&2
             exit 1
           fi
       - run: npm ci
@@ -33,6 +49,8 @@ jobs:
       - run: npm run build
       - name: Obsidian lint
         run: node scripts/obsidian-lint.mjs
+      - name: Release files' hashes
+        run: sha256sum main.js manifest.json styles.css
       # A signed record that these files were built by this workflow from this commit.
       # The community directory checks it; verify with `gh attestation verify <file> --repo rztaylor/Plumage`.
       - name: Attest release files
@@ -43,10 +61,11 @@ jobs:
             manifest.json
             styles.css
       - name: Create release
+        if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           pre=""
-          case "$GITHUB_REF_NAME" in *-*) pre="--prerelease";; esac
-          gh release create "$GITHUB_REF_NAME" main.js manifest.json styles.css \
-            --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" $pre
+          case "$VERSION" in *-*) pre="--prerelease";; esac
+          gh release create "$VERSION" main.js manifest.json styles.css \
+            --title "$VERSION" --notes-file "$RUNNER_TEMP/notes.md" $pre
