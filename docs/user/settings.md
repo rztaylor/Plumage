@@ -5,8 +5,8 @@ Open Obsidian's settings and choose **Plumage**. Changes show at once, and belon
 ## Colour
 
 - **Colour this vault:** turn it off to go back to the plain theme. Your colour is kept, and choosing a colour turns it on again.
-- **Random colours come from:** what **Random** picks from: any colour (the default), the presets, or your saved colours. Use the star to save randomly generated or manually entered colours that you like, then choose **Saved colours** to pick only from those. With none saved, the presets are used.
-- **Vault colour:** type a hex colour and press Enter, press the round button to open the colour selector, or press **Random**. The star keeps the colour in your saved colours.
+- **Random colours come from:** what **Random** picks from: any colour (the default), the presets, or your saved colours. **Saved colours** are the ones you starred. With none saved, the presets are used.
+- **Vault colour:** type a hex colour and press Enter, press the round button to open the colour selector, or press **Random**. Use the star to save randomly generated or manually entered colours that you like.
 - **Presets:** 24 colours named after birds.
 - **Saved colours:** colours you kept with the star. Press × to remove one.
 

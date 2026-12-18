@@ -68,7 +68,7 @@ export class PlumageSettingTab extends PluginSettingTab {
           this.row(
             {
               name: "Random colours come from",
-              desc: "What Random picks from. Use the star to save randomly generated or manually entered colours that you like, then choose Saved colours to pick only from those. With none saved, the presets are used.",
+              desc: "What Random picks from. Saved colours are the ones you starred; with none saved, the presets are used.",
               aliases: ["shuffle"],
             },
             (setting) => this.drawChoice(setting, RANDOM_NAMES, () => this.plugin.settings.randomFrom, (randomFrom) => this.plugin.update({ randomFrom })),
@@ -206,7 +206,8 @@ export class PlumageSettingTab extends PluginSettingTab {
       hex.value = color ?? "";
       pick.setCssProps({ "--plumage-swatch": color ?? "transparent" });
       star(color !== null && favourites.includes(color), color === null);
-      setting.setDesc(color ? (presetName(color) ?? "Your own colour") : "None yet. Pick one, or press random.");
+      const now = color ? (presetName(color) ?? "Your own colour") : "None yet. Pick one, or press Random";
+      setting.setDesc(`${now}. Use the star to save randomly generated or manually entered colours that you like.`);
     };
   }
 
