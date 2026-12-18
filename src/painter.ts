@@ -88,13 +88,29 @@ export function readTheme(doc: Document): Theme {
   };
 }
 
+const PROBE = "--plumage-probe";
+
+/** Registers the probe property in this window, once: each popout window has its own CSS registry. */
+function registerProbe(doc: Document) {
+  const css = doc.defaultView?.CSS;
+  if (!css?.registerProperty) return;
+  try {
+    css.registerProperty({ name: PROBE, syntax: "<color>", inherits: false, initialValue: "transparent" });
+  } catch {
+    // Already registered in this window.
+  }
+}
+
 /** A colour the theme sets, as hex. A see-through colour is laid over `over`, or not read without it. */
 function readColor(doc: Document, property: string, over?: string): string | null {
   // Read from the theme, not through a class: Obsidian may load styles.css after the plugin starts.
+  // A custom property registered as a colour computes to rgb() or rgba(), as background-color does,
+  // without setting a style on an element (the community directory's scan forbids that).
   const value = getComputedStyle(doc.body).getPropertyValue(property);
+  registerProbe(doc);
   const probe = doc.body.createDiv();
-  probe.setCssProps({ "background-color": value });
-  const rgb = /^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/.exec(getComputedStyle(probe).backgroundColor);
+  probe.setCssProps({ [PROBE]: value });
+  const rgb = /^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/.exec(getComputedStyle(probe).getPropertyValue(PROBE).trim());
   probe.remove();
   if (!rgb || value.trim() === "") return null;
   const hex = toHex(rgb.slice(1, 4).map(Number));
