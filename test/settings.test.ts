@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { LOOKS } from "../src/core/looks.ts";
-import { elementsOf, readSettings, withElement, withFavourite, withoutFavourite } from "../src/core/settings.ts";
+import { elementsOf, onOpen, readSettings, withElement, withFavourite, withoutFavourite } from "../src/core/settings.ts";
 
 const DEFAULTS = {
-  color: null, favourites: [], randomFrom: "presets", look: "frame", custom: LOOKS.frame, variation: "value", dimUnfocused: true,
+  on: true, color: null, favourites: [], randomFrom: "presets", look: "frame", custom: LOOKS.frame, variation: "value",
+  dimUnfocused: true, newVault: "random",
 };
 
 test("missing or unusable data gives the defaults", () => {
@@ -13,8 +14,8 @@ test("missing or unusable data gives the defaults", () => {
 
 test("good settings are kept", () => {
   const saved = {
-    color: "#0f9d8a", favourites: ["#112233"], randomFrom: "any", look: "custom",
-    custom: { ...LOOKS.full, activeTab: true }, variation: "hue", dimUnfocused: false,
+    on: false, color: "#0f9d8a", favourites: ["#112233"], randomFrom: "any", look: "custom",
+    custom: { ...LOOKS.full, activeTab: true }, variation: "hue", dimUnfocused: false, newVault: "ask",
   };
   assert.deepEqual(readSettings(saved), saved);
 });
@@ -49,4 +50,21 @@ test("a favourite is saved once and can be removed", () => {
   const one = withFavourite(readSettings(null), "#112233");
   assert.deepEqual(withFavourite(one, "#112233").favourites, ["#112233"]);
   assert.deepEqual(withoutFavourite(withFavourite(one, "#445566"), "#112233").favourites, ["#445566"]);
+});
+
+test("a vault without a colour gets what was chosen for new vaults", () => {
+  assert.equal(onOpen(null), "random");
+  assert.equal(onOpen({}), "random");
+  assert.equal(onOpen({ newVault: "ask" }), "ask");
+  assert.equal(onOpen({ newVault: "nothing" }), "nothing");
+  assert.equal(onOpen({ newVault: "maybe" }), "random");
+});
+
+test("a vault with a colour, colours turned off or an unreadable file is left alone", () => {
+  for (const newVault of ["random", "ask"]) {
+    assert.equal(onOpen({ color: "#0f9d8a", newVault }), "nothing");
+    assert.equal(onOpen({ color: "#0f9d8a", on: false, newVault }), "nothing");
+    assert.equal(onOpen({ on: false, newVault }), "nothing");
+  }
+  assert.equal(onOpen(undefined), "nothing");
 });

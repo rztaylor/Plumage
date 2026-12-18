@@ -42,7 +42,7 @@ export class Painter {
     this.clear(doc);
     const state = this.windows.get(doc);
     const settings = this.settings();
-    if (!state || !settings.color) return;
+    if (!state || !settings.on || !settings.color) return;
 
     const elements = elementsOf(settings);
     const dim = settings.dimUnfocused && !doc.body.hasClass("is-focused");

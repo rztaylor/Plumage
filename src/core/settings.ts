@@ -3,7 +3,13 @@ import { LOOKS, readElements, type ElementName, type Elements, type Look, type L
 import { VARIATIONS, type Variation } from "./oklch.ts";
 import { RANDOM_SOURCES, type RandomSource } from "./random.ts";
 
+/** What a vault without a colour gets when it opens. */
+export const NEW_VAULT_CHOICES = ["random", "ask", "nothing"] as const;
+export type NewVault = (typeof NEW_VAULT_CHOICES)[number];
+
 export interface Settings {
+  /** Whether the vault is coloured. Off keeps the colour for later. */
+  on: boolean;
   /** The vault's colour, or null before one is chosen. */
   color: string | null;
   favourites: string[];
@@ -13,6 +19,7 @@ export interface Settings {
   custom: Elements;
   variation: Variation;
   dimUnfocused: boolean;
+  newVault: NewVault;
 }
 
 /** Settings from saved data. Each damaged or missing field falls back on its own, so one bad value costs only itself. */
@@ -20,6 +27,7 @@ export function readSettings(data: unknown): Settings {
   const saved: Record<string, unknown> = data && typeof data === "object" ? { ...data } : {};
   const favourites = Array.isArray(saved.favourites) ? saved.favourites.map(readColor).filter((c) => c !== null) : [];
   return {
+    on: saved.on !== false,
     color: readColor(saved.color),
     favourites: [...new Set(favourites)],
     randomFrom: RANDOM_SOURCES.find((source) => source === saved.randomFrom) ?? "presets",
@@ -27,7 +35,17 @@ export function readSettings(data: unknown): Settings {
     custom: readElements(saved.custom),
     variation: VARIATIONS.find((variation) => variation === saved.variation) ?? "value",
     dimUnfocused: saved.dimUnfocused !== false,
+    newVault: NEW_VAULT_CHOICES.find((choice) => choice === saved.newVault) ?? "random",
   };
+}
+
+/**
+ * What to do about a missing colour as the vault opens. `data` is what Obsidian loaded: null for no file, undefined for
+ * one it could not read. An unreadable file may hold a colour, so it is left alone.
+ */
+export function onOpen(data: unknown): NewVault {
+  const { on, color, newVault } = readSettings(data);
+  return data === undefined || !on || color ? "nothing" : newVault;
 }
 
 /** What the current look colours. */

@@ -7,5 +7,7 @@ All notable changes are recorded here. Format follows Keep a Changelog.
 ### Added
 
 - Give a vault its own colour: one of 24 presets named after birds, a colour you pick or type, or a random one. Save favourites for later.
+- A vault without a colour gets a random one when it opens. Plumage can ask or do nothing instead.
+- Turn the colours off for a vault without losing the one you chose.
 - Four looks, from Ribbon to Full plumage, and a switch for each part of the window.
 - Settings to shade the sidebars differently and to fade the colours when the window is not in use.
