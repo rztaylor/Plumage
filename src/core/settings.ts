@@ -40,6 +40,15 @@ export function withElement<K extends ElementName>(settings: Settings, name: K, 
   return { ...settings, look: "custom", custom: { ...elementsOf(settings), [name]: choice } };
 }
 
+export function withFavourite(settings: Settings, color: string): Settings {
+  if (settings.favourites.includes(color)) return settings;
+  return { ...settings, favourites: [...settings.favourites, color] };
+}
+
+export function withoutFavourite(settings: Settings, color: string): Settings {
+  return { ...settings, favourites: settings.favourites.filter((favourite) => favourite !== color) };
+}
+
 function readLook(value: unknown): Look {
   if (value === "custom") return value;
   return (Object.keys(LOOKS) as LookName[]).find((look) => look === value) ?? "frame";

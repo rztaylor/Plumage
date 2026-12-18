@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { LOOKS } from "../src/core/looks.ts";
-import { elementsOf, readSettings, withElement } from "../src/core/settings.ts";
+import { elementsOf, readSettings, withElement, withFavourite, withoutFavourite } from "../src/core/settings.ts";
 
 const DEFAULTS = {
   color: null, favourites: [], randomFrom: "presets", look: "frame", custom: LOOKS.frame, variation: "value", dimUnfocused: true,
@@ -43,4 +43,10 @@ test("changing one element makes a custom look that starts from the look before 
   assert.equal(changed.look, "custom");
   assert.deepEqual(elementsOf(changed), { ...LOOKS.halo, statusBar: "tint" });
   assert.deepEqual(elementsOf(halo), LOOKS.halo);
+});
+
+test("a favourite is saved once and can be removed", () => {
+  const one = withFavourite(readSettings(null), "#112233");
+  assert.deepEqual(withFavourite(one, "#112233").favourites, ["#112233"]);
+  assert.deepEqual(withoutFavourite(withFavourite(one, "#445566"), "#112233").favourites, ["#445566"]);
 });

@@ -71,3 +71,28 @@ export function readElements(data: unknown): Elements {
     links: pick("links"),
   };
 }
+
+/** Which parts of Obsidian's window are on screen. The rest cannot be hidden. */
+export interface OnScreen {
+  ribbon: boolean;
+  leftSidebar: boolean;
+  rightSidebar: boolean;
+}
+
+/** Whether a look shows: "nothing" if no coloured part is on screen, "no-ribbon" if it colours a hidden ribbon. */
+export function showing(elements: Elements, onScreen: OnScreen): "ok" | "no-ribbon" | "nothing" {
+  const shown =
+    elements.edge !== "off" ||
+    elements.titleBar !== "off" ||
+    elements.statusBar !== "off" ||
+    elements.activeTab ||
+    elements.dividers ||
+    elements.links ||
+    (elements.ribbon !== "off" && onScreen.ribbon) ||
+    (elements.leftSidebar !== "off" && onScreen.leftSidebar) ||
+    (elements.rightSidebar !== "off" && onScreen.rightSidebar) ||
+    // The vault's name sits at the foot of the left sidebar.
+    (elements.vaultName !== "off" && onScreen.leftSidebar);
+  if (!shown) return "nothing";
+  return elements.ribbon !== "off" && !onScreen.ribbon ? "no-ribbon" : "ok";
+}

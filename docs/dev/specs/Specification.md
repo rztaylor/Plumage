@@ -55,10 +55,13 @@ Obsidian installs plugins per vault, so Plumage can only colour vaults where it 
 
 ## Settings
 
-1. **Colour:** current colour, presets, favourites, random.
-2. **Look:** the four looks, then the element switches.
-3. **Adjustments:** variation, dim when not focused.
-4. **New vaults:** what to do without a colour, and where random colours come from.
+1. **Colour:** current colour, presets, favourites, random, and where random colours come from.
+2. **Look:** the four looks and Custom, each with a small picture in the vault's colour.
+3. **Parts of the window:** the element switches.
+4. **Adjustments:** variation (only while a sidebar is coloured), dim when not focused.
+5. **New vaults:** what to do without a colour. Arrives with the behaviour itself (PLU-6).
+
+A look whose coloured parts are all hidden says so under the looks, as does one that colours a hidden ribbon.
 
 Changes apply at once. Settings are searchable in Obsidian's settings search.
 

@@ -30,3 +30,8 @@ export const PRESETS: readonly Preset[] = [
   { name: "Spoonbill", color: "#f3a8c7" },
   { name: "Heron", color: "#64748b" },
 ];
+
+/** The preset's name, or null for any other colour. */
+export function presetName(color: string): string | null {
+  return PRESETS.find((preset) => preset.color === color)?.name ?? null;
+}
