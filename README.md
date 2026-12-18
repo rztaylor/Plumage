@@ -1,21 +1,89 @@
 # Plumage
 
-An Obsidian plugin that gives each vault its own colour, so you can tell your windows apart even when they share a theme. Inspired by [Peacock](https://github.com/johnpapa/vscode-peacock) for VS Code.
+![Three Obsidian windows, each framed in its own colour (teal, red and yellow), beside the headline "Every vault in its own colour, from a faint halo to full plumage", 24 colour swatches, and the same window in the four looks: Halo, Ribbon, Frame and Full plumage](https://raw.githubusercontent.com/rztaylor/Plumage/main/docs/media/hero.jpg)
 
-**Status: in development, not released yet.** Choosing a colour and a look works; see the guides to [settings](docs/user/settings.md), [commands](docs/user/commands.md) and [themes](docs/user/themes.md).
+Plumage gives each vault its own colour, so you can tell your windows apart at a glance, even when they all share a theme. Work in teal, home in red, research in yellow: you know which vault you're in before you read a word. Inspired by [Peacock](https://github.com/johnpapa/vscode-peacock) for VS Code.
 
-## Themes
+Pick one of 24 presets named after birds, or any colour you like, then choose how much of the window it colours: a faint halo, the ribbon, the frame or full plumage, or mix your own. It works over the themes you already use, and it never touches your notes, your theme or Obsidian's settings.
 
-Checked with the default theme and the 20 most downloaded community themes. Frame, the default look, colours the window on all of them. Plumage's colours replace the theme's on the parts it colours. Text and icons on the coloured parts stay readable on all of them. The [theme check](docs/dev/theme-check.md) lists them.
+To install it, open Settings, Community plugins, search for **Plumage**, then install and enable it. To install by hand instead, see [Manual install](https://github.com/rztaylor/Plumage#manual-install) near the end.
 
-## Development
+## From a faint halo to full plumage
 
-Needs Node.js 24 or later.
+Four looks, from a glowing line round the window to colour almost everywhere. Frame, the default, colours the title bar, ribbon and status bar, so the colour is always in view without getting in the way of your notes.
 
-```bash
-npm ci
-npm test
-npm run build
-```
+![The same Obsidian window in the four looks: Halo in orange, Ribbon in blue, Frame in purple and Full plumage in green](https://raw.githubusercontent.com/rztaylor/Plumage/main/docs/media/listing/slide-2.png)
 
-Licence: [MIT](LICENSE).
+## Presets and saved colours
+
+24 presets named after birds, from Cardinal to Kingfisher. Found a colour of your own you like? Star it to keep it with your saved colours. Undecided? Press **Random**.
+
+![Plumage's settings: the vault colour, the 24 presets and two saved colours](https://raw.githubusercontent.com/rztaylor/Plumage/main/docs/media/listing/captures/settings-colour-dark.jpg)
+
+## Any colour you like
+
+The colour selector picks any colour by eye, as HSV or RGB, or as hex. The window behind it shows the colour as you go, and the pipette picks a colour from anywhere on the screen.
+
+![The colour selector open over an Obsidian window, which already shows the purple being tried](https://raw.githubusercontent.com/rztaylor/Plumage/main/docs/media/listing/captures/work-selector-dark.jpg)
+
+## Or mix your own
+
+Choose **Custom** and colour exactly the parts you want: the edge, title bar, ribbon, sidebars, status bar, the vault's name, the active tab, the dividers and links. Each part has a card with a little picture of what it colours.
+
+![A window with a glowing pink edge, solid title bar and tinted sidebar, beside the settings cards that made that mix](https://raw.githubusercontent.com/rztaylor/Plumage/main/docs/media/listing/slide-3.png)
+
+## Your colour, over any theme
+
+Plumage's colour wins on the parts it colours, so it works with the themes you already use, and text on the coloured parts stays readable. Everything else is left exactly as your theme made it.
+
+![Three windows in the Border, Minimal and Things themes, each still framed in its vault's colour](https://raw.githubusercontent.com/rztaylor/Plumage/main/docs/media/listing/slide-4.png)
+
+## New vaults ask for a colour
+
+Open a vault without a colour and Plumage asks you to choose one. If you'd rather not be asked, it can pick a random colour and tell you which, or do nothing.
+
+![The "Choose a colour for this vault" prompt in a new vault](https://raw.githubusercontent.com/rztaylor/Plumage/main/docs/media/listing/captures/work-prompt-dark.jpg)
+
+## Turn it off, nothing has changed
+
+Turn off **Colour this vault**, or Plumage itself, and the window is exactly as it was. Your colour is kept for when you want it back.
+
+![The same window with its colour off and on](https://raw.githubusercontent.com/rztaylor/Plumage/main/docs/media/listing/slide-5.png)
+
+## Quick start
+
+1. Install and enable Plumage. It asks you to choose a colour for the vault: pick a preset, or press **Random**.
+2. To change the colour or the look, open Settings and choose **Plumage**. Changes show at once.
+3. Do the same in your other vaults. Each vault keeps its own colour and settings.
+
+Everything is also in the command palette: type "Plumage" to choose a colour by name or hex, pick a random one, make it lighter or darker, copy it, change the look, or turn the colours off. None has a hotkey until you set one.
+
+The user guide has the details: [settings](https://github.com/rztaylor/Plumage/blob/main/docs/user/settings.md), [commands](https://github.com/rztaylor/Plumage/blob/main/docs/user/commands.md) and [themes](https://github.com/rztaylor/Plumage/blob/main/docs/user/themes.md).
+
+## Themes checked
+
+The default theme and the 20 most downloaded community themes, in light and dark where they have both: Minimal, Things, AnuPpuccin, Blue Topaz, Obsidian Nord, Atom, Wasp, Typewriter, ITS Theme, Willemstad, Obsidian gruvbox, Catppuccin, Shimmering Focus, Prism, Border, Tokyo Night, Dracula for Obsidian, Everforest, GitHub Theme and Cybertron. Every look colours what it should on all of them, and text and icons on the coloured parts stay readable. The [theme check](https://github.com/rztaylor/Plumage/blob/main/docs/dev/theme-check.md) has the details.
+
+## Known limits
+
+- **Desktop only.** Plumage has not been tried on phones or tablets yet.
+- **Checked on macOS.** Windows and Linux draw the title bar their own way and have not been checked yet. If something looks wrong there, please [open an issue](https://github.com/rztaylor/Plumage/issues) with a screenshot.
+- **Needs Obsidian 1.13 or later.**
+- **Each vault has its own settings.** A new vault doesn't know the colours or look you chose elsewhere, and two vaults can end up with the same colour.
+- **CSS snippets** cannot restyle a part Plumage colours unless they use `!important`. Switching that part off in **Custom** is simpler.
+
+Plumage makes no network requests. It writes to the clipboard only when you run **Copy colour**.
+
+## Manual install
+
+1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/rztaylor/Plumage/releases/latest).
+2. Put them in a folder called `plumage` inside your vault's `.obsidian/plugins/` folder.
+3. Reload Obsidian, then enable Plumage in Settings, Community plugins.
+
+## Contributing
+
+Bug reports and ideas are welcome as [issues](https://github.com/rztaylor/Plumage/issues). To build or test Plumage, see [CONTRIBUTING.md](https://github.com/rztaylor/Plumage/blob/main/CONTRIBUTING.md).
+
+## Licence
+
+[MIT](https://github.com/rztaylor/Plumage/blob/main/LICENSE).
