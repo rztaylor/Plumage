@@ -76,7 +76,11 @@ export class Painter {
   }
 }
 
-/** The theme's own backgrounds. Read with Plumage's classes off, so its colours are never mistaken for the theme's. */
+/**
+ * The theme's own backgrounds. The painter reads them with Plumage's classes off, so its colours are never mistaken
+ * for the theme's. The settings page reads them with the classes on, which gives the same answer because
+ * `styles.css` sets these variables only on parts inside the window, never on the body read here; keep it that way.
+ */
 export function readTheme(doc: Document): Theme {
   const dark = doc.body.hasClass("theme-dark");
   const note = readColor(doc, "--background-primary") ?? (dark ? "#1c1c1c" : "#ffffff");

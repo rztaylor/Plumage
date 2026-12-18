@@ -1,6 +1,6 @@
 # Release
 
-- Released: 1.0.0 on 2026-12-18 (Obsidian 1.13.0 and later, desktop). Semver; the tag equals `manifest.json` `version` with no `v`.
+- Released: 1.0.0, 1.0.1 and 1.0.2 on 2026-12-18 (Obsidian 1.13.0 and later, desktop). The directory scans each version once, so a fix needs a new version, never a retag of one already scanned. 1.0.1 was the first to pass its check; 1.0.2 removed Copy colour so the review no longer discloses clipboard use. Semver; the tag equals `manifest.json` `version` with no `v`.
 - After each release: download the three files, `gh attestation verify <file> --repo rztaylor/Plumage`, compare `main.js` with a local build of the tag, and install into a clean vault.
 - `minAppVersion` `1.13.0`: the settings page uses the declarative settings API added in 1.13.0. Raise it only for a feature that needs it, and record why in `docs/dev/decisions.md`.
 - `versions.json`: one line per released version only.
