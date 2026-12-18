@@ -90,10 +90,10 @@ export class PlumageSettingTab extends PluginSettingTab {
           this.row(
             {
               name: "Order of names",
-              desc: "Window menus and switchers list each window by its title, and cut a long one short. Putting the vault first keeps it in view.",
+              desc: "For every vault on this computer that has Plumage. Putting the vault first keeps it in view where window menus and switchers cut a title short.",
               aliases: ["title", "vault name", "version", "window menu", "switcher", "taskbar"],
             },
-            (setting) => this.drawChoice(setting, TITLE_NAMES, () => this.plugin.settings.windowTitle, (windowTitle) => this.plugin.update({ windowTitle })),
+            (setting) => this.drawChoice(setting, TITLE_NAMES, () => this.plugin.settings.windowTitle, (windowTitle) => this.plugin.setTitleOrder(windowTitle)),
           ),
         ],
       },

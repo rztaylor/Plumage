@@ -95,6 +95,7 @@ Choose colour, open colour selector, random colour, lighten, darken, save colour
 
 Built in 1.1.0 (PLU-42). An extra, outside the colour promise: it is in the README but not on the listing's slides.
 
+- One choice for every vault on the computer, kept in the shared store as `plumage-window-title`; see "Sharing between vaults". Each vault keeps a copy in `data.json` (`windowTitle`). The stored choice wins; with none stored, a vault's copy is used and, unless it is the default, stored. An open vault follows a change at once through the `storage` event.
 - Four orders: page - vault - version (Obsidian's own, the default, which changes nothing), vault - page - version, vault - page, and page - vault.
 - Obsidian writes "page - vault - Obsidian 1.2.3" to each window's `document.title` whenever the open note changes. Plumage watches each window's title and rewrites it after Obsidian does. No Obsidian function is wrapped.
 - Only a title in Obsidian's own form is rewritten. Anything else, such as one another plugin has set, is left alone.
@@ -118,7 +119,8 @@ Built in 1.1.0 (PLU-32), on the findings of the trial recorded below.
 - **Seen at once.** The entries are read afresh at each draw, and a `storage` event brings the saved colours in an open settings page up to date, so no vault needs a restart.
 - **Stale entries.** An entry not refreshed for 180 days is ignored, and deleted by the next vault to open. This is the one case where a vault removes another's entry; a vault that was only away writes its entry again when it opens. There is no list of other vaults' colours in settings and no button to clear them: the user chose to have none. An open vault that sees its own entry removed writes it again.
 - **Saved colours.** One list, `plumage-saved`: `{"id": "...", "colours": [...]}`. A vault remembers, in its own per-computer storage (`app.saveLocalStorage`), the id of the list it has joined. Opening with a list it has joined, it takes the list as it is, so a colour removed elsewhere stays removed. Meeting a list it has not joined (the first open after upgrading, or after the store was emptied), it adds its own saved colours to it. With no list, it starts one from its own. Each vault keeps a copy in `data.json`, which is what makes losing the store harmless.
-- **Synced settings.** A `data.json` that arrives from another computer does not replace the saved colours shown, and showing the shared list is not written back, so two computers that sync the file do not correct each other in turn.
+- **Title order.** One value, `plumage-window-title`, read and written like the saved colours but with no list to join; see "Window title".
+- **Synced settings.** A `data.json` that arrives from another computer does not replace the saved colours or title order shown, and showing the shared list is not written back, so two computers that sync the file do not correct each other in turn.
 - **Without the store.** If storage cannot be read or written, or Obsidian does not say which vault this is, nothing is shared: Random draws as it did in 1.0, saved colours stay in the vault, and no error is shown.
 - Not checked: Windows, Linux, a full restart of Obsidian with this build (the trial covered that the store survives one).
 

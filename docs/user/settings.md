@@ -1,12 +1,12 @@
 # Settings
 
-Open Obsidian's settings and choose **Plumage**. Changes show at once, and belong to this vault only, except the saved colours, which every vault on this computer shares.
+Open Obsidian's settings and choose **Plumage**. Changes show at once, and belong to this vault only, except the saved colours and the order of names in window titles, which every vault on this computer shares.
 
 ## Window title
 
-- **Order of names:** the order of the names in each window's title. Obsidian's own is **Page - Vault - Version**, such as "Q4 roadmap - Work - Obsidian 1.15.1", and that is the default, which leaves titles alone. **Vault - Page - Version** puts the vault first. **Vault - Page** and **Page - Vault** also leave out Obsidian's version.
+- **Order of names:** the order of the names in each window's title, for every vault on this computer that has Plumage. Choose it in one vault and the others follow at once, open or not. Obsidian's own is **Page - Vault - Version**, such as "Q4 roadmap - Work - Obsidian 1.15.1", and that is the default, which leaves titles alone. **Vault - Page - Version** puts the vault first. **Vault - Page** and **Page - Vault** also leave out Obsidian's version.
 
-Window menus, the Dock and window switchers list each window by its title and cut a long one short, so putting the vault first keeps it in view. On macOS the title does not show in the window itself. The change covers the main window and popout windows, follows you as you switch notes, and works whether or not the vault is coloured. Obsidian's separate Settings window keeps its own title. If another plugin has rewritten a title, Plumage leaves that title alone. Choosing the default, or turning Plumage off, gives back Obsidian's titles exactly.
+Window menus, the Dock and window switchers list each window by its title and cut a long one short, so putting the vault first keeps it in view. On macOS the title does not show in the window itself. The change covers the main window and popout windows, follows you as you switch notes, and works whether or not the vault is coloured. Obsidian's separate Settings window keeps its own title. If another plugin has rewritten a title, Plumage leaves that title alone. Choosing the default gives back Obsidian's titles exactly, in every vault; turning Plumage off does so for that vault. A vault without Plumage keeps Obsidian's titles.
 
 ## Colour
 

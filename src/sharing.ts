@@ -1,6 +1,7 @@
 import type { App } from "obsidian";
 import type { Settings } from "./core/settings";
-import { ENTRY_PREFIX, entryFor, joinSaved, othersColours, readSaved, SAVED_KEY, staleKeys, writeSaved } from "./core/shared";
+import { ENTRY_PREFIX, entryFor, joinSaved, othersColours, readSaved, SAVED_KEY, staleKeys, TITLE_KEY, writeSaved } from "./core/shared";
+import { readOrder, sharedOrder, type TitleOrder } from "./core/title";
 import { sharedStore, vaultId } from "./obsidian";
 
 /** Where this vault remembers, on this computer only, which shared list of saved colours it has joined. */
@@ -66,12 +67,24 @@ export class Sharing {
     return colours;
   }
 
+  /** The order of names in window titles that every vault uses. `own` is this vault's copy, used if none is stored. */
+  titleOrder(own: TitleOrder): TitleOrder {
+    const { order, write } = sharedOrder(readOrder(sharedStore.get(TITLE_KEY)), own);
+    if (write) sharedStore.set(TITLE_KEY, order);
+    return order;
+  }
+
+  /** Chooses the order of names for every vault. */
+  setTitleOrder(order: TitleOrder) {
+    sharedStore.set(TITLE_KEY, order);
+  }
+
   /** What another vault changed, if the event is one of ours. Our own changes do not come back as events. */
-  changed(event: StorageEvent): "nothing" | "saved" | "own" {
+  changed(event: StorageEvent): "nothing" | "shared" | "own" {
     if (!sharedStore.owns(event)) return "nothing";
     // No key means the whole store was emptied.
     if (event.key === null) return "own";
-    if (event.key === SAVED_KEY) return "saved";
+    if (event.key === SAVED_KEY || event.key === TITLE_KEY) return "shared";
     // Another vault's colour needs nothing done: the colours are read afresh at each random draw.
     return event.key === this.own && event.newValue === null ? "own" : "nothing";
   }

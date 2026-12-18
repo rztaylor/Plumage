@@ -6,7 +6,8 @@ Product and design decisions, newest first. Each records what was decided, why, 
 
 - Decision: build the option to reorder each window's title for 1.1.0, as a dropdown of four orders, first on the settings page. It is in the README with a picture but on none of the listing's slides.
 - Why: the user asked for it, having parked it earlier the same day as a nice-to-have. It helps where colour fails: colour blindness, two vaults with one colour, screen readers.
-- Rules out: presenting it as a core feature, and any separator or prefix other than Obsidian's own " - ".
+- One choice for all vaults: the user judged a per-vault setting pointless, because the value is a consistent list of windows. It is kept in the store vaults share, so it covers vaults on one computer that have Plumage.
+- Rules out: a per-vault title order, presenting it as a core feature, and any separator or prefix other than Obsidian's own " - ".
 
 ## 2026-12-18: A colour is close to another when the two look alike overall (PLU-32)
 

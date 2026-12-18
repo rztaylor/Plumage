@@ -4,6 +4,7 @@ import { addCommands } from "./commands";
 import { parseHex } from "./core/colour";
 import type { ElementName, Elements } from "./core/looks";
 import { presetName, PRESETS } from "./core/presets";
+import type { TitleOrder } from "./core/title";
 import { randomColor } from "./core/random";
 import { canSave, onOpen, readSettings, withElement, withFavourite, withoutFavourite, type NewVault, type Settings } from "./core/settings";
 import { Painter } from "./painter";
@@ -28,8 +29,7 @@ export default class PlumagePlugin extends Plugin {
 
   async onload() {
     const data: unknown = await this.loadData();
-    this.settings = readSettings(data);
-    this.settings.favourites = this.sharing.joinSaved(this.settings.favourites);
+    this.settings = this.withShared(readSettings(data));
     this.addSettingTab(this.settingTab);
     addCommands(this);
     const { workspace } = this.app;
@@ -58,23 +58,28 @@ export default class PlumagePlugin extends Plugin {
 
   async onExternalSettingsChange() {
     const settings = readSettings(await this.loadData());
-    // The file may come from another computer, whose saved colours are its own. Not saved back, or two computers
+    // The file may come from another computer, whose saved colours and title order are its own. Not saved back, or two computers
     // that sync this file would each keep correcting the other.
-    this.settings = { ...settings, favourites: this.sharing.joinSaved(settings.favourites) };
+    this.settings = this.withShared(settings);
     this.sharing.announce(this.settings);
     this.refresh();
   }
 
-  /** Another vault on this computer changed its colour or the saved colours. */
+  /** The settings with what every vault on this computer shares: the saved colours and the order of names in titles. */
+  private withShared(settings: Settings): Settings {
+    return { ...settings, favourites: this.sharing.joinSaved(settings.favourites), windowTitle: this.sharing.titleOrder(settings.windowTitle) };
+  }
+
+  /** Another vault on this computer changed the saved colours or the title order, or this vault's note was removed. */
   private otherVaultChanged(event: StorageEvent) {
     const what = this.sharing.changed(event);
     if (what === "nothing") return;
     // Our note was removed, by hand or with the whole store, and this vault still has its colour.
     if (what === "own") this.sharing.announce(this.settings);
-    const saved = this.sharing.joinSaved(this.settings.favourites);
-    if (saved.join() !== this.settings.favourites.join()) {
-      // Kept in this vault's file too, so the colours survive if the shared list is lost.
-      this.settings = { ...this.settings, favourites: saved };
+    const shared = this.withShared(this.settings);
+    if (shared.favourites.join() !== this.settings.favourites.join() || shared.windowTitle !== this.settings.windowTitle) {
+      // Kept in this vault's file too, so they survive if the shared store is lost.
+      this.settings = shared;
       this.save();
     }
     this.refresh();
@@ -106,6 +111,12 @@ export default class PlumagePlugin extends Plugin {
     const color = parseHex(value);
     if (color) this.update({ color, on: true });
     return color !== null;
+  }
+
+  /** Chooses the order of names in window titles, for every vault on this computer. */
+  setTitleOrder(windowTitle: TitleOrder) {
+    this.sharing.setTitleOrder(windowTitle);
+    this.update({ windowTitle });
   }
 
   /** Gives the vault a random colour and returns it. */

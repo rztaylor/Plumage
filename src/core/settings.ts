@@ -23,7 +23,7 @@ export interface Settings {
   variation: Variation;
   dimUnfocused: boolean;
   newVault: NewVault;
-  /** The order of the names in each window's title. Obsidian's own order leaves titles alone. */
+  /** The order of the names in each window's title. Obsidian's own order leaves titles alone. Shared by every vault on the computer; this is the vault's copy. */
   windowTitle: TitleOrder;
 }
 
