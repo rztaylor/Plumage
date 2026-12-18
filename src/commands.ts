@@ -1,7 +1,7 @@
 import { Notice } from "obsidian";
 import { shift } from "./core/oklch";
 import { presetName } from "./core/presets";
-import { withFavourite } from "./core/settings";
+import { canSave, withFavourite } from "./core/settings";
 import type PlumagePlugin from "./main";
 import { ColourPicker, LookPicker } from "./pickers";
 
@@ -31,11 +31,11 @@ export function addCommands(plugin: PlumagePlugin) {
   withColour("lighten", "Make colour lighter", (color) => step(color, "lighter"));
   withColour("darken", "Make colour darker", (color) => step(color, "darker"));
   withColour("copy-colour", "Copy colour", (color) => void copy(color));
-  withColour("save-favourite", "Save colour to favourites", (color) => {
-    const name = presetName(color) ?? color;
-    const saved = plugin.settings.favourites.includes(color);
-    if (!saved) plugin.update({ favourites: withFavourite(plugin.settings, color).favourites });
-    new Notice(saved ? `${name} is already in your favourites.` : `Saved ${name} to your favourites.`);
+  withColour("save-favourite", "Save colour", (color) => {
+    const preset = presetName(color);
+    if (canSave(plugin.settings)) plugin.update({ favourites: withFavourite(plugin.settings, color).favourites });
+    else return void new Notice(preset ? `${preset} is a preset, so it does not need saving.` : `${color} is already in your saved colours.`);
+    new Notice(`Added ${color} to your saved colours.`);
   });
   withColour("change-look", "Change look", () => new LookPicker(plugin).open(), () => plugin.settings.on);
   withColour("toggle", "Turn colours on or off", () => plugin.update({ on: !plugin.settings.on }));

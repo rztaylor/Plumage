@@ -5,10 +5,10 @@ Open Obsidian's settings and choose **Plumage**. Changes show at once, and belon
 ## Colour
 
 - **Colour this vault:** turn it off to go back to the plain theme. Your colour is kept, and choosing a colour turns it on again.
-- **Vault colour:** type a hex colour and press Enter, press the round button to open the colour selector, or press **Random**. The star saves the colour to your favourites.
+- **Random colours come from:** what **Random** picks from. **Any colour** is the default. **Presets & Saved** keeps to the presets and the colours you saved.
+- **Vault colour:** choose a preset or saved colour below, click the colour to open the colour selector and pick your own, or press **Random**. The star saves a colour of your own; it is greyed out for a preset or a colour that is already saved. A preset or saved colour that is in use has a border.
 - **Presets:** 24 colours named after birds.
-- **Favourites:** colours you saved. Press × to remove one.
-- **Random colours come from:** the presets, your favourites, or any colour. With no favourites saved, the presets are used.
+- **Saved colours:** colours you kept with the star. Press × to remove one.
 
 ### The colour selector
 
@@ -22,8 +22,8 @@ By keyboard, Tab moves between controls and the arrow keys change a value. Hold 
 
 | Look | What it colours |
 |---|---|
-| Ribbon | The ribbon, and a badge beside the vault's name |
 | Halo | A glowing line round the window, and the badge |
+| Ribbon | The ribbon, and a badge beside the vault's name |
 | Frame | The title bar, ribbon, status bar and badge |
 | Full plumage | Nearly everything, with softer sidebars |
 | Custom | Your own mix |
@@ -32,7 +32,9 @@ If the parts a look colours are hidden, a note under the looks says so.
 
 ## Parts of the window
 
-Change any part and the look becomes **Custom**. This starts from the look you were using and replaces your previous custom mix.
+Shown only while the look is **Custom**. Choose **Custom** to get your own mix, which starts as Frame. The other looks are fixed.
+
+Each part has a card with a small picture of the window showing that part alone. Click a card to step to its next choice, such as Off, Tint, Solid. The dots under the name show how many choices the part has and which one is in use, and a card with a border is switched on. A part that is off is drawn in grey, so you can still see which part the card is for.
 
 ## Adjustments
 
@@ -41,8 +43,8 @@ Change any part and the look becomes **Custom**. This starts from the look you w
 
 ## New vaults
 
-When Plumage opens in a vault with no colour, it picks a random one and tells you which. **When this vault has no colour** changes that to asking you, or doing nothing.
+When Plumage opens in a vault with no colour, it asks you to choose one. **When this vault has no colour** changes that to picking a random colour and telling you which, or doing nothing.
 
-Settings belong to one vault, so a new vault starts with a random colour whatever you chose elsewhere. To use your own choice, copy `.obsidian/plugins/plumage/data.json` into the new vault and delete its `color` line.
+Settings belong to one vault, so a new vault asks whatever you chose elsewhere. To use your own choice, copy `.obsidian/plugins/plumage/data.json` into the new vault and delete its `color` line.
 
 Plumage never changes your notes, your theme or Obsidian's own settings.

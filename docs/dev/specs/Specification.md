@@ -12,12 +12,12 @@ A look is a named set of element switches. Frame is the default. Mockup: `effect
 
 | Look | Elements coloured |
 |---|---|
-| Ribbon | Ribbon, vault badge |
 | Halo | Edge (line with glow), vault badge |
+| Ribbon | Ribbon, vault badge |
 | Frame | Title bar, ribbon, status bar, vault badge |
 | Full plumage | Title bar, ribbon, status bar, both sidebars (tint), edge (line), links and checkboxes |
 
-Changing any element switch turns the look into "Custom", starting from the look it came from.
+The element switches are shown only while the look is "Custom", and change the user's own mix, which starts as Frame.
 
 ## Elements
 
@@ -39,17 +39,17 @@ When the chosen look has nothing visible, for example Ribbon with the ribbon hid
 
 ## Colour
 
-- Pick from presets, favourites, a colour picker or a typed hex value, or ask for a random one.
+- Pick from presets, saved colours or the colour selector, which takes a typed hex value, or ask for a random one.
 - 24 presets (`effect-mockups/8-palette.jpg`, or try them in `effect-mockups/palette-demo.html`): Cardinal `#96202f`, Robin `#d63a2e`, Rosefinch `#f2897b`, Oriole `#ec7416`, Kestrel `#9c5221`, Canary `#f2b705`, Warbler `#8b8a22`, Lovebird `#b5d43a`, Parakeet `#5fa82e`, Quetzal `#14804a`, Mallard `#17594a`, Hummingbird `#5dd0a5`, Peacock `#0f9d8a`, Kingfisher `#1296d4`, Bluebird `#7fc1f0`, Jay `#2560d6`, Martin `#2c3f8c`, Starling `#7448e0`, Roller `#b29cf0`, Sunbird `#a92fb8`, Turaco `#6f2a6b`, Flamingo `#e64c88`, Spoonbill `#f3a8c7`, Heron `#64748b`.
 - The presets are distinct in normal vision, but some look alike with red-green colour blindness, for example Jay and Starling. Presets show their names, and the vault's name is always beside its badge, so colour is not the only cue while the left sidebar is open.
-- Random draws from presets, favourites or any colour, as set. "Any colour" avoids near-black, near-white and near-grey. It never repeats the current preset or favourite unless that is the only one, and uses the presets while there are no favourites.
+- Random draws from any colour (the default), or from the presets and saved colours together, as set. "Any colour" avoids near-black, near-white and near-grey. It never repeats the current preset or saved colour and a saved preset is no likelier than any other colour.
 - Text and icons on a solid or tinted surface are black or white, whichever contrasts more. That gives at least 4.5:1 on any colour for full-strength text. Dimmed text on the surface must also reach 4.5:1.
 - Variation between elements: none, value (default), saturation or hue, worked out in OKLCH. It applies to the ribbon, status bar and sidebars, and only while a sidebar is coloured. Otherwise, as in Frame, every element uses the chosen colour itself.
 - When the window is not focused, colours dim. This can be turned off.
 
 ## Vaults without a colour
 
-When the vault opens without a colour: assign a random one and say so in a notice (default), ask, or do nothing.
+When the vault opens without a colour: ask (default), assign a random one and say so in a notice, or do nothing.
 
 - A vault with a colour, with colours turned off, or with a settings file that cannot be read is left alone.
 - Asking shows the presets and Random. "Not now" changes nothing, and it asks again next time.
@@ -59,9 +59,9 @@ Obsidian installs plugins per vault, so Plumage can only colour vaults where it 
 
 ## Settings
 
-1. **Colour:** on or off, current colour, presets, favourites, random, and where random colours come from.
+1. **Colour:** on or off, where random colours come from, current colour, presets and saved colours. The random source comes before the colour, so it is seen before Random is pressed.
 2. **Look:** the four looks and Custom, each with a small picture in the vault's colour.
-3. **Parts of the window:** the element switches.
+3. **Parts of the window:** shown only while the look is Custom. One card per element, with a picture of that element alone, its current choice, and a dot per choice. Pressing a card steps to the next choice; a card that is not off has a border, and one that is off draws its element in grey.
 4. **Adjustments:** variation (only while a sidebar is coloured), dim when not focused.
 5. **New vaults:** what to do without a colour.
 
@@ -71,13 +71,13 @@ A look whose coloured parts are all hidden says so under the looks, as does one 
 
 Changes apply at once. Settings are searchable in Obsidian's settings search.
 
-Settings are stored in the vault's `data.json`. Favourites are therefore per vault in the first version.
+Settings are stored in the vault's `data.json`. Saved colours are therefore per vault in the first version. They are stored under `favourites`, their earlier name.
 
 ## Commands
 
-Choose colour, open colour selector, random colour, lighten, darken, copy colour, save colour to favourites, change look, turn colours on or off. No default hotkeys.
+Choose colour, open colour selector, random colour, lighten, darken, copy colour, save colour, change look, turn colours on or off. No default hotkeys.
 
-- Choose colour searches favourites and presets by name, and takes a typed hex colour.
+- Choose colour searches saved colours and presets by name, and takes a typed hex colour.
 - Lighten and darken move one small step and stop before white and black.
 - A command that would do nothing is not offered: without a colour, only choose, the selector and random; with colours off, not change look.
 
@@ -94,6 +94,6 @@ Choose colour, open colour selector, random colour, lighten, darken, copy colour
 
 Each needs a trial before it is promised:
 
-- Avoid colours the user's other vaults already use, and share favourites between vaults. Depends on whether vaults can share storage safely.
+- Avoid colours the user's other vaults already use, and share saved colours between vaults. Depends on whether vaults can share storage safely.
 - A coloured taskbar icon on Windows. Probably needs unofficial APIs.
 - Mobile.

@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { LOOKS } from "../src/core/looks.ts";
-import { elementsOf, onOpen, readSettings, withElement, withFavourite, withoutFavourite } from "../src/core/settings.ts";
+import { PRESETS } from "../src/core/presets.ts";
+import { canSave, elementsOf, onOpen, readSettings, withElement, withFavourite, withoutFavourite } from "../src/core/settings.ts";
 
 const DEFAULTS = {
-  on: true, color: null, favourites: [], randomFrom: "presets", look: "frame", custom: LOOKS.frame, variation: "value",
-  dimUnfocused: true, newVault: "random",
+  on: true, color: null, favourites: [], randomFrom: "any", look: "frame", custom: LOOKS.frame, variation: "value",
+  dimUnfocused: true, newVault: "ask",
 };
 
 test("missing or unusable data gives the defaults", () => {
@@ -14,15 +15,15 @@ test("missing or unusable data gives the defaults", () => {
 
 test("good settings are kept", () => {
   const saved = {
-    on: false, color: "#0f9d8a", favourites: ["#112233"], randomFrom: "any", look: "custom",
-    custom: { ...LOOKS.full, activeTab: true }, variation: "hue", dimUnfocused: false, newVault: "ask",
+    on: false, color: "#0f9d8a", favourites: ["#112233"], randomFrom: "presets", look: "custom",
+    custom: { ...LOOKS.full, activeTab: true }, variation: "hue", dimUnfocused: false, newVault: "random",
   };
   assert.deepEqual(readSettings(saved), saved);
 });
 
 test("one damaged field does not cost the others", () => {
-  assert.deepEqual(readSettings({ color: "teal", favourites: ["#112233"], randomFrom: "any" }), {
-    ...DEFAULTS, favourites: ["#112233"], randomFrom: "any",
+  assert.deepEqual(readSettings({ color: "teal", favourites: ["#112233"], randomFrom: "presets" }), {
+    ...DEFAULTS, favourites: ["#112233"], randomFrom: "presets",
   });
   assert.deepEqual(readSettings({ color: "#0F9D8A", favourites: "no", randomFrom: 4 }), { ...DEFAULTS, color: "#0f9d8a" });
 });
@@ -53,11 +54,11 @@ test("a favourite is saved once and can be removed", () => {
 });
 
 test("a vault without a colour gets what was chosen for new vaults", () => {
-  assert.equal(onOpen(null), "random");
-  assert.equal(onOpen({}), "random");
-  assert.equal(onOpen({ newVault: "ask" }), "ask");
+  assert.equal(onOpen(null), "ask");
+  assert.equal(onOpen({}), "ask");
+  assert.equal(onOpen({ newVault: "random" }), "random");
   assert.equal(onOpen({ newVault: "nothing" }), "nothing");
-  assert.equal(onOpen({ newVault: "maybe" }), "random");
+  assert.equal(onOpen({ newVault: "maybe" }), "ask");
 });
 
 test("a vault with a colour, colours turned off or an unreadable file is left alone", () => {
@@ -67,4 +68,12 @@ test("a vault with a colour, colours turned off or an unreadable file is left al
     assert.equal(onOpen({ on: false, newVault }), "nothing");
   }
   assert.equal(onOpen(undefined), "nothing");
+});
+
+test("only a colour of the user's own that is not saved yet can be saved", () => {
+  const settings = withFavourite(readSettings(null), "#112233");
+  assert.equal(canSave({ ...settings, color: "#445566" }), true);
+  assert.equal(canSave({ ...settings, color: "#112233" }), false);
+  assert.equal(canSave({ ...settings, color: PRESETS[0].color }), false);
+  assert.equal(canSave({ ...settings, color: null }), false);
 });

@@ -4,7 +4,7 @@ import { LOOK_NAMES, type Look } from "./core/looks";
 import { presetName, PRESETS } from "./core/presets";
 import type PlumagePlugin from "./main";
 
-/** Finds a favourite or preset by name, or takes a typed hex colour. */
+/** Finds a saved colour or preset by name, or takes a typed hex colour. */
 export class ColourPicker extends FuzzySuggestModal<string> {
   constructor(private plugin: PlumagePlugin) {
     super(plugin.app);
@@ -36,7 +36,7 @@ export class ColourPicker extends FuzzySuggestModal<string> {
     const dot = createSpan("plumage-dot");
     dot.setCssProps({ "--plumage-swatch": match.item });
     el.prepend(dot);
-    addNote(el, match.item === color ? "Current" : favourites.includes(match.item) ? "Favourite" : "");
+    addNote(el, match.item === color ? "Current" : favourites.includes(match.item) ? "Saved" : "");
   }
 
   onChooseItem(color: string) {

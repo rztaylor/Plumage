@@ -1,10 +1,11 @@
 import { parseHex } from "./colour.ts";
+import { presetName } from "./presets.ts";
 import { LOOKS, readElements, type ElementName, type Elements, type Look, type LookName } from "./looks.ts";
 import { VARIATIONS, type Variation } from "./oklch.ts";
 import { RANDOM_SOURCES, type RandomSource } from "./random.ts";
 
 /** What a vault without a colour gets when it opens. */
-export const NEW_VAULT_CHOICES = ["random", "ask", "nothing"] as const;
+export const NEW_VAULT_CHOICES = ["ask", "random", "nothing"] as const;
 export type NewVault = (typeof NEW_VAULT_CHOICES)[number];
 
 export interface Settings {
@@ -12,6 +13,7 @@ export interface Settings {
   on: boolean;
   /** The vault's colour, or null before one is chosen. */
   color: string | null;
+  /** Colours the user saved, shown as "Saved colours". */
   favourites: string[];
   randomFrom: RandomSource;
   look: Look;
@@ -30,12 +32,12 @@ export function readSettings(data: unknown): Settings {
     on: saved.on !== false,
     color: readColor(saved.color),
     favourites: [...new Set(favourites)],
-    randomFrom: RANDOM_SOURCES.find((source) => source === saved.randomFrom) ?? "presets",
+    randomFrom: RANDOM_SOURCES.find((source) => source === saved.randomFrom) ?? "any",
     look: readLook(saved.look),
     custom: readElements(saved.custom),
     variation: VARIATIONS.find((variation) => variation === saved.variation) ?? "value",
     dimUnfocused: saved.dimUnfocused !== false,
-    newVault: NEW_VAULT_CHOICES.find((choice) => choice === saved.newVault) ?? "random",
+    newVault: NEW_VAULT_CHOICES.find((choice) => choice === saved.newVault) ?? "ask",
   };
 }
 
@@ -56,6 +58,11 @@ export function elementsOf(settings: Settings): Elements {
 /** Changes one element, which turns the look into "custom" starting from the look it came from. */
 export function withElement<K extends ElementName>(settings: Settings, name: K, choice: Elements[K]): Settings {
   return { ...settings, look: "custom", custom: { ...elementsOf(settings), [name]: choice } };
+}
+
+/** Whether the vault's colour can be saved: presets are always on offer, and a saved colour is saved already. */
+export function canSave({ color, favourites }: Settings): boolean {
+  return color !== null && presetName(color) === null && !favourites.includes(color);
 }
 
 export function withFavourite(settings: Settings, color: string): Settings {

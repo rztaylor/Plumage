@@ -1,10 +1,10 @@
 import { type App, PluginSettingTab, type Setting, type SettingDefinitionItem, type SettingDefinitionRender } from "obsidian";
 import { inkFor } from "./core/colour";
-import { CHOICES, LOOK_NAMES, LOOKS, showing, type ElementName, type Elements, type Look } from "./core/looks";
+import { CHOICES, LOOK_NAMES, LOOKS, NOTHING, showing, type ElementName, type Elements, type Look } from "./core/looks";
 import type { Variation } from "./core/oklch";
 import { presetName, PRESETS } from "./core/presets";
 import type { RandomSource } from "./core/random";
-import { elementsOf, type NewVault, withFavourite, withoutFavourite } from "./core/settings";
+import { canSave, elementsOf, type NewVault, withFavourite, withoutFavourite } from "./core/settings";
 import { shadesFor } from "./core/shades";
 import type PlumagePlugin from "./main";
 import { readTheme } from "./painter";
@@ -12,6 +12,8 @@ import { addSwatch } from "./swatch";
 
 /** Shows what the looks do before the vault has a colour. */
 const EXAMPLE = "#0f9d8a";
+/** Marks where a part is while it is switched off. */
+const OFF_GREY = "#8c8c8c";
 
 const PARTS: Record<ElementName, { name: string; desc?: string; aliases?: string[] }> = {
   edge: { name: "Window edge", aliases: ["border", "glow", "outline"] },
@@ -23,13 +25,13 @@ const PARTS: Record<ElementName, { name: string; desc?: string; aliases?: string
   vaultName: { name: "Vault name", desc: "At the foot of the left sidebar.", aliases: ["badge"] },
   activeTab: { name: "Active tab" },
   dividers: { name: "Dividers", desc: "The lines between panes.", aliases: ["borders"] },
-  links: { name: "Links and checkboxes", desc: "Made lighter or darker where needed, so they stay readable in the note." },
+  links: { name: "Links", desc: "Links and checkboxes, made lighter or darker where needed, so they stay readable in the note.", aliases: ["checkboxes"] },
 };
 
-const CHOICE_NAMES = { off: "Off", tint: "Tint", solid: "Solid", line: "Line", glow: "Line with glow", badge: "Badge" } as const;
+const CHOICE_NAMES = { off: "Off", tint: "Tint", solid: "Solid", line: "Line", glow: "Glow", badge: "Badge", false: "Off", true: "On" } as const;
 const VARIATION_NAMES: Record<Variation, string> = { none: "None", value: "Darker", saturation: "Softer", hue: "Neighbouring hue" };
-const RANDOM_NAMES: Record<RandomSource, string> = { presets: "Presets", favourites: "Favourites", any: "Any colour" };
-const NEW_VAULT_NAMES: Record<NewVault, string> = { random: "Use a random colour", ask: "Ask me", nothing: "Do nothing" };
+const RANDOM_NAMES: Record<RandomSource, string> = { any: "Any colour", presets: "Presets & Saved" };
+const NEW_VAULT_NAMES: Record<NewVault, string> = { ask: "Ask me", random: "Use a random colour", nothing: "Do nothing" };
 
 /** Draws a row and returns a function that brings it up to date, so a change never redraws the page under the user. */
 type Draw = (setting: Setting) => () => void;
@@ -45,15 +47,17 @@ export class PlumageSettingTab extends PluginSettingTab {
 
   /** Brings the open page up to date with the settings. */
   sync() {
+    if (this.rows.size === 0) return;
+    this.refreshDomState();
+    // After, not before: a row that has just come into view is drawn off the page, where a dropdown measures as empty.
     this.rows.forEach((update) => update());
-    if (this.rows.size > 0) this.refreshDomState();
   }
 
   /** Settings can have a window of its own, so sidebars may open or close while the page is up. */
   layoutChanged() {
     if (this.rows.size === 0) return;
-    this.updateWarning();
     this.refreshDomState();
+    this.rows.forEach((update) => update());
   }
 
   getSettingDefinitions(): SettingDefinitionItem[] {
@@ -65,12 +69,17 @@ export class PlumageSettingTab extends PluginSettingTab {
           this.row({ name: "Colour this vault", desc: "Turning this off keeps your colour for later.", aliases: ["on", "off", "enable", "disable"] }, (setting) =>
             this.drawToggle(setting, () => this.plugin.settings.on, (on) => this.plugin.update({ on })),
           ),
-          this.row({ name: "Vault colour", aliases: ["hex", "rgb", "hsv", "color", "picker", "selector", "eyedropper", "random"] }, (setting) => this.drawColour(setting)),
-          this.row({ name: "Presets", aliases: PRESETS.map((preset) => preset.name) }, (setting) => this.drawPresets(setting)),
-          this.row({ name: "Favourites", aliases: ["favorites", "saved colours"] }, (setting) => this.drawFavourites(setting)),
-          this.row({ name: "Random colours come from", aliases: ["shuffle"] }, (setting) =>
-            this.drawChoice(setting, RANDOM_NAMES, () => this.plugin.settings.randomFrom, (randomFrom) => this.plugin.update({ randomFrom })),
+          this.row(
+            {
+              name: "Random colours come from",
+              desc: "What Random picks from: any colour, or only the presets and the colours you saved.",
+              aliases: ["shuffle"],
+            },
+            (setting) => this.drawChoice(setting, RANDOM_NAMES, () => this.plugin.settings.randomFrom, (randomFrom) => this.plugin.update({ randomFrom })),
           ),
+          this.row({ name: "Vault colour", aliases: ["hex", "rgb", "hsv", "color", "picker", "selector", "eyedropper", "random", "star", "save"] }, (setting) => this.drawColour(setting)),
+          this.row({ name: "Presets", aliases: PRESETS.map((preset) => preset.name) }, (setting) => this.drawPresets(setting)),
+          this.row({ name: "Saved colours", aliases: ["favourites", "favorites"] }, (setting) => this.drawFavourites(setting)),
         ],
       },
       {
@@ -96,7 +105,18 @@ export class PlumageSettingTab extends PluginSettingTab {
       {
         type: "group",
         heading: "Parts of the window",
-        items: (Object.keys(PARTS) as ElementName[]).map((name) => this.row(PARTS[name], (setting) => this.drawPart(setting, name))),
+        // Only for the user's own mix: the other looks are fixed.
+        visible: () => this.plugin.settings.look === "custom",
+        items: [
+          this.row(
+            {
+              name: "Parts",
+              desc: "Click a part to step through its choices. The dots show how many it has.",
+              aliases: Object.values(PARTS).flatMap((part) => [part.name, ...(part.aliases ?? [])]),
+            },
+            (setting) => this.drawParts(setting),
+          ),
+        ],
       },
       {
         type: "group",
@@ -163,45 +183,30 @@ export class PlumageSettingTab extends PluginSettingTab {
 
   private drawColour(setting: Setting): () => void {
     const { plugin } = this;
-    let hex: HTMLInputElement;
-    const refuse = (refused: boolean) => {
-      hex.toggleClass("plumage-invalid", refused);
-      hex.setAttribute("aria-invalid", String(refused));
-    };
-    setting.addText((text) => {
-      hex = text.setPlaceholder("#0f9d8a").inputEl;
-      hex.addClass("plumage-hex");
-      hex.setAttribute("aria-label", "Hex colour");
-      // On Enter or leaving the field, so half-typed values are never applied.
-      hex.addEventListener("change", () => {
-        if (plugin.setColor(hex.value)) return;
-        refuse(true);
-        setting.setDesc("That is not a hex colour, so nothing has changed. Use six digits, like #0f9d8a.");
-      });
-    });
+    setting.setDesc("This is the vault's colour. Choose a preset or saved colour below, click the colour to pick your own, or press Random. The star saves a colour you like.");
+    setting.settingEl.addClass("plumage-colour-row");
     const pick = setting.controlEl.createEl("button", { cls: "plumage-pick", attr: { "aria-label": "Open the colour selector" } });
     pick.addEventListener("click", () => plugin.openSelector());
     setting.addButton((button) => button.setButtonText("Random").onClick(() => plugin.setRandomColor()));
-    let star: (saved: boolean, disabled: boolean) => void = () => {};
+    let star: (saved: boolean, preset: boolean) => void = () => {};
     setting.addExtraButton((button) => {
       button.setIcon("star").onClick(() => {
-        const { color, favourites } = plugin.settings;
-        if (!color) return;
-        const change = favourites.includes(color) ? withoutFavourite : withFavourite;
-        plugin.update({ favourites: change(plugin.settings, color).favourites });
+        const { color } = plugin.settings;
+        if (color && canSave(plugin.settings)) plugin.update({ favourites: withFavourite(plugin.settings, color).favourites });
       });
-      star = (saved, disabled) => {
-        button.setDisabled(disabled).setTooltip(saved ? "Remove from favourites" : "Save to favourites");
+      star = (saved, preset) => {
+        button.setDisabled(!canSave(plugin.settings));
+        button.setTooltip(saved ? "Already in your saved colours" : preset ? "Presets do not need saving" : "Save this colour");
         button.extraSettingsEl.toggleClass("plumage-starred", saved);
       };
     });
     return () => {
       const { color, favourites } = plugin.settings;
-      refuse(false);
-      hex.value = color ?? "";
-      pick.setCssProps({ "--plumage-swatch": color ?? "transparent" });
-      star(color !== null && favourites.includes(color), color === null);
-      setting.setDesc(color ? (presetName(color) ?? "Your own colour") : "None yet. Pick one, or press random.");
+      const name = color ? (presetName(color) ?? color) : "";
+      pick.setText(name);
+      pick.setAttribute("aria-label", name ? `${name}. Open the colour selector` : "Open the colour selector");
+      pick.setCssProps({ "--plumage-swatch": color ?? "transparent", "--plumage-swatch-ink": color ? inkFor(color) : "inherit" });
+      star(color !== null && favourites.includes(color), color !== null && presetName(color) !== null);
     };
   }
 
@@ -216,7 +221,7 @@ export class PlumageSettingTab extends PluginSettingTab {
     let drawn = "";
     return () => {
       const { color, favourites } = this.plugin.settings;
-      setting.setDesc(favourites.length > 0 ? "" : "None yet. The star beside the vault colour saves it here.");
+      setting.setDesc(favourites.length > 0 ? "" : "None yet. Use the star beside the vault colour to save colours that you like.");
       if (favourites.join() !== drawn) {
         drawn = favourites.join();
         grid.empty();
@@ -253,17 +258,16 @@ export class PlumageSettingTab extends PluginSettingTab {
     return () => {
       for (const { look, card, picture } of cards) {
         press(card, look === this.plugin.settings.look);
-        this.drawMini(picture, look);
+        this.drawMini(picture, look === "custom" ? this.plugin.settings.custom : LOOKS[look]);
       }
     };
   }
 
   /** A small drawing of the window, coloured by the same rules as the real one. */
-  private drawMini(picture: HTMLElement, look: Look) {
+  private drawMini(picture: HTMLElement, elements: Elements, color = this.plugin.settings.color ?? EXAMPLE) {
     const { settings } = this.plugin;
-    const elements = look === "custom" ? settings.custom : LOOKS[look];
     const theme = readTheme(this.app.workspace.containerEl.doc);
-    const shades = shadesFor(settings.color ?? EXAMPLE, elements, settings.variation, theme, false);
+    const shades = shadesFor(color, elements, settings.variation, theme, false);
     picture.empty();
     picture.setCssProps({ "--plumage-mini-surface": theme.surface, "--plumage-mini-note": theme.note });
     for (const part of ["title-bar", "ribbon", "left-sidebar", "note", "right-sidebar", "status-bar"] as const) {
@@ -275,16 +279,42 @@ export class PlumageSettingTab extends PluginSettingTab {
         el.createDiv(`plumage-mini-${elements.vaultName}`).setCssProps({ "background-color": shades.plain });
       }
     }
+    const tab = shades.surfaces["active-tab"];
+    if (tab) picture.createDiv("plumage-mini-tab").setCssProps({ "background-color": tab.bg });
+    picture.toggleClass("plumage-mini-dividers", elements.dividers);
+    picture.setCssProps({ "--plumage-mini-divider": shades.plain });
     if (elements.edge !== "off") picture.createDiv(`plumage-mini-edge plumage-mini-${elements.edge}`).setCssProps({ color: shades.plain });
   }
 
-  private drawPart<K extends ElementName>(setting: Setting, name: K): () => void {
-    const choices: readonly Elements[ElementName][] = CHOICES[name];
-    const get = () => this.elements()[name];
-    const set = (choice: Elements[ElementName]) => this.plugin.setElement(name, choice as Elements[K]);
-    if (typeof choices[0] === "boolean") return this.drawToggle(setting, () => get() === true, set);
-    const names = Object.fromEntries(choices.map((choice) => [String(choice), CHOICE_NAMES[choice as keyof typeof CHOICE_NAMES]]));
-    return this.drawChoice(setting, names, () => String(get()), (choice) => set(choice as Elements[ElementName]));
+  /** A card for each part, drawn with that part alone. Pressing one steps to its next choice, and the dots show where it is. */
+  private drawParts(setting: Setting): () => void {
+    const grid = wideRow(setting, "plumage-looks plumage-parts");
+    const cards = (Object.keys(PARTS) as ElementName[]).map((name) => {
+      const choices: readonly Elements[ElementName][] = CHOICES[name];
+      const card = grid.createEl("button", { cls: "plumage-look plumage-part" });
+      const picture = card.createDiv({ cls: "plumage-mini", attr: { "aria-hidden": "true" } });
+      card.createSpan({ text: PARTS[name].name });
+      const choice = card.createSpan("plumage-part-choice");
+      const dots = card.createDiv({ cls: "plumage-steps", attr: { "aria-hidden": "true" } });
+      const all = choices.map(() => dots.createSpan("plumage-step"));
+      card.addEventListener("click", () => {
+        const next = choices[(choices.indexOf(this.elements()[name]) + 1) % choices.length];
+        this.plugin.setElement(name, next);
+      });
+      return () => {
+        const now = this.elements()[name];
+        const at = choices.indexOf(now);
+        const text = CHOICE_NAMES[String(now) as keyof typeof CHOICE_NAMES];
+        choice.setText(text);
+        all.forEach((dot, i) => dot.toggleClass("is-active", i === at));
+        press(card, at > 0);
+        card.setAttribute("aria-label", `${PARTS[name].desc ?? PARTS[name].name}: ${text}, choice ${at + 1} of ${choices.length}. Press to change.`);
+        // A part that is off is drawn in grey, so the card still shows which part it is.
+        if (at > 0) this.drawMini(picture, { ...NOTHING, [name]: now });
+        else this.drawMini(picture, { ...NOTHING, [name]: choices[choices.length - 1] }, OFF_GREY);
+      };
+    });
+    return () => cards.forEach((update) => update());
   }
 
   private drawChoice<T extends string>(setting: Setting, names: Record<T, string>, get: () => T, set: (value: T) => void): () => void {

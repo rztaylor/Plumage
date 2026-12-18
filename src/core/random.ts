@@ -1,7 +1,8 @@
 import { fromOklch, toOklch } from "./oklch.ts";
 import { PRESETS } from "./presets.ts";
 
-export const RANDOM_SOURCES = ["presets", "favourites", "any"] as const;
+/** "presets" is the presets together with the saved colours. */
+export const RANDOM_SOURCES = ["any", "presets"] as const;
 export type RandomSource = (typeof RANDOM_SOURCES)[number];
 
 /** Below this a colour reads as grey. */
@@ -16,10 +17,10 @@ export interface RandomOptions {
   rng?: () => number;
 }
 
-/** Draws a colour. With no favourites saved, "favourites" draws from the presets. */
+/** Draws a colour: any colour, or one of the presets and saved colours, each as likely as the next. */
 export function randomColor({ source, favourites, current, rng = Math.random }: RandomOptions): string {
   if (source === "any") return anyColor(rng);
-  const pool = source === "favourites" && favourites.length > 0 ? favourites : PRESETS.map((p) => p.color);
+  const pool = [...new Set([...PRESETS.map((p) => p.color), ...favourites])];
   const others = pool.filter((color) => color !== current);
   const from = others.length > 0 ? others : pool;
   return from[Math.floor(rng() * from.length)];

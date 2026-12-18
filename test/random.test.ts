@@ -4,6 +4,7 @@ import { parseHex } from "../src/core/colour.ts";
 import { toOklch } from "../src/core/oklch.ts";
 import { PRESETS } from "../src/core/presets.ts";
 import { MIN_CHROMA, randomColor } from "../src/core/random.ts";
+import { readSettings } from "../src/core/settings.ts";
 
 /** Repeatable draws, so a failure can be reproduced. */
 function seeded(seed: number) {
@@ -24,16 +25,19 @@ test("drawing from presets reaches all of them except the current one", () => {
   assert.deepEqual([...drawn].sort(), PRESETS.slice(1).map((p) => p.color).sort());
 });
 
-test("drawing from favourites stays within them", () => {
-  const favourites = ["#112233", "#445566"];
-  const draw = (current: string | null, list = favourites) => randomColor({ source: "favourites", favourites: list, current });
-  assert.equal(draw("#112233"), "#445566");
-  assert.equal(draw("#112233", ["#112233"]), "#112233");
+test("presets and saved colours are drawn together, each colour once", () => {
+  const rng = seeded(3);
+  const favourites = ["#112233", PRESETS[1].color];
+  const drawn = Array.from({ length: 5000 }, () => randomColor({ source: "presets", favourites, current: null, rng }));
+  assert.deepEqual([...new Set(drawn)].sort(), [...PRESETS.map((p) => p.color), "#112233"].sort());
+  const count = (color: string) => drawn.filter((c) => c === color).length;
+  // A saved preset is no likelier than any other colour: about 200 each of 25.
+  assert.ok(count(PRESETS[1].color) < 280, `${count(PRESETS[1].color)}`);
+  assert.equal(randomColor({ source: "presets", favourites, current: "#112233", rng }) === "#112233", false);
 });
 
-test("with no favourites, drawing from them uses the presets", () => {
-  const color = randomColor({ source: "favourites", favourites: [], current: null });
-  assert.ok(PRESETS.some((p) => p.color === color));
+test("an older saved choice of saved colours only is no longer a source", () => {
+  assert.equal(readSettings({ randomFrom: "favourites" }).randomFrom, "any");
 });
 
 test("any colour is never nearly black, white or grey, and covers every hue", () => {
