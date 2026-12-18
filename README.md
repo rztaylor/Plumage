@@ -60,6 +60,21 @@ Everything is also in the command palette: type "Plumage" to choose a colour by 
 
 The user guide has the details: [settings](https://github.com/rztaylor/Plumage/blob/main/docs/user/settings.md), [commands](https://github.com/rztaylor/Plumage/blob/main/docs/user/commands.md) and [themes](https://github.com/rztaylor/Plumage/blob/main/docs/user/themes.md).
 
+## An extra: the vault's name first in the title
+
+Obsidian names every window "note - vault - Obsidian version". Window menus, the Dock and window switchers list windows by that title and cut a long one short, so a long note name can push the vault's name out of sight. Plumage can put the vault first, and leave the version off:
+
+| Order of names | The title |
+|---|---|
+| Page - Vault - Version (default) | Q4 roadmap - Work - Obsidian 1.15.1 |
+| Vault - Page - Version | Work - Q4 roadmap - Obsidian 1.15.1 |
+| Vault - Page | Work - Q4 roadmap |
+| Page - Vault | Q4 roadmap - Work |
+
+It is the first setting on Plumage's page, and it is off until you choose another order. It helps most where colour does not: for anyone who finds two colours hard to tell apart, or who uses a screen reader.
+
+![Plumage's settings: Window title, with Order of names set to Vault - Page](https://raw.githubusercontent.com/rztaylor/Plumage/main/docs/media/listing/captures/settings-title-dark.jpg)
+
 ## Themes checked
 
 The default theme and the 20 most downloaded community themes, in light and dark where they have both: Minimal, Things, AnuPpuccin, Blue Topaz, Obsidian Nord, Atom, Wasp, Typewriter, ITS Theme, Willemstad, Obsidian gruvbox, Catppuccin, Shimmering Focus, Prism, Border, Tokyo Night, Dracula for Obsidian, Everforest, GitHub Theme and Cybertron. Every look colours what it should on all of them, and text and icons on the coloured parts stay readable. The [theme check](https://github.com/rztaylor/Plumage/blob/main/docs/dev/theme-check.md) has the details.
@@ -70,6 +85,7 @@ The default theme and the 20 most downloaded community themes, in light and dark
 - **Checked on macOS.** Windows and Linux draw the title bar their own way and have not been checked yet. If something looks wrong there, please [open an issue](https://github.com/rztaylor/Plumage/issues) with a screenshot.
 - **Needs Obsidian 1.13 or later.**
 - **Each vault has its own look.** A new vault doesn't know the look you chose elsewhere. Saved colours are shared, and Random avoids your other vaults' colours, but only between vaults on the same computer.
+- **The title order** changes the main window and popout windows. Obsidian's separate Settings window keeps its own title.
 - **CSS snippets** cannot restyle a part Plumage colours unless they use `!important`. Switching that part off in **Custom** is simpler.
 
 Plumage makes no network requests and does not use the clipboard.

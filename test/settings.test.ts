@@ -6,7 +6,7 @@ import { canSave, elementsOf, onOpen, readSettings, withElement, withFavourite, 
 
 const DEFAULTS = {
   on: true, color: null, favourites: [], randomFrom: "any", look: "frame", custom: LOOKS.frame, variation: "value",
-  dimUnfocused: true, newVault: "ask",
+  dimUnfocused: true, newVault: "ask", windowTitle: "page-vault-version",
 };
 
 test("missing or unusable data gives the defaults", () => {
@@ -16,7 +16,7 @@ test("missing or unusable data gives the defaults", () => {
 test("good settings are kept", () => {
   const saved = {
     on: false, color: "#0f9d8a", favourites: ["#112233"], randomFrom: "presets", look: "custom",
-    custom: { ...LOOKS.full, activeTab: true }, variation: "hue", dimUnfocused: false, newVault: "random",
+    custom: { ...LOOKS.full, activeTab: true }, variation: "hue", dimUnfocused: false, newVault: "random", windowTitle: "vault-page",
   };
   assert.deepEqual(readSettings(saved), saved);
 });

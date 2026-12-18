@@ -26,6 +26,7 @@ In `listing/captures/`. Default theme unless the table says otherwise.
 | `work-prompt-light.jpg` | The "Choose a colour for this vault" prompt on first open | Work, no colour yet | Light |
 | `work-prompt-dark.jpg` | The same prompt | Work, no colour yet | Dark |
 | `work-selector-dark.jpg` | The colour selector, with `#6a4cff` (not a preset) being tried in the window behind | Work | Dark |
+| `settings-title-dark.jpg` | Settings cut to the Window title section, Order of names set to Vault - Page. README only, on no slide | `test-vault`'s settings window at twice the size, cropped | Dark |
 | `settings-colour-dark.jpg` | Settings: colour, presets and two saved colours (`#6a4cff`, `#e0a458`) | Work's settings window | Dark |
 | `work-halo-oriole-dark.jpg` | Halo look in Oriole (`#ec7416`) | Work | Dark |
 | `work-ribbon-kingfisher-dark.jpg` | Ribbon look in Kingfisher (`#1296d4`) | Work | Dark |

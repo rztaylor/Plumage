@@ -2,6 +2,12 @@
 
 Product and design decisions, newest first. Each records what was decided, why, and what it rules out.
 
+## 2026-12-18: The window title order is built as an extra (PLU-42)
+
+- Decision: build the option to reorder each window's title for 1.1.0, as a dropdown of four orders, first on the settings page. It is in the README with a picture but on none of the listing's slides.
+- Why: the user asked for it, having parked it earlier the same day as a nice-to-have. It helps where colour fails: colour blindness, two vaults with one colour, screen readers.
+- Rules out: presenting it as a core feature, and any separator or prefix other than Obsidian's own " - ".
+
 ## 2026-12-18: A colour is close to another when the two look alike overall (PLU-32)
 
 - Decision: Random avoids a colour less than 0.12 from another vault's in Oklab, where hue, lightness and strength all count. A light blue and a navy are different colours.

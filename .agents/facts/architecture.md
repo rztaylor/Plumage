@@ -1,7 +1,7 @@
 # Architecture
 
 - TypeScript, bundled by esbuild to `main.js` (gitignored).
-- `src/core/`: pure logic, no DOM or Obsidian imports, unit tested. `src/painter.ts`: applies colours to each window. `src/main.ts`: entry, wiring only.
+- `src/core/`: pure logic, no DOM or Obsidian imports, unit tested. `src/painter.ts`: applies colours to each window. `src/titles.ts`: keeps each window's title in the chosen order by watching `document.title`, never by wrapping Obsidian's functions. `src/main.ts`: entry, wiring only.
 - Any private Obsidian or Electron lookup goes in one guarded adapter file, `src/obsidian.ts`. It holds two: the vault's id (`app.appId`) and `window.localStorage`, the store all vault windows share. `src/sharing.ts` is its only user.
 - Shared between vaults on one computer (see "Sharing between vaults" in the spec): keys `plumage-vault-<id>` and `plumage-saved` in `window.localStorage`, written as `src/core/shared.ts` says. `data.json` stays the truth for a vault; hold nothing there that names a vault.
 - Obsidian's body classes `is-focused`, `theme-dark` and `show-ribbon` are read directly (`painter.ts`, `settingsTab.ts`). They are not private lookups: themes style against them, so they are as stable as Obsidian's CSS.

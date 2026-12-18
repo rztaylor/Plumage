@@ -3,6 +3,7 @@ import { presetName } from "./presets.ts";
 import { LOOKS, readElements, type ElementName, type Elements, type Look, type LookName } from "./looks.ts";
 import { VARIATIONS, type Variation } from "./oklch.ts";
 import { RANDOM_SOURCES, type RandomSource } from "./random.ts";
+import { OBSIDIANS_ORDER, TITLE_ORDERS, type TitleOrder } from "./title.ts";
 
 /** What a vault without a colour gets when it opens. */
 export const NEW_VAULT_CHOICES = ["ask", "random", "nothing"] as const;
@@ -22,6 +23,8 @@ export interface Settings {
   variation: Variation;
   dimUnfocused: boolean;
   newVault: NewVault;
+  /** The order of the names in each window's title. Obsidian's own order leaves titles alone. */
+  windowTitle: TitleOrder;
 }
 
 /** Settings from saved data. Each damaged or missing field falls back on its own, so one bad value costs only itself. */
@@ -38,6 +41,7 @@ export function readSettings(data: unknown): Settings {
     variation: VARIATIONS.find((variation) => variation === saved.variation) ?? "value",
     dimUnfocused: saved.dimUnfocused !== false,
     newVault: NEW_VAULT_CHOICES.find((choice) => choice === saved.newVault) ?? "ask",
+    windowTitle: TITLE_ORDERS.find((order) => order === saved.windowTitle) ?? OBSIDIANS_ORDER,
   };
 }
 

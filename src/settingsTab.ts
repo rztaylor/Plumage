@@ -6,6 +6,7 @@ import { presetName, PRESETS } from "./core/presets";
 import type { RandomSource } from "./core/random";
 import { canSave, elementsOf, type NewVault } from "./core/settings";
 import type { Theme } from "./core/shades";
+import type { TitleOrder } from "./core/title";
 import type PlumagePlugin from "./main";
 import { drawMiniWindow } from "./miniWindow";
 import { readTheme } from "./painter";
@@ -31,6 +32,12 @@ const PARTS: Record<ElementName, { name: string; desc?: string; aliases?: string
 
 const CHOICE_NAMES = { off: "Off", tint: "Tint", solid: "Solid", line: "Line", glow: "Glow", badge: "Badge", false: "Off", true: "On" } as const;
 const VARIATION_NAMES: Record<Variation, string> = { none: "None", value: "Darker", saturation: "Softer", hue: "Neighbouring hue" };
+const TITLE_NAMES: Record<TitleOrder, string> = {
+  "page-vault-version": "Page - Vault - Version (default)",
+  "vault-page-version": "Vault - Page - Version",
+  "vault-page": "Vault - Page",
+  "page-vault": "Page - Vault",
+};
 const RANDOM_NAMES: Record<RandomSource, string> = { any: "Any colour", presets: "Presets & Saved" };
 const NEW_VAULT_NAMES: Record<NewVault, string> = { ask: "Ask me", random: "Use a random colour", nothing: "Do nothing" };
 
@@ -76,6 +83,20 @@ export class PlumageSettingTab extends PluginSettingTab {
 
   getSettingDefinitions(): SettingDefinitionItem[] {
     return [
+      {
+        type: "group",
+        heading: "Window title",
+        items: [
+          this.row(
+            {
+              name: "Order of names",
+              desc: "Window menus and switchers list each window by its title, and cut a long one short. Putting the vault first keeps it in view.",
+              aliases: ["title", "vault name", "version", "window menu", "switcher", "taskbar"],
+            },
+            (setting) => this.drawChoice(setting, TITLE_NAMES, () => this.plugin.settings.windowTitle, (windowTitle) => this.plugin.update({ windowTitle })),
+          ),
+        ],
+      },
       {
         type: "group",
         heading: "Colour",
