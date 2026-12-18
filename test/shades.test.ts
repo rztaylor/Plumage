@@ -51,6 +51,12 @@ test("the active tab stands out from a coloured title bar", () => {
   assert.notEqual(surfaces["active-tab"]?.bg, surfaces["title-bar"]?.bg);
 });
 
+test("links read on the line being edited when the theme shades it", () => {
+  const theme = { surface: "#282828", note: "#282828", line: "#504945" };
+  const { accent } = shadesFor("#2c3f8c", LOOKS.full, "value", theme, false);
+  for (const bg of [theme.note, theme.surface, theme.line]) assert.ok(contrast(accent, bg) >= READABLE, `link on ${bg}`);
+});
+
 test("a colour that already reads well is not changed", () => {
   assert.equal(readableOn("#2560d6", ["#ffffff"]), "#2560d6");
 });

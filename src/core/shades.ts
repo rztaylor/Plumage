@@ -22,6 +22,8 @@ export interface Theme {
   surface: string;
   /** The theme's note background. */
   note: string;
+  /** The theme's shade on the line being edited, if it has one. Links must read on it too. */
+  line?: string;
 }
 
 export type SurfaceName = "title-bar" | "ribbon" | "left-sidebar" | "right-sidebar" | "status-bar" | "vault-name" | "active-tab";
@@ -34,6 +36,9 @@ export interface Shades {
   accent: string;
   accentInk: string;
 }
+
+/** Links aim a little higher, because themes often tint the line being edited without saying so. */
+const LINK_READABLE = 4.8;
 
 const TINT = 0.42;
 const DIM = 0.6;
@@ -58,7 +63,7 @@ export function shadesFor(color: string, elements: Elements, variation: Variatio
   // On a coloured title bar the active tab needs a shade of its own to stand out.
   if (elements.activeTab) add("active-tab", "solid", elements.titleBar === "off" ? color : vary(color, "value", -1));
 
-  const accent = readableOn(color, [theme.note, theme.surface]);
+  const accent = readableOn(color, [theme.note, theme.surface, ...(theme.line ? [theme.line] : [])], LINK_READABLE);
   return { surfaces, plain: fade(color), accent, accentInk: inkFor(accent) };
 }
 
@@ -74,11 +79,11 @@ export function surface(bg: string): Surface {
 }
 
 /** `color` made just light or dark enough to read on all of `backgrounds`. */
-export function readableOn(color: string, backgrounds: string[]): string {
+export function readableOn(color: string, backgrounds: string[], target = READABLE): string {
   const { l, c, h } = toOklch(color);
   const step = inkFor(backgrounds[0]) === "#ffffff" ? 0.01 : -0.01;
   let result = color;
-  for (let i = 1; i <= 100 && backgrounds.some((bg) => contrast(result, bg) < READABLE); i++) {
+  for (let i = 1; i <= 100 && backgrounds.some((bg) => contrast(result, bg) < target); i++) {
     result = fromOklch({ l: l + i * step, c, h });
   }
   return result;
