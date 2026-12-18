@@ -2,12 +2,19 @@
 
 Product and design decisions, newest first. Each records what was decided, why, and what it rules out.
 
+## 2026-12-18: A colour is close to another when the two look alike overall (PLU-32)
+
+- Decision: Random avoids a colour less than 0.12 from another vault's in Oklab, where hue, lightness and strength all count. A light blue and a navy are different colours.
+- Why: the user chose it over a rule on hue alone. It leaves about 15 clearly different colours rather than about 12, and matches the presets, which already offer light and dark versions of a hue as separate colours.
+- Cost: two vaults can share a hue. Plumage darkens sidebars and fades a window that is not in use, so a light and a dark version of one hue are harder to tell apart than two hues.
+- Other choices made with it: an entry is ignored after 180 days unopened; when every colour is close to a taken one, Random draws from those furthest away rather than giving up.
+
 ## 2026-12-18: Saved colours will be shared by all vaults (PLU-8, PLU-32)
 
 - Decision: once vaults share storage (PLU-32, after version 1.0.0), saved colours are one list for every vault on this computer, not one list per vault.
 - Why: the user chose it. A colour saved for one vault is as useful in the next, and the PLU-8 trial showed vaults can share it without reading each other's files.
 - Cost: two vaults editing the list at the same moment can lose one edit, which is acceptable because edits are rare and made by hand. Vaults on another computer do not see the list.
-- Until then: saved colours stay per vault, in `data.json`. PLU-32 merges each vault's list into the shared one.
+- Until then: saved colours stay per vault, in `data.json`. PLU-32 merges each vault's list into the shared one. Done in 1.1.0.
 
 ## 2026-12-18: First release is 1.0.0, for Obsidian 1.13.0 and later, tested on macOS (PLU-24)
 
