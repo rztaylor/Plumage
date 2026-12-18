@@ -26,7 +26,9 @@ export interface Theme {
   line?: string;
 }
 
-export type SurfaceName = "title-bar" | "ribbon" | "left-sidebar" | "right-sidebar" | "status-bar" | "vault-name" | "active-tab";
+/** The parts that get a background and text colours of their own, in the order they are worked out. */
+export const SURFACE_NAMES = ["title-bar", "ribbon", "left-sidebar", "right-sidebar", "status-bar", "vault-name", "active-tab"] as const;
+export type SurfaceName = (typeof SURFACE_NAMES)[number];
 
 export interface Shades {
   surfaces: Partial<Record<SurfaceName, Surface>>;
