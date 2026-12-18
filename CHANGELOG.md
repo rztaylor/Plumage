@@ -4,6 +4,18 @@ All notable changes are recorded here. Format follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18
+
+### Added
+
+- Random colours, and the colour a new vault is given automatically, keep clear of the colours your other vaults on this computer already use. A vault not opened for six months is forgotten, so its colour is free again.
+- Saved colours are now one list shared by every vault on this computer. The colours each vault had saved join it the first time the vault opens.
+- Order of names, a new first setting: put the vault's name first in each window's title, with or without Obsidian's version, so window menus and switchers show which vault a window is even when the title is cut short. One choice covers every vault on this computer that has Plumage. Off by default.
+
+### Changed
+
+- To do this, Plumage keeps each vault's colour, the day it was last open, your saved colours and your choice of title order in Obsidian's own storage on this computer. No vault names or paths are kept, nothing leaves the computer, and the README says more.
+
 ### Fixed
 
 - A theme or snippet that builds its sidebar or note background with a colour mix or an OKLCH colour is now read as its real colour. Before, Plumage took it for Obsidian's default white or dark grey, so tinted sidebars, faded windows and link colours were worked out against the wrong background.

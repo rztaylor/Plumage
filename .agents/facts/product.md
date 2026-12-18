@@ -10,4 +10,6 @@
 
 Released: 1.0.x, desktop only, tested on macOS (see `.agents/facts/release.md`). Built as the spec describes: presets, saved and random colours, the colour selector, the looks Halo, Ribbon, Frame (the default) and Full plumage, and a custom mix. Spec: `docs/dev/specs/Specification.md`.
 
-Next: listing in the community directory (PLU-30), sharing saved colours and taken colours between vaults (PLU-32), and checking Windows and Linux. Phones and tablets come later, after a check on a real device.
+Built for 1.1.0 (PLU-32): random colours avoid the colours of other vaults on the same computer, and saved colours are shared between them. Also for 1.1.0 (PLU-42): an option to put the vault's name first in window titles, an extra that stays off the listing's slides.
+
+Next: listing in the community directory (PLU-30), and checking Windows and Linux. Phones and tablets come later, after a check on a real device.

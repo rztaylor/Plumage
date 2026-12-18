@@ -2,12 +2,26 @@
 
 Product and design decisions, newest first. Each records what was decided, why, and what it rules out.
 
+## 2026-12-18: The window title order is built as an extra (PLU-42)
+
+- Decision: build the option to reorder each window's title for 1.1.0, as a dropdown of four orders, first on the settings page. It is in the README with a picture but on none of the listing's slides.
+- Why: the user asked for it, having parked it earlier the same day as a nice-to-have. It helps where colour fails: colour blindness, two vaults with one colour, screen readers.
+- One choice for all vaults: the user judged a per-vault setting pointless, because the value is a consistent list of windows. It is kept in the store vaults share, so it covers vaults on one computer that have Plumage.
+- Rules out: a per-vault title order, presenting it as a core feature, and any separator or prefix other than Obsidian's own " - ".
+
+## 2026-12-18: A colour is close to another when the two look alike overall (PLU-32)
+
+- Decision: Random avoids a colour less than 0.12 from another vault's in Oklab, where hue, lightness and strength all count. A light blue and a navy are different colours.
+- Why: the user chose it over a rule on hue alone. It leaves about 15 clearly different colours rather than about 12, and matches the presets, which already offer light and dark versions of a hue as separate colours.
+- Cost: two vaults can share a hue. Plumage darkens sidebars and fades a window that is not in use, so a light and a dark version of one hue are harder to tell apart than two hues.
+- Other choices made with it: an entry is deleted after 180 days unopened, and settings neither list other vaults' colours nor offer a button to clear them (the user tried both and chose to have none); when every colour is close to a taken one, Random draws from those furthest away rather than giving up.
+
 ## 2026-12-18: Saved colours will be shared by all vaults (PLU-8, PLU-32)
 
 - Decision: once vaults share storage (PLU-32, after version 1.0.0), saved colours are one list for every vault on this computer, not one list per vault.
 - Why: the user chose it. A colour saved for one vault is as useful in the next, and the PLU-8 trial showed vaults can share it without reading each other's files.
 - Cost: two vaults editing the list at the same moment can lose one edit, which is acceptable because edits are rare and made by hand. Vaults on another computer do not see the list.
-- Until then: saved colours stay per vault, in `data.json`. PLU-32 merges each vault's list into the shared one.
+- Until then: saved colours stay per vault, in `data.json`. PLU-32 merges each vault's list into the shared one. Done in 1.1.0.
 
 ## 2026-12-18: First release is 1.0.0, for Obsidian 1.13.0 and later, tested on macOS (PLU-24)
 

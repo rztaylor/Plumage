@@ -16,7 +16,7 @@ Four looks, from a glowing line round the window to colour almost everywhere. Fr
 
 ## Presets and saved colours
 
-24 presets named after birds, from Cardinal to Kingfisher. Found a colour of your own you like? Star it to keep it with your saved colours. Undecided? Press **Random**.
+24 presets named after birds, from Cardinal to Kingfisher. Found a colour of your own you like? Star it to keep it with your saved colours, which every vault on this computer shares. Undecided? Press **Random**: it keeps clear of the colours your other vaults already use.
 
 ![Plumage's settings: the vault colour, the 24 presets and two saved colours](https://raw.githubusercontent.com/rztaylor/Plumage/main/docs/media/listing/captures/settings-colour-dark.jpg)
 
@@ -54,11 +54,26 @@ Turn off **Colour this vault**, or Plumage itself, and the window is exactly as 
 
 1. Install and enable Plumage. It asks you to choose a colour for the vault: pick a preset, or press **Random**.
 2. To change the colour or the look, open Settings and choose **Plumage**. Changes show at once.
-3. Do the same in your other vaults. Each vault keeps its own colour and settings.
+3. Do the same in your other vaults. Each vault keeps its own colour and settings, and **Random** picks a colour your other vaults are not using.
 
 Everything is also in the command palette: type "Plumage" to choose a colour by name or hex, pick a random one, make it lighter or darker, save it, change the look, or turn the colours off. None has a hotkey until you set one.
 
 The user guide has the details: [settings](https://github.com/rztaylor/Plumage/blob/main/docs/user/settings.md), [commands](https://github.com/rztaylor/Plumage/blob/main/docs/user/commands.md) and [themes](https://github.com/rztaylor/Plumage/blob/main/docs/user/themes.md).
+
+## An extra: the vault's name first in the title
+
+Obsidian names every window "note - vault - Obsidian version". Window menus, the Dock and window switchers list windows by that title and cut a long one short, so a long note name can push the vault's name out of sight. Plumage can put the vault first, and leave the version off:
+
+| Order of names | The title |
+|---|---|
+| Page - Vault - Version (default) | Q4 roadmap - Work - Obsidian 1.15.1 |
+| Vault - Page - Version | Work - Q4 roadmap - Obsidian 1.15.1 |
+| Vault - Page | Work - Q4 roadmap |
+| Page - Vault | Q4 roadmap - Work |
+
+It is the first setting on Plumage's page, and it is off until you choose another order. Choose it once: every vault on this computer that has Plumage follows, so your windows are all listed the same way. It helps most where colour does not: for anyone who finds two colours hard to tell apart, or who uses a screen reader.
+
+![Plumage's settings: Window title, with Order of names set to Vault - Page](https://raw.githubusercontent.com/rztaylor/Plumage/main/docs/media/listing/captures/settings-title-dark.jpg)
 
 ## Themes checked
 
@@ -69,10 +84,21 @@ The default theme and the 20 most downloaded community themes, in light and dark
 - **Desktop only.** Plumage has not been tried on phones or tablets yet.
 - **Checked on macOS.** Windows and Linux draw the title bar their own way and have not been checked yet. If something looks wrong there, please [open an issue](https://github.com/rztaylor/Plumage/issues) with a screenshot.
 - **Needs Obsidian 1.13 or later.**
-- **Each vault has its own settings.** A new vault doesn't know the colours or look you chose elsewhere, and two vaults can end up with the same colour.
+- **Each vault has its own look.** A new vault doesn't know the look you chose elsewhere. Saved colours and the title order are shared, and Random avoids your other vaults' colours, but only between vaults on the same computer.
+- **The title order** changes the main window and popout windows. Obsidian's separate Settings window keeps its own title.
 - **CSS snippets** cannot restyle a part Plumage colours unless they use `!important`. Switching that part off in **Custom** is simpler.
 
 Plumage makes no network requests and does not use the clipboard.
+
+## What Plumage stores on this computer
+
+A vault's settings are in the vault, in Plumage's `data.json`. So that your vaults can avoid each other's colours and share saved colours, Plumage also keeps three small notes in Obsidian's own storage on this computer, which all your vaults can read:
+
+- **Each vault's colour and the day it was last open**, so Random in another vault can pick something different. Not the vault's name or where it is.
+- **Your saved colours**, so a colour saved in one vault is there in the others.
+- **The order of names in window titles**, once you choose one, so every vault uses the same.
+
+Plumage never reads another vault's files, and nothing leaves the computer. Other plugins in your vaults could read these notes, which is why they hold only colours, a date and that one choice. A vault not opened for six months is forgotten: its note is deleted, so a vault you no longer have does not hold on to its colour. If the notes are lost, each vault writes its own again when it next opens.
 
 ## Manual install
 

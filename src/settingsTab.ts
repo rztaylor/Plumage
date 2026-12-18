@@ -6,6 +6,7 @@ import { presetName, PRESETS } from "./core/presets";
 import type { RandomSource } from "./core/random";
 import { canSave, elementsOf, type NewVault } from "./core/settings";
 import type { Theme } from "./core/shades";
+import type { TitleOrder } from "./core/title";
 import type PlumagePlugin from "./main";
 import { drawMiniWindow } from "./miniWindow";
 import { readTheme } from "./painter";
@@ -31,6 +32,12 @@ const PARTS: Record<ElementName, { name: string; desc?: string; aliases?: string
 
 const CHOICE_NAMES = { off: "Off", tint: "Tint", solid: "Solid", line: "Line", glow: "Glow", badge: "Badge", false: "Off", true: "On" } as const;
 const VARIATION_NAMES: Record<Variation, string> = { none: "None", value: "Darker", saturation: "Softer", hue: "Neighbouring hue" };
+const TITLE_NAMES: Record<TitleOrder, string> = {
+  "page-vault-version": "Page - Vault - Version (default)",
+  "vault-page-version": "Vault - Page - Version",
+  "vault-page": "Vault - Page",
+  "page-vault": "Page - Vault",
+};
 const RANDOM_NAMES: Record<RandomSource, string> = { any: "Any colour", presets: "Presets & Saved" };
 const NEW_VAULT_NAMES: Record<NewVault, string> = { ask: "Ask me", random: "Use a random colour", nothing: "Do nothing" };
 
@@ -78,6 +85,20 @@ export class PlumageSettingTab extends PluginSettingTab {
     return [
       {
         type: "group",
+        heading: "Window title",
+        items: [
+          this.row(
+            {
+              name: "Order of names",
+              desc: "For every vault on this computer that has Plumage. Putting the vault first keeps it in view where window menus and switchers cut a title short.",
+              aliases: ["title", "vault name", "version", "window menu", "switcher", "taskbar"],
+            },
+            (setting) => this.drawChoice(setting, TITLE_NAMES, () => this.plugin.settings.windowTitle, (windowTitle) => this.plugin.setTitleOrder(windowTitle)),
+          ),
+        ],
+      },
+      {
+        type: "group",
         heading: "Colour",
         items: [
           this.row({ name: "Colour this vault", desc: "Turning this off keeps your colour for later.", aliases: ["on", "off", "enable", "disable"] }, (setting) =>
@@ -86,7 +107,7 @@ export class PlumageSettingTab extends PluginSettingTab {
           this.row(
             {
               name: "Random colours come from",
-              desc: "What Random picks from: any colour, or only the presets and the colours you saved.",
+              desc: "What Random picks from: any colour, or only the presets and the colours you saved. Either way it keeps clear of colours your other vaults use.",
               aliases: ["shuffle"],
             },
             (setting) => this.drawChoice(setting, RANDOM_NAMES, () => this.plugin.settings.randomFrom, (randomFrom) => this.plugin.update({ randomFrom })),
@@ -236,7 +257,7 @@ export class PlumageSettingTab extends PluginSettingTab {
     let drawn = "";
     return () => {
       const { color, favourites } = this.plugin.settings;
-      setting.setDesc(favourites.length > 0 ? "" : "None yet. Use the star beside the vault colour to save colours that you like.");
+      setting.setDesc(favourites.length > 0 ? "" : "None yet. Use the star beside the vault colour to save colours that you like. Every vault on this computer shows the same saved colours.");
       if (favourites.join() !== drawn) {
         drawn = favourites.join();
         grid.empty();

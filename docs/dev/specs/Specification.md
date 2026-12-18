@@ -42,7 +42,7 @@ When the chosen look has nothing visible, for example Ribbon with the ribbon hid
 - Pick from presets, saved colours or the colour selector, which takes a typed hex value, or ask for a random one.
 - 24 presets (`effect-mockups/8-palette.jpg`, or try them in `effect-mockups/palette-demo.html`): Cardinal `#96202f`, Robin `#d63a2e`, Rosefinch `#f2897b`, Oriole `#ec7416`, Kestrel `#9c5221`, Canary `#f2b705`, Warbler `#8b8a22`, Lovebird `#b5d43a`, Parakeet `#5fa82e`, Quetzal `#14804a`, Mallard `#17594a`, Hummingbird `#5dd0a5`, Peacock `#0f9d8a`, Kingfisher `#1296d4`, Bluebird `#7fc1f0`, Jay `#2560d6`, Martin `#2c3f8c`, Starling `#7448e0`, Roller `#b29cf0`, Sunbird `#a92fb8`, Turaco `#6f2a6b`, Flamingo `#e64c88`, Spoonbill `#f3a8c7`, Heron `#64748b`.
 - The presets are distinct in normal vision, but some look alike with red-green colour blindness, for example Jay and Starling. Presets show their names, and the vault's name is always beside its badge, so colour is not the only cue while the left sidebar is open.
-- Random draws from any colour (the default), or from the presets and saved colours together, as set. "Any colour" avoids near-black, near-white and near-grey. It never repeats the current preset or saved colour and a saved preset is no likelier than any other colour.
+- Random draws from any colour (the default), or from the presets and saved colours together, as set. "Any colour" avoids near-black, near-white and near-grey. It never repeats the current preset or saved colour and a saved preset is no likelier than any other colour. Either source keeps clear of the colours other vaults on this computer use; see "Sharing between vaults".
 - Text and icons on a solid or tinted surface are black or white, whichever contrasts more. That gives at least 4.5:1 on any colour for full-strength text. Dimmed text on the surface must also reach 4.5:1.
 - Variation between elements: none, value (default), saturation or hue, worked out in OKLCH. It applies to the ribbon, status bar and sidebars, and only while a sidebar is coloured. Otherwise, as in Frame, every element uses the chosen colour itself.
 - When the window is not focused, colours dim. This can be turned off.
@@ -59,11 +59,12 @@ Obsidian installs plugins per vault, so Plumage can only colour vaults where it 
 
 ## Settings
 
-1. **Colour:** on or off, where random colours come from, current colour, presets and saved colours. The random source comes before the colour, so it is seen before Random is pressed.
-2. **Look:** the four looks and Custom, each with a small picture in the vault's colour.
-3. **Parts of the window:** shown only while the look is Custom. One card per element, with a picture of that element alone, its current choice, and a dot per choice. Pressing a card steps to the next choice; a card that is not off has a border, and one that is off draws its element in grey.
-4. **Adjustments:** variation (only while a sidebar is coloured), dim when not focused.
-5. **New vaults:** what to do without a colour.
+1. **Window title:** the order of the names in the title. First on the page at the user's request, though it is an extra.
+2. **Colour:** on or off, where random colours come from, current colour, presets and saved colours. The random source comes before the colour, so it is seen before Random is pressed.
+3. **Look:** the four looks and Custom, each with a small picture in the vault's colour.
+4. **Parts of the window:** shown only while the look is Custom. One card per element, with a picture of that element alone, its current choice, and a dot per choice. Pressing a card steps to the next choice; a card that is not off has a border, and one that is off draws its element in grey.
+5. **Adjustments:** variation (only while a sidebar is coloured), dim when not focused.
+6. **New vaults:** what to do without a colour.
 
 The colour selector has a visual area, three bars that switch between HSV and RGB, and RGB, HSV and hex fields that stay in step. The switch is remembered until Obsidian restarts. The window shows the colour at once; only Done saves it, and closing it any other way goes back.
 
@@ -71,7 +72,7 @@ A look whose coloured parts are all hidden says so under the looks, as does one 
 
 Changes apply at once. Settings are searchable in Obsidian's settings search.
 
-Settings are stored in the vault's `data.json`. Saved colours are therefore per vault in the first version. They are stored under `favourites`, their earlier name.
+Settings are stored in the vault's `data.json`. Saved colours are stored under `favourites`, their earlier name; from 1.1.0 that is the vault's copy of the list all vaults share.
 
 ## Commands
 
@@ -90,15 +91,40 @@ Choose colour, open colour selector, random colour, lighten, darken, save colour
 - Never writes to notes, the theme or Appearance settings. Turning Plumage off restores the vault exactly.
 - No network use.
 
+## Window title
+
+Built in 1.1.0 (PLU-42). An extra, outside the colour promise: it is in the README but not on the listing's slides.
+
+- One choice for every vault on the computer, kept in the shared store as `plumage-window-title`; see "Sharing between vaults". Each vault keeps a copy in `data.json` (`windowTitle`). The stored choice wins; with none stored, a vault's copy is used and, unless it is the default, stored. An open vault follows a change at once through the `storage` event.
+- Four orders: page - vault - version (Obsidian's own, the default, which changes nothing), vault - page - version, vault - page, and page - vault.
+- Obsidian writes "page - vault - Obsidian 1.2.3" to each window's `document.title` whenever the open note changes. Plumage watches each window's title and rewrites it after Obsidian does. No Obsidian function is wrapped.
+- Only a title in Obsidian's own form is rewritten. Anything else, such as one another plugin has set, is left alone.
+- Covers the main window and popout windows. Obsidian's Settings window is not reported to plugins as a window, so its title is unchanged.
+- Independent of whether the vault is coloured. Choosing the default order, a window closing, or Plumage unloading puts back the title Obsidian last wrote.
+- Checked on macOS, where the title shows in the Window menu, the Dock menu and window switchers but not in the window. Not checked: Windows and Linux, where the title bar may show it.
+
 ## Later
 
 Each needs a trial before it is promised:
 
-- Avoid colours the user's other vaults already use, and share saved colours between vaults. Trial done: possible, see "Sharing between vaults" below.
 - A coloured taskbar icon on Windows. Probably needs unofficial APIs.
 - Mobile.
 
-### Sharing between vaults (trial, PLU-8)
+## Sharing between vaults
+
+Built in 1.1.0 (PLU-32), on the findings of the trial recorded below.
+
+- **Colours in use.** A coloured vault keeps an entry, `plumage-vault-<id>`, in the storage all vault windows share: `{"color": "#rrggbb", "seen": "yyyy-mm-dd"}`. It is written when the vault opens and when its colour changes, and removed while the vault has no colour or its colours are off. Each vault writes only its own entry.
+- **Random keeps clear.** Random and the automatic colour for a vault without one do not pick a colour close to another vault's. Close means less than 0.12 apart in Oklab (`MIN_APART`), which counts hue, lightness and strength: about 15 colours fit that far from each other. From presets and saved colours, the close ones are left out of the draw. If every colour is close to a taken one, the draw is from those furthest from the taken ones.
+- **Seen at once.** The entries are read afresh at each draw, and a `storage` event brings the saved colours in an open settings page up to date, so no vault needs a restart.
+- **Stale entries.** An entry not refreshed for 180 days is ignored, and deleted by the next vault to open. This is the one case where a vault removes another's entry; a vault that was only away writes its entry again when it opens. There is no list of other vaults' colours in settings and no button to clear them: the user chose to have none. An open vault that sees its own entry removed writes it again.
+- **Saved colours.** One list, `plumage-saved`: `{"id": "...", "colours": [...]}`. A vault remembers, in its own per-computer storage (`app.saveLocalStorage`), the id of the list it has joined. Opening with a list it has joined, it takes the list as it is, so a colour removed elsewhere stays removed. Meeting a list it has not joined (the first open after upgrading, or after the store was emptied), it adds its own saved colours to it. With no list, it starts one from its own. Each vault keeps a copy in `data.json`, which is what makes losing the store harmless.
+- **Title order.** One value, `plumage-window-title`, read and written like the saved colours but with no list to join; see "Window title".
+- **Synced settings.** A `data.json` that arrives from another computer does not replace the saved colours or title order shown, and showing the shared list is not written back, so two computers that sync the file do not correct each other in turn.
+- **Without the store.** If storage cannot be read or written, or Obsidian does not say which vault this is, nothing is shared: Random draws as it did in 1.0, saved colours stay in the vault, and no error is shown.
+- Not checked: Windows, Linux, a full restart of Obsidian with this build (the trial covered that the store survives one).
+
+### The trial (PLU-8)
 
 Yes: vaults on the same computer can share which colours are taken, and saved colours, without reading each other's files. Tried on 2026-12-18 with Obsidian 1.15.1 on macOS, two test vaults open at once.
 
