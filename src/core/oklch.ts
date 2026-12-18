@@ -1,6 +1,6 @@
 /** OKLCH: lightness, chroma and hue as people see them, so a change in one leaves the others looking the same. */
 
-import { linear, toHex } from "./colour.ts";
+import { fromLinear, linear } from "./colour.ts";
 
 export interface Oklch {
   /** Lightness, 0 (black) to 1 (white). */
@@ -57,7 +57,7 @@ export function fromOklch(colour: Oklch): string {
     }
     rgb = toLinear({ ...want, c: lo });
   }
-  return toHex(rgb.map((v) => 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055)));
+  return fromLinear(rgb);
 }
 
 /** A relative of `hex`. `amount` runs from -1 (darker, duller, hue back) to 1 (lighter, stronger, hue on). */
