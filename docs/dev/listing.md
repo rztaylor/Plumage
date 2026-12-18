@@ -22,7 +22,7 @@ One paragraph of plain text: the sidebar drops line breaks and shows no formatti
 
 Not chosen: one opening with the problem ("Several vaults open, all on the same theme? …") and a shorter one ("Every vault in its own colour, from a faint halo to full plumage. …").
 
-The About text names Peacock and VS Code, as the decision log requires, and say "inspired by" so nobody takes Plumage for a port.
+The About text names Peacock and VS Code, as the decision log requires, and says "inspired by" so nobody takes Plumage for a port.
 
 ## Categories
 
