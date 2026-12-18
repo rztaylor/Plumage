@@ -27,6 +27,12 @@ In `listing/captures/`. Default theme unless the table says otherwise.
 | `work-prompt-dark.jpg` | The same prompt | Work, no colour yet | Dark |
 | `work-selector-dark.jpg` | The colour selector, with `#6a4cff` (not a preset) being tried in the window behind | Work | Dark |
 | `settings-colour-dark.jpg` | Settings: colour, presets and two saved colours (`#6a4cff`, `#e0a458`) | Work's settings window | Dark |
+| `work-halo-oriole-dark.jpg` | Halo look in Oriole (`#ec7416`) | Work | Dark |
+| `work-ribbon-kingfisher-dark.jpg` | Ribbon look in Kingfisher (`#1296d4`) | Work | Dark |
+| `work-frame-starling-dark.jpg` | Frame look in Starling (`#7448e0`) | Work | Dark |
+| `work-full-quetzal-dark.jpg` | Full plumage look in Quetzal (`#14804a`) | Work | Dark |
+| `work-custom-flamingo-dark.jpg` | The custom mix below, in Flamingo (`#e64c88`) | Work, Custom look | Dark |
+| `settings-looks-parts-dark.jpg` | Settings cut to the Look and Parts sections, for that mix | Work's settings window, cropped | Dark |
 | `settings-parts-dark.jpg` | Settings: looks and the custom parts cards | Work, Custom look: glowing edge, solid title bar, ribbon and status bar, tinted left sidebar, badge, links | Dark |
 | `work-border-dark.jpg` | Frame over a community theme | Work, Border theme | Dark |
 | `personal-minimal-dark.jpg` | Frame over a community theme | Personal, Minimal theme | Dark |
@@ -44,16 +50,14 @@ Not checked: Windows and Linux, which draw the title bar differently.
 
 ## Listing slides
 
-`listing/slides.html`, rendered to `listing/slide-*.png` (1200 by 800) by `node scripts/render-media.mjs`. Open the HTML in a browser to see them all; `?slide=3` shows one.
+`listing/slides.html`, rendered to `listing/slide-1.png` to `slide-5.png` (1200 by 800, the size Obsidian asks for desktop images, up to five) by `node scripts/render-media.mjs`. Open the HTML in a browser to see them all, shrunk to fit the window; `?slide=3` shows one at full size.
 
 | Slide | Headline | Captures |
 |---|---|---|
-| 1 | Every vault in its own colour | The three `*-frame-dark.jpg` |
-| 2 | From a faint halo to full plumage | `work-halo`, `work-ribbon`, `work-frame`, `work-full` |
-| 2b (alternative to 2) | Four looks, or mix your own | `settings-parts-dark.jpg` |
-| 3 | Any colour, seen before you keep it | `work-selector-dark.jpg` |
-| 3b (alternative to 3) | Your colour, over any theme | `work-border`, `personal-minimal`, `research-things` |
-| 4 | Pick a colour, and you're done | `work-prompt-light.jpg` |
+| 1 | Every vault in its own colour | The three `*-frame-dark.jpg`, and the 24 presets drawn as swatches |
+| 2 | From a faint halo to full plumage | `work-halo-oriole`, `work-ribbon-kingfisher`, `work-frame-starling`, `work-full-quetzal` |
+| 3 | Or mix your own | `work-custom-flamingo`, `settings-looks-parts` |
+| 4 | Your colour, over any theme | `work-border`, `personal-minimal`, `research-things` |
 | 5 | Turn it off, nothing has changed | `personal-off-light.jpg`, `personal-on-light.jpg` |
 
 The tile on slide 1 is the Lucide feather on Peacock, until the listing's icon is chosen (PLU-27).
