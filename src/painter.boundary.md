@@ -2,8 +2,8 @@
 
 Purpose: colours each open window to match the settings, and undoes it.
 
-Owns: the `plumage` classes and custom properties on each window's body, probing the theme's backgrounds in the window, and repainting when a window gains or loses focus.
+Owns: putting the `plumage` classes and custom properties on each window's body and taking them off, probing the theme's backgrounds in the window, and repainting when a window gains or loses focus.
 
-Does not own: turning a reported colour into hex (`core/reported.ts`), which parts a look colours or what shade they get (`core/`), the CSS rules (`styles.css`), saving settings.
+Does not own: turning a reported colour into hex (`core/reported.ts`), which classes and properties a window gets and their values (`core/paintPlan.ts`), the CSS rules (`styles.css`), saving settings.
 
 Imports from `core/`. Imported by `main.ts`.

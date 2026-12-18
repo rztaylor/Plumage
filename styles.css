@@ -1,4 +1,5 @@
-/* Plumage. Every class and custom property starts with "plumage-", and src/painter.ts sets them on the body.
+/* Plumage. Every class and custom property starts with "plumage-". src/core/paintPlan.ts names the ones on the body,
+   and a test checks each has a rule here; src/painter.ts sets them.
    Surfaces are painted directly, not through Obsidian's variables on the body: themes such as Minimal and Composure
    set those variables on inner elements, which would leave our text colour on their background.
    Background and text are forced with !important, so a theme cannot keep one of them (see docs/dev/decisions.md).

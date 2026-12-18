@@ -1,8 +1,7 @@
+import { paintPlan } from "./core/paintPlan";
 import { readReported } from "./core/reported";
-import { elementsOf, type Settings } from "./core/settings";
-import { shadesFor, type Theme } from "./core/shades";
-
-const PARTS = ["bg", "ink", "muted", "hover"] as const;
+import type { Settings } from "./core/settings";
+import type { Theme } from "./core/shades";
 
 /** Colours every open window to match the settings, and undoes it. */
 export class Painter {
@@ -41,32 +40,12 @@ export class Painter {
   private paint(doc: Document) {
     this.clear(doc);
     const state = this.windows.get(doc);
-    const settings = this.settings();
-    if (!state || !settings.on || !settings.color) return;
-
-    const elements = elementsOf(settings);
-    const dim = settings.dimUnfocused && !doc.body.hasClass("is-focused");
-    const shades = shadesFor(settings.color, elements, settings.variation, readTheme(doc), dim);
-
-    const classes = ["plumage"];
-    const props: Record<string, string> = {
-      "--plumage-plain": shades.plain,
-      "--plumage-accent": shades.accent,
-      "--plumage-accent-ink": shades.accentInk,
-    };
-    for (const [name, surface] of Object.entries(shades.surfaces)) {
-      classes.push(`plumage-${name}`);
-      for (const part of PARTS) props[`--plumage-${name}-${part}`] = surface[part];
-    }
-    if (elements.edge !== "off") classes.push("plumage-edge");
-    if (elements.edge === "glow") classes.push("plumage-edge-glow");
-    if (elements.vaultName === "badge") classes.push("plumage-vault-badge");
-    if (elements.dividers) classes.push("plumage-dividers");
-    if (elements.links) classes.push("plumage-links");
-
-    doc.body.setCssProps(props);
-    doc.body.addClasses(classes);
-    state.applied = Object.keys(props);
+    if (!state) return;
+    const plan = paintPlan(this.settings(), () => readTheme(doc), doc.body.hasClass("is-focused"));
+    if (!plan) return;
+    doc.body.setCssProps(plan.props);
+    doc.body.addClasses(plan.classes);
+    state.applied = Object.keys(plan.props);
   }
 
   private clear(doc: Document) {
