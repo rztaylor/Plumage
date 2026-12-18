@@ -6,7 +6,7 @@ Pictures of Plumage for the README and the community directory listing. All are 
 
 - **Vaults:** `media-vaults/Work`, `Personal` and `Research`, with made-up notes. Before the first capture, link the plugin into each, as in `test-vault`: in `<vault>/.obsidian/plugins/plumage/`, links to the repository's `main.js`, `manifest.json` and `styles.css`. Then `npm run build` and open each folder as a vault.
 - **Colours:** Work is Peacock (`#0f9d8a`), Personal is Cardinal (`#96202f`), Research is Canary (`#f2b705`). The Frame look unless the table says otherwise.
-- **Window:** 1000 by 760 at 2x (a Retina display), captured with Electron's `capturePage` through the `obsidian` command line, for example `obsidian vault=Work eval code="…"`. That capture leaves out the macOS window buttons, so `window.css` draws them.
+- **Window:** 1000 by 760 at 2x (a Retina display), captured with Electron's `capturePage` through the `obsidian` command line, for example `obsidian vault=Work eval code="…"`. That capture leaves out the macOS window buttons, so each page draws them in its own styles.
 - **Fading:** "Fade when the window is not in use" is turned off while capturing, so each window looks as it does in use, then turned back on. Only the custom parts capture shows the setting, and it shows it on.
 - **Files:** scaled to 1400 wide, JPEG at quality 86, progressive, with libjpeg-turbo's `cjpeg`, which writes no metadata. Each is under 300 KB.
 - **Composites:** `hero.html` places three captures; `node scripts/render-media.mjs` renders it to `hero.jpg`, and renders the listing slides when they exist.
