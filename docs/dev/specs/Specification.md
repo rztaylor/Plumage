@@ -94,6 +94,36 @@ Choose colour, open colour selector, random colour, lighten, darken, copy colour
 
 Each needs a trial before it is promised:
 
-- Avoid colours the user's other vaults already use, and share saved colours between vaults. Depends on whether vaults can share storage safely.
+- Avoid colours the user's other vaults already use, and share saved colours between vaults. Trial done: possible, see "Sharing between vaults" below.
 - A coloured taskbar icon on Windows. Probably needs unofficial APIs.
 - Mobile.
+
+### Sharing between vaults (trial, PLU-8)
+
+Yes: vaults on the same computer can share which colours are taken, and saved colours, without reading each other's files. Tried on 2026-12-18 with Obsidian 1.15.1 on macOS, two test vaults open at once.
+
+What was found:
+
+- Every vault window loads from the same origin, `app://obsidian.md`, so they share one `window.localStorage`. `app.saveLocalStorage` and `app.loadLocalStorage` are the same store with the vault's id put in front of each key, which is what keeps them per vault.
+- A value written in one vault was read straight away in the other, and both still read it after Obsidian was restarted.
+- The other vault's window gets a `storage` event when the value changes, so an open vault can learn about a new colour without polling.
+
+How to build it:
+
+- Each vault writes only its own entry, `plumage-vault-<id>`, holding its colour and when it was last open. Reading means listing the keys that start with `plumage-vault-`. With one key per vault, two vaults saving at once cannot overwrite each other.
+- The vault's `data.json` stays the source of truth. The shared entry is a copy, written again each time the vault opens, so losing it costs nothing.
+- Saved colours are shared between vaults (see "Saved colours will be shared by all vaults" in `docs/dev/decisions.md`). It is one list that any vault edits, so two edits at the same moment can lose one. Edits are rare and by hand, so last write wins is acceptable.
+- Hold only what the feature needs: the colour and a date, not the vault's name or path. Any plugin in any vault can read this store.
+
+Risks and limits:
+
+- Only vaults on this computer, in this copy of Obsidian, are seen. Another computer, another user account, or a separately installed copy (such as Flatpak) has its own store. For telling windows apart that is the right scope.
+- A vault that is deleted or moved leaves its entry behind and keeps its colour reserved. Ignore entries not seen for some months, and let the user clear them.
+- The vault id comes from Obsidian's vault list, so opening a moved folder afresh gives a new id and a second entry; the stale-entry rule covers it. A copied vault reports the same colour twice, which is harmless.
+- Clearing Obsidian's storage, or reinstalling it, empties the store. Each vault writes its entry again the next time it opens.
+- This is ordinary browser storage, not a documented Obsidian API for sharing. Obsidian could separate vaults' storage in future, and then each vault would see only itself: random colours would fall back to today's behaviour, with nothing broken.
+
+Community directory review:
+
+- Obsidian's lint rules (`eslint-plugin-obsidianmd`, `no-restricted-globals`) warn on a bare `localStorage` and suggest `app.saveLocalStorage`, which cannot do this job. It is a warning, not an error, and `window.localStorage` is not flagged. Use `window.localStorage` in one adapter file, with a comment saying why the vault-scoped API does not fit.
+- No files outside the vault are read, and nothing goes over the network, so none of the directory's disclosure rules apply. The README should still say that Plumage keeps a note of each vault's colour in Obsidian's own storage on this computer, so other vaults can avoid it.
