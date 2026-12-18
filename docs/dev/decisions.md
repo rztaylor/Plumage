@@ -9,6 +9,13 @@ Product and design decisions, newest first. Each records what was decided, why, 
 - Cost: two vaults editing the list at the same moment can lose one edit, which is acceptable because edits are rare and made by hand. Vaults on another computer do not see the list.
 - Until then: saved colours stay per vault, in `data.json`. PLU-32 merges each vault's list into the shared one.
 
+## 2026-12-18: First release is 1.0.0, for Obsidian 1.13.0 and later, tested on macOS (PLU-24)
+
+- Decision: the first public version is 1.0.0. `minAppVersion` is 1.13.0. Testing for this release is on macOS only, and the release notes say so.
+- Why: every must-have in the spec is built, so the first release is a stable one rather than a 0.x preview. 1.13.0 is the oldest Obsidian with the declarative settings API the settings page uses; going lower would mean rewriting that page the older way. The user chose macOS-only testing for the first release.
+- Rules out: a 0.x first release, and supporting Obsidian older than 1.13.0 without that rewrite.
+- Known risk: Windows and Linux draw the title bar differently and have not been checked.
+
 ## 2026-12-18: Links aim for 4.8:1, not 4.5:1 (PLU-21)
 
 - Decision: the link colour is made readable at 4.8:1 on the note, the sidebar and the line being edited, where the theme says what that line's shade is.
