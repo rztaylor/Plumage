@@ -12,6 +12,8 @@ import { addSwatch } from "./swatch";
 
 /** Shows what the looks do before the vault has a colour. */
 const EXAMPLE = "#0f9d8a";
+/** Marks where a part is while it is switched off. */
+const OFF_GREY = "#8c8c8c";
 
 const PARTS: Record<ElementName, { name: string; desc?: string; aliases?: string[] }> = {
   edge: { name: "Window edge", aliases: ["border", "glow", "outline"] },
@@ -262,10 +264,10 @@ export class PlumageSettingTab extends PluginSettingTab {
   }
 
   /** A small drawing of the window, coloured by the same rules as the real one. */
-  private drawMini(picture: HTMLElement, elements: Elements) {
+  private drawMini(picture: HTMLElement, elements: Elements, color = this.plugin.settings.color ?? EXAMPLE) {
     const { settings } = this.plugin;
     const theme = readTheme(this.app.workspace.containerEl.doc);
-    const shades = shadesFor(settings.color ?? EXAMPLE, elements, settings.variation, theme, false);
+    const shades = shadesFor(color, elements, settings.variation, theme, false);
     picture.empty();
     picture.setCssProps({ "--plumage-mini-surface": theme.surface, "--plumage-mini-note": theme.note });
     for (const part of ["title-bar", "ribbon", "left-sidebar", "note", "right-sidebar", "status-bar"] as const) {
@@ -293,8 +295,8 @@ export class PlumageSettingTab extends PluginSettingTab {
       const picture = card.createDiv({ cls: "plumage-mini", attr: { "aria-hidden": "true" } });
       card.createSpan({ text: PARTS[name].name });
       const choice = card.createSpan("plumage-part-choice");
-      const dots = card.createDiv({ cls: "plumage-dots", attr: { "aria-hidden": "true" } });
-      const all = choices.map(() => dots.createSpan("plumage-dot"));
+      const dots = card.createDiv({ cls: "plumage-steps", attr: { "aria-hidden": "true" } });
+      const all = choices.map(() => dots.createSpan("plumage-step"));
       card.addEventListener("click", () => {
         const next = choices[(choices.indexOf(this.elements()[name]) + 1) % choices.length];
         this.plugin.setElement(name, next);
@@ -307,7 +309,9 @@ export class PlumageSettingTab extends PluginSettingTab {
         all.forEach((dot, i) => dot.toggleClass("is-active", i === at));
         press(card, at > 0);
         card.setAttribute("aria-label", `${PARTS[name].desc ?? PARTS[name].name}: ${text}, choice ${at + 1} of ${choices.length}. Press to change.`);
-        this.drawMini(picture, { ...NOTHING, [name]: now });
+        // A part that is off is drawn in grey, so the card still shows which part it is.
+        if (at > 0) this.drawMini(picture, { ...NOTHING, [name]: now });
+        else this.drawMini(picture, { ...NOTHING, [name]: choices[choices.length - 1] }, OFF_GREY);
       };
     });
     return () => cards.forEach((update) => update());

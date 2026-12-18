@@ -458,21 +458,19 @@ button.plumage-part {
   font-size: var(--font-ui-smaller);
 }
 
-.plumage-dots {
+.plumage-steps {
   display: flex;
   gap: var(--size-2-2);
 }
 
-.plumage-dot {
+.plumage-step {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: var(--text-muted);
-  opacity: 0.55;
+  background-color: var(--text-faint);
 }
 
-.plumage-dot.is-active {
-  opacity: 1;
+.plumage-step.is-active {
   background-color: var(--text-normal);
 }
 
