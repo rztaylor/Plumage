@@ -14,4 +14,5 @@ All notable changes are recorded here. Format follows Keep a Changelog.
 - Commands to choose, randomise, lighten, darken, copy and save the colour, change the look, and turn the colours on or off.
 - Plumage's colours replace the theme's own on the parts it colours, so community themes such as Border are coloured in full.
 - The open note's tab keeps the theme's own colours, in use or not, on every theme checked.
+- Text, icons and rows inside a coloured sidebar take Plumage's colours, so themes that colour them their own way stay readable.
 - Settings to shade the sidebars differently and to fade the colours when the window is not in use.
