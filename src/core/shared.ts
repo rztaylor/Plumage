@@ -8,6 +8,8 @@ import { parseHex } from "./colour.ts";
 /** One key for each vault, so two vaults saving at once cannot overwrite each other. The vault's id follows. */
 export const ENTRY_PREFIX = "plumage-vault-";
 export const SAVED_KEY = "plumage-saved";
+/** The order of names in window titles, one choice for every vault. */
+export const TITLE_KEY = "plumage-window-title";
 
 /** A vault not opened for this long is forgotten: it was probably deleted or moved. If it opens again it says its colour again. */
 export const STALE_DAYS = 180;

@@ -8,6 +8,20 @@ export const OBSIDIANS_ORDER: TitleOrder = "page-vault-version";
 
 const SEPARATOR = " - ";
 
+/** The order as stored for every vault on the computer, or null for anything that is not one. */
+export function readOrder(raw: unknown): TitleOrder | null {
+  return TITLE_ORDERS.find((order) => order === raw) ?? null;
+}
+
+/**
+ * The order a vault uses, given the one stored for every vault and the vault's own copy. The stored one wins. With
+ * none stored, the vault's copy is used, and `write` says to store it if it is a choice rather than the default: that
+ * is how the choice comes back after the store is lost, or arrives on another computer with a synced settings file.
+ */
+export function sharedOrder(stored: TitleOrder | null, own: TitleOrder): { order: TitleOrder; write: boolean } {
+  return stored ? { order: stored, write: false } : { order: own, write: own !== OBSIDIANS_ORDER };
+}
+
 export interface TitleParts {
   /** The open note or view, or "" when the window shows none. */
   page: string;
