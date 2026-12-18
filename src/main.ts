@@ -10,6 +10,7 @@ import { Painter } from "./painter";
 import { ColourSelector } from "./selector";
 import { PlumageSettingTab } from "./settingsTab";
 import { Sharing } from "./sharing";
+import { Titles } from "./titles";
 
 export default class PlumagePlugin extends Plugin {
   settings: Settings = readSettings(null);
@@ -19,6 +20,7 @@ export default class PlumagePlugin extends Plugin {
   private painter = new Painter(() =>
     this.trying ? { ...this.settings, on: true, color: this.trying, dimUnfocused: false } : this.settings,
   );
+  private titles = new Titles(() => this.app.vault.getName(), () => this.settings.windowTitle);
   private settingTab = new PlumageSettingTab(this.app, this);
   private sharing = new Sharing(this.app);
   /** A command held down changes the colour many times a second, so saving waits for a pause. */
@@ -32,18 +34,24 @@ export default class PlumagePlugin extends Plugin {
     addCommands(this);
     const { workspace } = this.app;
     workspace.onLayoutReady(() => {
-      this.painter.add(workspace.containerEl.doc);
-      workspace.iterateAllLeaves((leaf) => this.painter.add(leaf.view.containerEl.doc));
+      this.addWindow(workspace.containerEl.doc);
+      workspace.iterateAllLeaves((leaf) => this.addWindow(leaf.view.containerEl.doc));
       this.sharing.forgetStale();
       this.sharing.announce(this.settings);
       this.colourNewVault(onOpen(data));
     });
     this.registerDomEvent(window, "storage", (event) => this.otherVaultChanged(event));
-    this.registerEvent(workspace.on("window-open", (_w, win) => this.painter.add(win.document)));
-    this.registerEvent(workspace.on("window-close", (_w, win) => this.painter.remove(win.document)));
+    this.registerEvent(workspace.on("window-open", (_w, win) => this.addWindow(win.document)));
+    this.registerEvent(
+      workspace.on("window-close", (_w, win) => {
+        this.painter.remove(win.document);
+        this.titles.remove(win.document);
+      }),
+    );
     this.registerEvent(workspace.on("css-change", () => this.refresh()));
     this.registerEvent(workspace.on("resize", () => this.settingTab.layoutChanged()));
     this.register(() => this.painter.removeAll());
+    this.register(() => this.titles.removeAll());
     this.register(() => void this.save.run());
     this.register(() => this.selector?.close());
   }
@@ -141,8 +149,14 @@ export default class PlumagePlugin extends Plugin {
     this.update(withElement(this.settings, name, choice));
   }
 
+  private addWindow(doc: Document) {
+    this.painter.add(doc);
+    this.titles.add(doc);
+  }
+
   private refresh() {
     this.painter.paintAll();
+    this.titles.applyAll();
     this.settingTab.sync();
   }
 }

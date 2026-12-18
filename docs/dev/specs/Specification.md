@@ -59,11 +59,12 @@ Obsidian installs plugins per vault, so Plumage can only colour vaults where it 
 
 ## Settings
 
-1. **Colour:** on or off, where random colours come from, current colour, presets and saved colours. The random source comes before the colour, so it is seen before Random is pressed.
-2. **Look:** the four looks and Custom, each with a small picture in the vault's colour.
-3. **Parts of the window:** shown only while the look is Custom. One card per element, with a picture of that element alone, its current choice, and a dot per choice. Pressing a card steps to the next choice; a card that is not off has a border, and one that is off draws its element in grey.
-4. **Adjustments:** variation (only while a sidebar is coloured), dim when not focused.
-5. **New vaults:** what to do without a colour.
+1. **Window title:** the order of the names in the title. First on the page at the user's request, though it is an extra.
+2. **Colour:** on or off, where random colours come from, current colour, presets and saved colours. The random source comes before the colour, so it is seen before Random is pressed.
+3. **Look:** the four looks and Custom, each with a small picture in the vault's colour.
+4. **Parts of the window:** shown only while the look is Custom. One card per element, with a picture of that element alone, its current choice, and a dot per choice. Pressing a card steps to the next choice; a card that is not off has a border, and one that is off draws its element in grey.
+5. **Adjustments:** variation (only while a sidebar is coloured), dim when not focused.
+6. **New vaults:** what to do without a colour.
 
 The colour selector has a visual area, three bars that switch between HSV and RGB, and RGB, HSV and hex fields that stay in step. The switch is remembered until Obsidian restarts. The window shows the colour at once; only Done saves it, and closing it any other way goes back.
 
@@ -89,6 +90,17 @@ Choose colour, open colour selector, random colour, lighten, darken, save colour
 - Coloured surfaces stay solid when Obsidian's translucent window is on.
 - Never writes to notes, the theme or Appearance settings. Turning Plumage off restores the vault exactly.
 - No network use.
+
+## Window title
+
+Built in 1.1.0 (PLU-42). An extra, outside the colour promise: it is in the README but not on the listing's slides.
+
+- Four orders: page - vault - version (Obsidian's own, the default, which changes nothing), vault - page - version, vault - page, and page - vault.
+- Obsidian writes "page - vault - Obsidian 1.2.3" to each window's `document.title` whenever the open note changes. Plumage watches each window's title and rewrites it after Obsidian does. No Obsidian function is wrapped.
+- Only a title in Obsidian's own form is rewritten. Anything else, such as one another plugin has set, is left alone.
+- Covers the main window and popout windows. Obsidian's Settings window is not reported to plugins as a window, so its title is unchanged.
+- Independent of whether the vault is coloured. Choosing the default order, a window closing, or Plumage unloading puts back the title Obsidian last wrote.
+- Checked on macOS, where the title shows in the Window menu, the Dock menu and window switchers but not in the window. Not checked: Windows and Linux, where the title bar may show it.
 
 ## Later
 
