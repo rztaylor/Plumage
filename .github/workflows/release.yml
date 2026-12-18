@@ -10,22 +10,49 @@ on:
     branches:
       - release-dry-run
 
+# Each job asks for what it needs. Actions are pinned to a commit; Dependabot moves the pins.
 permissions:
-  contents: write # create the GitHub release
-  id-token: write # sign the attestation with a short-lived Sigstore certificate
-  attestations: write # store the attestation with the repository
+  contents: read
 
 jobs:
-  release:
+  # Tests and lint, where the lint tools (a separate, larger set of packages) can read the code and nothing more.
+  check:
     runs-on: ubuntu-latest
-    env:
-      DRY_RUN: ${{ github.ref_type != 'tag' }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            scripts/obsidian-lint/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Obsidian lint
+        run: node scripts/obsidian-lint.mjs
+
+  # Builds, signs and publishes. It runs the project's own scripts and its locked dependencies, nothing else:
+  # keep lint, and any tool that is not in package-lock.json, out of this job.
+  release:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the GitHub release
+      id-token: write # sign the attestation with a short-lived Sigstore certificate
+      attestations: write # store the attestation with the repository
+    env:
+      DRY_RUN: ${{ github.ref_type != 'tag' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # No cache here: what is built and signed comes from the registry, checked against package-lock.json.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
       - name: Version being released
         run: |
           if [ "$DRY_RUN" = true ]; then
@@ -45,16 +72,13 @@ jobs:
             exit 1
           fi
       - run: npm ci
-      - run: npm test
       - run: npm run build
-      - name: Obsidian lint
-        run: node scripts/obsidian-lint.mjs
       - name: Release files' hashes
         run: sha256sum main.js manifest.json styles.css
       # A signed record that these files were built by this workflow from this commit.
       # The community directory checks it; verify with `gh attestation verify <file> --repo rztaylor/Plumage`.
       - name: Attest release files
-        uses: actions/attest@v4
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: |
             main.js

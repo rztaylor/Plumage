@@ -5,6 +5,7 @@
 - `minAppVersion` `1.13.0`: the settings page uses the declarative settings API added in 1.13.0. Raise it only for a feature that needs it, and record why in `docs/dev/decisions.md`.
 - `versions.json`: one line per released version only.
 - Assets: `main.js`, `manifest.json`, `styles.css`, attested by `.github/workflows/release.yml` on a pushed tag. Notes come from `CHANGELOG.md`.
+- The release workflow has two jobs. `check` runs the tests and lint with read-only permissions. `release` needs it, and alone can sign and publish; it runs only the project's scripts, `npm ci` and the build. Never add lint, or any tool that is not in the root `package-lock.json`, to `release`. Actions are pinned to a commit in both workflows; Dependabot moves the pins.
 - Rehearse a release without publishing: push the commit to the `release-dry-run` branch (`git push -f origin HEAD:release-dry-run`). The workflow runs every step for `manifest.json`'s version, reports version and changelog problems without stopping, and creates no release. Delete the branch afterwards.
 - CI and the release workflow print the release files' SHA-256; compare with a local `npm run build` to confirm the build is reproducible.
 - Keep the build reproducible: no dates, absolute paths or random ids in the bundle.

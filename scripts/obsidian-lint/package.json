@@ -1,0 +1,16 @@
+{
+  "name": "plumage-obsidian-lint",
+  "description": "The tools scripts/obsidian-lint.mjs lints with. Kept apart from the project because typescript-eslint does not support its TypeScript.",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@codemirror/state": "^6",
+    "@codemirror/view": "^6",
+    "@types/node": "^24",
+    "eslint": "^9",
+    "eslint-plugin-obsidianmd": "^0.6",
+    "obsidian": "^1",
+    "typescript": "^6",
+    "typescript-eslint": "^8"
+  }
+}
