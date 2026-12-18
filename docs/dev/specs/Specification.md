@@ -15,7 +15,7 @@ A look is a named set of element switches. Frame is the default. Mockup: `effect
 | Ribbon | Ribbon, vault badge |
 | Halo | Edge (line with glow), vault badge |
 | Frame | Title bar, ribbon, status bar, vault badge |
-| Full plumage | Title bar, ribbon, status bar, both sidebars, edge (line), links and checkboxes |
+| Full plumage | Title bar, ribbon, status bar, both sidebars (tint), edge (line), links and checkboxes |
 
 Changing any element switch turns the look into "Custom", starting from the look it came from.
 
@@ -23,13 +23,13 @@ Changing any element switch turns the look into "Custom", starting from the look
 
 | Element | Choices | Notes |
 |---|---|---|
-| Edge | Off, line, line with glow | Glow: 3px line and a 6px fade. Never blocks clicks. |
+| Edge | Off, line, line with glow | Glow: 3px line and a 6px fade. Follows rounded window corners. Never blocks clicks. |
 | Title bar | Off, tint, solid | The tab strip; also the separate title bar when the window frame setting shows one. |
 | Ribbon | Off, tint, solid | Nothing to colour when the user hides the ribbon. |
 | Left sidebar, right sidebar | Off, tint, solid | Separate switches. |
 | Status bar | Off, tint, solid | |
 | Vault name | Off, badge, solid | The badge is a small square of the vault's colour beside its name, with no letter. |
-| Active tab | Off, on | Custom only. |
+| Active tab | Off, on | Custom only. Darker than the title bar when that is coloured too. |
 | Dividers | Off, on | Custom only. |
 | Links and checkboxes | Off, on | Lightness adjusted to stay readable on the note. |
 
@@ -44,7 +44,7 @@ When the chosen look has nothing visible, for example Ribbon with the ribbon hid
 - The presets are distinct in normal vision, but some look alike with red-green colour blindness, for example Jay and Starling. Presets show their names, and the vault's name is always beside its badge, so colour is not the only cue while the left sidebar is open.
 - Random draws from presets, favourites or any colour, as set. "Any colour" avoids near-black, near-white and near-grey. It never repeats the current preset or favourite unless that is the only one, and uses the presets while there are no favourites.
 - Text and icons on a solid or tinted surface are black or white, whichever contrasts more. That gives at least 4.5:1 on any colour for full-strength text. Dimmed text on the surface must also reach 4.5:1.
-- Variation between elements: none, value (default), saturation or hue, worked out in OKLCH. In Frame every element uses the chosen colour itself; variation shows in the ribbon, sidebars and status bar of Full plumage and Custom.
+- Variation between elements: none, value (default), saturation or hue, worked out in OKLCH. It applies to the ribbon, status bar and sidebars, and only while a sidebar is coloured. Otherwise, as in Frame, every element uses the chosen colour itself.
 - When the window is not focused, colours dim. This can be turned off.
 
 ## Vaults without a colour

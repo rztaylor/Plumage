@@ -1,4 +1,6 @@
 import { parseHex } from "./colour.ts";
+import { LOOKS, readElements, type ElementName, type Elements, type Look, type LookName } from "./looks.ts";
+import { VARIATIONS, type Variation } from "./oklch.ts";
 import { RANDOM_SOURCES, type RandomSource } from "./random.ts";
 
 export interface Settings {
@@ -6,6 +8,11 @@ export interface Settings {
   color: string | null;
   favourites: string[];
   randomFrom: RandomSource;
+  look: Look;
+  /** The user's own mix, used when `look` is "custom". */
+  custom: Elements;
+  variation: Variation;
+  dimUnfocused: boolean;
 }
 
 /** Settings from saved data. Each damaged or missing field falls back on its own, so one bad value costs only itself. */
@@ -16,7 +23,26 @@ export function readSettings(data: unknown): Settings {
     color: readColor(saved.color),
     favourites: [...new Set(favourites)],
     randomFrom: RANDOM_SOURCES.find((source) => source === saved.randomFrom) ?? "presets",
+    look: readLook(saved.look),
+    custom: readElements(saved.custom),
+    variation: VARIATIONS.find((variation) => variation === saved.variation) ?? "value",
+    dimUnfocused: saved.dimUnfocused !== false,
   };
+}
+
+/** What the current look colours. */
+export function elementsOf(settings: Settings): Elements {
+  return settings.look === "custom" ? settings.custom : LOOKS[settings.look];
+}
+
+/** Changes one element, which turns the look into "custom" starting from the look it came from. */
+export function withElement<K extends ElementName>(settings: Settings, name: K, choice: Elements[K]): Settings {
+  return { ...settings, look: "custom", custom: { ...elementsOf(settings), [name]: choice } };
+}
+
+function readLook(value: unknown): Look {
+  if (value === "custom") return value;
+  return (Object.keys(LOOKS) as LookName[]).find((look) => look === value) ?? "frame";
 }
 
 function readColor(value: unknown): string | null {

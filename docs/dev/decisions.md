@@ -2,6 +2,11 @@
 
 Product and design decisions, newest first. Each records what was decided, why, and what it rules out.
 
+## 2026-12-17: Colours vary only while a sidebar is coloured (PLU-4)
+
+- Decision: the ribbon, status bar and sidebars take a varied shade only when at least one sidebar is coloured. Before, the specification said Full plumage and Custom always varied.
+- Why: otherwise changing any one switch in Frame, such as links, would turn it into Custom and shift the ribbon's shade as a side effect.
+
 ## 2026-12-17: Surfaces are painted directly, not through Obsidian's variables (PLU-2)
 
 - Decision: Plumage sets the background and text of the title bar, ribbon and status bar on those elements, with selectors strong enough to beat a theme. `!important` is used only where Obsidian uses it, for translucent windows.
