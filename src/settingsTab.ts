@@ -5,8 +5,9 @@ import type { Variation } from "./core/oklch";
 import { presetName, PRESETS } from "./core/presets";
 import type { RandomSource } from "./core/random";
 import { canSave, elementsOf, type NewVault } from "./core/settings";
-import { shadesFor } from "./core/shades";
+import type { Theme } from "./core/shades";
 import type PlumagePlugin from "./main";
+import { drawMiniWindow } from "./miniWindow";
 import { readTheme } from "./painter";
 import { addSwatch } from "./swatch";
 
@@ -39,25 +40,38 @@ type Draw = (setting: Setting) => () => void;
 export class PlumageSettingTab extends PluginSettingTab {
   private rows = new Set<() => void>();
   private updateWarning = () => {};
+  /** What `showing` said when the warning was last brought up to date. */
+  private shown: ReturnType<typeof showing> | null = null;
+  private measured: Theme | null = null;
 
   constructor(app: App, private plugin: PlumagePlugin) {
     super(app, plugin);
     this.icon = "feather";
   }
 
-  /** Brings the open page up to date with the settings. */
+  /** Brings the open page up to date with the settings and the theme. */
   sync() {
+    // The theme may have changed, so the next picture drawn measures it again, even on a page opened later.
+    this.measured = null;
     if (this.rows.size === 0) return;
+    this.shown = this.showing();
     this.refreshDomState();
     // After, not before: a row that has just come into view is drawn off the page, where a dropdown measures as empty.
     this.rows.forEach((update) => update());
   }
 
-  /** Settings can have a window of its own, so sidebars may open or close while the page is up. */
+  /**
+   * Settings can have a window of its own, so sidebars may open or close while the page is up. Obsidian reports every
+   * resize of a window or sidebar here, many times a second during a drag, so only the warning is brought up to date,
+   * and only when a sidebar or the ribbon has come or gone.
+   */
   layoutChanged() {
     if (this.rows.size === 0) return;
+    const shown = this.showing();
+    if (shown === this.shown) return;
+    this.shown = shown;
     this.refreshDomState();
-    this.rows.forEach((update) => update());
+    this.updateWarning();
   }
 
   getSettingDefinitions(): SettingDefinitionItem[] {
@@ -163,7 +177,11 @@ export class PlumageSettingTab extends PluginSettingTab {
         const update = draw(setting);
         update();
         this.rows.add(update);
-        return () => void this.rows.delete(update);
+        return () => {
+          this.rows.delete(update);
+          // The page has closed: whatever is on screen when it next opens is news.
+          if (this.rows.size === 0) this.shown = null;
+        };
       },
     };
   }
@@ -260,27 +278,15 @@ export class PlumageSettingTab extends PluginSettingTab {
     };
   }
 
-  /** A small drawing of the window, coloured by the same rules as the real one. */
+  /** A small drawing of the window in the vault's colour, or the example colour before it has one. */
   private drawMini(picture: HTMLElement, elements: Elements, color = this.plugin.settings.color ?? EXAMPLE) {
-    const { settings } = this.plugin;
-    const theme = readTheme(this.app.workspace.containerEl.doc);
-    const shades = shadesFor(color, elements, settings.variation, theme, false);
-    picture.empty();
-    picture.setCssProps({ "--plumage-mini-surface": theme.surface, "--plumage-mini-note": theme.note });
-    for (const part of ["title-bar", "ribbon", "left-sidebar", "note", "right-sidebar", "status-bar"] as const) {
-      const el = picture.createDiv(`plumage-mini-${part}`);
-      const surface = part === "note" ? undefined : shades.surfaces[part];
-      if (surface) el.setCssProps({ "--plumage-mini-fill": surface.bg });
-      if (part === "note" && elements.links) el.createDiv("plumage-mini-link").setCssProps({ "--plumage-mini-fill": shades.accent });
-      if (part === "left-sidebar" && elements.vaultName !== "off") {
-        el.createDiv(`plumage-mini-${elements.vaultName}`).setCssProps({ "--plumage-mini-fill": shades.plain });
-      }
-    }
-    const tab = shades.surfaces["active-tab"];
-    if (tab) picture.createDiv("plumage-mini-tab").setCssProps({ "--plumage-mini-fill": tab.bg });
-    picture.toggleClass("plumage-mini-dividers", elements.dividers);
-    picture.setCssProps({ "--plumage-mini-divider": shades.plain });
-    if (elements.edge !== "off") picture.createDiv(`plumage-mini-edge plumage-mini-${elements.edge}`).setCssProps({ "--plumage-mini-fill": shades.plain });
+    drawMiniWindow(picture, elements, color, this.plugin.settings.variation, this.theme());
+  }
+
+  /** The theme's backgrounds, measured once for each update of the page and shared by every picture. */
+  private theme(): Theme {
+    this.measured ??= readTheme(this.app.workspace.containerEl.doc);
+    return this.measured;
   }
 
   /** A card for each part, drawn with that part alone. Pressing one steps to its next choice, and the dots show where it is. */
