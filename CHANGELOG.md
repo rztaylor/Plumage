@@ -4,6 +4,12 @@ All notable changes are recorded here. Format follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-18
+
+### Removed
+
+- The Copy colour command, so Plumage no longer uses the clipboard. To copy the colour as hex, open the colour selector and copy it from the Hex field.
+
 ## [1.0.1] - 2026-12-18
 
 ### Fixed

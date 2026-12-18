@@ -75,7 +75,7 @@ Settings are stored in the vault's `data.json`. Saved colours are therefore per 
 
 ## Commands
 
-Choose colour, open colour selector, random colour, lighten, darken, copy colour, save colour, change look, turn colours on or off. No default hotkeys.
+Choose colour, open colour selector, random colour, lighten, darken, save colour, change look, turn colours on or off. No default hotkeys.
 
 - Choose colour searches saved colours and presets by name, and takes a typed hex colour.
 - Lighten and darken move one small step and stop before white and black.
