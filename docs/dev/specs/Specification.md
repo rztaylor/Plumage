@@ -85,7 +85,7 @@ Choose colour, open colour selector, random colour, lighten, darken, copy colour
 
 - Works in light and dark, and follows a theme change without a reload.
 - Colours popout windows too.
-- Paints the coloured surfaces directly, background and text together, so a theme cannot change one without the other. The README says which themes were checked.
+- Paints the coloured surfaces directly, background and text together, and forces both over the theme's own, so a theme cannot change one without the other. A part that is switched off is left to the theme. The README says which themes were checked.
 - Coloured surfaces stay solid when Obsidian's translucent window is on.
 - Never writes to notes, the theme or Appearance settings. Turning Plumage off restores the vault exactly.
 - No network use.

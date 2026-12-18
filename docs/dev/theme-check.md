@@ -4,7 +4,7 @@ How Plumage looks with the 20 most downloaded Obsidian themes (PLU-12). Checked 
 
 ## Result
 
-- 9 themes work, 10 have minor issues and 1 (Border) is broken.
+- When checked: 9 themes worked, 10 had minor issues and 1 (Border) was broken. Border has since been fixed (PLU-14), and the table below is updated as fixes land.
 - Frame colours the title bar, ribbon, status bar and vault badge on 19 of 20 themes.
 - Ribbon and Halo had no hard-to-read text on any theme.
 - Turning Plumage off put every theme back as it was.
@@ -34,7 +34,7 @@ Download counts come from Obsidian's own [theme list](https://raw.githubusercont
 | 12 | Catppuccin | 372,932 | 0.4.52 | Dark, light | Minor issues | Icons of the selected sidebar tab and of buttons that are on (PLU-17) |
 | 13 | Shimmering Focus | 366,060 | 5.88.0 | Dark, light | Minor issues | File names in solid sidebars, slightly (PLU-19) |
 | 14 | Prism | 344,985 | 3.8.0 | Dark, light | Minor issues | Open tab's title turns black in dark (PLU-15) |
-| 15 | Border | 333,850 | 1.13.10 | Dark, light | Broken | Title bar and sidebars not coloured, and their icons and text hard to see. Ribbon and status bar too pale in dark (PLU-14) |
+| 15 | Border | 333,850 | 1.13.10 | Dark, light | Minor issues | Fixed in PLU-14: was broken, with the title bar and sidebars not coloured. Left: the selected file's name in solid sidebars (PLU-17) |
 | 16 | Tokyo Night | 329,251 | 1.1.8 | Dark, light | Works | |
 | 17 | Dracula for Obsidian | 310,852 | None given | Dark | Works | |
 | 18 | Everforest | 252,946 | None given | Dark, light | Works | |

@@ -8,7 +8,7 @@ Product and design decisions, newest first. Each records what was decided, why, 
 - Why: the user installed Plumage to get the colour. Where a theme conflicts, they can turn Plumage off for that vault, or use Custom to choose which parts change. A half-applied colour is worse than either: in Border the title bar kept the theme's grey but took icons chosen for the vault colour.
 - Limits: one rule for all themes, with no selectors for a named theme. Background and text are forced together. A part that is switched off is left to the theme. Anything a theme does that changes how the colour shows, such as Border's blending in dark mode, is reset on coloured parts.
 - Cost: a CSS snippet cannot restyle a part Plumage has coloured unless it also uses `!important`. Switching that part off in Custom does the same job.
-- Not done yet: PLU-14 makes the change. It may also fix much of PLU-17 and PLU-19; check that when it lands.
+- Done in PLU-14 for backgrounds, tab titles and tab icons. Border needed the class repeated six times to outweigh its selectors. Other text that themes colour themselves is PLU-17 and PLU-19.
 
 ## 2026-12-17: Plumage has its own colour selector (PLU-13)
 

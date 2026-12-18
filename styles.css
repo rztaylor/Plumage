@@ -1,7 +1,8 @@
 /* Plumage. Every class and custom property starts with "plumage-", and src/painter.ts sets them on the body.
    Surfaces are painted directly, not through Obsidian's variables on the body: themes such as Minimal and Composure
    set those variables on inner elements, which would leave our text colour on their background.
-   The repeated class outranks theme rules without using !important. */
+   Background and text are forced with !important, so a theme cannot keep one of them (see docs/dev/decisions.md).
+   The class is repeated to outweigh themes that use long selectors with !important, such as Border. */
 
 /* The theme's own values, kept for the active tab, which keeps the note's background. */
 .plumage .workspace-tabs.mod-top {
@@ -9,59 +10,60 @@
   --plumage-theme-icon-hover: var(--icon-color-hover);
   --plumage-theme-tab-text: var(--tab-text-color-focused-active-current);
   --plumage-theme-hover: var(--background-modifier-hover);
+  --plumage-theme-note: var(--background-primary);
 }
 
 /* Which shades each surface uses. Later ones win where they overlap. */
-.plumage.plumage.plumage-title-bar .workspace-tabs.mod-top > .workspace-tab-header-container,
-.plumage.plumage.plumage-title-bar .workspace-tabs.mod-top .sidebar-toggle-button.mod-right,
-.plumage.plumage.plumage-title-bar .workspace-ribbon.mod-primary::before,
-.plumage.plumage.plumage-title-bar .titlebar-button-container.mod-right {
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar .workspace-tabs.mod-top > .workspace-tab-header-container,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar .workspace-tabs.mod-top .sidebar-toggle-button.mod-right,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar .workspace-ribbon.mod-primary::before,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar .titlebar-button-container.mod-right {
   --plumage-bg: var(--plumage-title-bar-bg);
   --plumage-ink: var(--plumage-title-bar-ink);
   --plumage-muted: var(--plumage-title-bar-muted);
   --plumage-hover: var(--plumage-title-bar-hover);
 }
 
-.plumage.plumage.plumage-ribbon .workspace-ribbon.mod-primary {
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-ribbon .workspace-ribbon.mod-primary {
   --plumage-bg: var(--plumage-ribbon-bg);
   --plumage-ink: var(--plumage-ribbon-ink);
   --plumage-muted: var(--plumage-ribbon-muted);
   --plumage-hover: var(--plumage-ribbon-hover);
 }
 
-.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tab-container,
-.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
-.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-sidedock-vault-profile {
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tab-container,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-sidedock-vault-profile {
   --plumage-bg: var(--plumage-left-sidebar-bg);
   --plumage-ink: var(--plumage-left-sidebar-ink);
   --plumage-muted: var(--plumage-left-sidebar-muted);
   --plumage-hover: var(--plumage-left-sidebar-hover);
 }
 
-.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tab-container,
-.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
-.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-sidedock-vault-profile {
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tab-container,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-sidedock-vault-profile {
   --plumage-bg: var(--plumage-right-sidebar-bg);
   --plumage-ink: var(--plumage-right-sidebar-ink);
   --plumage-muted: var(--plumage-right-sidebar-muted);
   --plumage-hover: var(--plumage-right-sidebar-hover);
 }
 
-.plumage.plumage.plumage-status-bar .status-bar {
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-status-bar .status-bar {
   --plumage-bg: var(--plumage-status-bar-bg);
   --plumage-ink: var(--plumage-status-bar-ink);
   --plumage-muted: var(--plumage-status-bar-muted);
   --plumage-hover: var(--plumage-status-bar-hover);
 }
 
-.plumage.plumage.plumage-vault-name .workspace-split .workspace-sidedock-vault-profile {
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-vault-name .workspace-split .workspace-sidedock-vault-profile {
   --plumage-bg: var(--plumage-vault-name-bg);
   --plumage-ink: var(--plumage-vault-name-ink);
   --plumage-muted: var(--plumage-vault-name-muted);
   --plumage-hover: var(--plumage-vault-name-hover);
 }
 
-.plumage.plumage.plumage-active-tab .mod-root .workspace-tabs.mod-top > .workspace-tab-header-container .workspace-tab-header.is-active {
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-active-tab .mod-root .workspace-tabs.mod-top > .workspace-tab-header-container .workspace-tab-header.is-active {
   --plumage-bg: var(--plumage-active-tab-bg);
   --plumage-ink: var(--plumage-active-tab-ink);
   --plumage-muted: var(--plumage-active-tab-muted);
@@ -69,22 +71,25 @@
 }
 
 /* Background, text and icons, always together. */
-.plumage.plumage.plumage-title-bar .workspace-tabs.mod-top > .workspace-tab-header-container,
-.plumage.plumage.plumage-title-bar .workspace-tabs.mod-top .sidebar-toggle-button.mod-right,
-.plumage.plumage.plumage-title-bar .workspace-ribbon.mod-primary::before,
-.plumage.plumage.plumage-title-bar .titlebar-button-container.mod-right,
-.plumage.plumage.plumage-ribbon .workspace-ribbon.mod-primary,
-.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tab-container,
-.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
-.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-sidedock-vault-profile,
-.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tab-container,
-.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
-.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-sidedock-vault-profile,
-.plumage.plumage.plumage-status-bar .status-bar,
-.plumage.plumage.plumage-vault-name .workspace-split .workspace-sidedock-vault-profile,
-.plumage.plumage.plumage-active-tab .mod-root .workspace-tabs.mod-top > .workspace-tab-header-container .workspace-tab-header.is-active {
-  background-color: var(--plumage-bg);
-  color: var(--plumage-ink);
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar .workspace-tabs.mod-top > .workspace-tab-header-container,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar .workspace-tabs.mod-top .sidebar-toggle-button.mod-right,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar .workspace-ribbon.mod-primary::before,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar .titlebar-button-container.mod-right,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-ribbon .workspace-ribbon.mod-primary,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tab-container,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-sidedock-vault-profile,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tab-container,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-sidedock-vault-profile,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-status-bar .status-bar,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-vault-name .workspace-split .workspace-sidedock-vault-profile,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-active-tab .mod-root .workspace-tabs.mod-top > .workspace-tab-header-container .workspace-tab-header.is-active {
+  background-color: var(--plumage-bg) !important;
+  color: var(--plumage-ink) !important;
+  /* Some themes blend these parts with what is behind them, which changes the colour shown. */
+  mix-blend-mode: normal !important;
+  background-image: none !important;
   --icon-opacity: 1;
   --link-unresolved-opacity: 1;
   --status-bar-border-color: transparent;
@@ -168,17 +173,83 @@
   --pill-border-color: color-mix(in srgb, var(--plumage-ink) 30%, transparent);
 }
 
-/* The sidebar itself, behind its contents. Text is left alone here: the tab strip above may not be coloured. */
-.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split {
-  background-color: var(--plumage-left-sidebar-bg);
+/* Themes that set the colour of tab titles and icons themselves would leave them on our background.
+   The open note's tab is left out: it keeps the theme's colours unless it has its own. */
+:is(
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar .workspace-tabs.mod-top > .workspace-tab-header-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container
+) .workspace-tab-header:not(.mod-root .workspace-tab-header.is-active) :is(.workspace-tab-header-inner-icon, .workspace-tab-header-inner-close-button),
+:is(
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar .workspace-tabs.mod-top > .workspace-tab-header-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container
+) .workspace-tab-header.is-active:not(.mod-root .workspace-tab-header) .workspace-tab-header-inner-title,
+:is(
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar .workspace-tabs.mod-top > .workspace-tab-header-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container
+) > :not(.workspace-tab-header-container-inner) .clickable-icon,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-active-tab .mod-root .workspace-tabs.mod-top > .workspace-tab-header-container .workspace-tab-header.is-active :is(.workspace-tab-header-inner-icon, .workspace-tab-header-inner-close-button),
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-active-tab .mod-root .workspace-tabs.mod-top > .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--plumage-ink) !important;
 }
 
-.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split {
-  background-color: var(--plumage-right-sidebar-bg);
+:is(
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar .workspace-tabs.mod-top > .workspace-tab-header-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container
+) .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-title {
+  color: var(--plumage-muted) !important;
+}
+
+/* Themes also draw their own backgrounds on tabs, which our text would land on. */
+:is(
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar .workspace-tabs.mod-top > .workspace-tab-header-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container
+) .workspace-tab-header:not(.mod-root .workspace-tab-header.is-active),
+:is(
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar .workspace-tabs.mod-top > .workspace-tab-header-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container
+) .workspace-tab-header:not(.is-active) .workspace-tab-header-inner,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-active-tab .mod-root .workspace-tabs.mod-top > .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+:is(
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar .workspace-tabs.mod-top > .workspace-tab-header-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container
+) .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner,
+:is(
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar .workspace-tabs.mod-top > .workspace-tab-header-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tabs:not(.mod-top) > .workspace-tab-header-container
+) .workspace-tab-header.is-active:not(.mod-root .workspace-tab-header) .workspace-tab-header-inner {
+  background-color: var(--plumage-hover) !important;
+  background-image: none !important;
+}
+
+/* The open note's tab is filled with the note's background, so the theme's text is on what it was chosen for.
+   Some themes leave this tab see-through. */
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar:not(.plumage-active-tab) .mod-root .workspace-tabs.mod-top > .workspace-tab-header-container .workspace-tab-header.is-active {
+  background-color: var(--plumage-theme-note) !important;
+}
+
+/* The sidebar itself, behind its contents. Text is left alone here: the tab strip above may not be coloured. */
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split {
+  background-color: var(--plumage-left-sidebar-bg) !important;
+}
+
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split {
+  background-color: var(--plumage-right-sidebar-bg) !important;
 }
 
 /* The active tab joins the note below it, so it keeps the theme's colours unless it has its own. */
-.plumage.plumage.plumage-title-bar:not(.plumage-active-tab) .mod-root .workspace-tabs.mod-top > .workspace-tab-header-container .workspace-tab-header.is-active {
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar:not(.plumage-active-tab) .mod-root .workspace-tabs.mod-top > .workspace-tab-header-container .workspace-tab-header.is-active {
   --icon-color: var(--plumage-theme-icon);
   --icon-color-hover: var(--plumage-theme-icon-hover);
   --background-modifier-hover: var(--plumage-theme-hover);
@@ -187,33 +258,13 @@
   --tab-text-color-focused-active-current: var(--plumage-theme-tab-text);
 }
 
-.plumage.plumage.plumage-active-tab .mod-root .workspace-tabs.mod-top > .workspace-tab-header-container .workspace-tab-header.is-active {
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-active-tab .mod-root .workspace-tabs.mod-top > .workspace-tab-header-container .workspace-tab-header.is-active {
   --tab-background-active: var(--plumage-active-tab-bg);
 }
 
-/* Obsidian's translucent window makes these surfaces see-through with !important, which would lose the colour
-   and leave our text on whatever is behind the window. */
-.plumage.plumage.is-translucent.plumage-title-bar .workspace-tabs.mod-top > .workspace-tab-header-container,
-.plumage.plumage.is-translucent.plumage-title-bar .workspace-tabs.mod-top .sidebar-toggle-button.mod-right,
-.plumage.plumage.is-translucent.plumage-title-bar .workspace-ribbon.mod-primary::before {
-  background-color: var(--plumage-title-bar-bg) !important;
-}
-
-.plumage.plumage.is-translucent.plumage-ribbon .workspace-ribbon.mod-primary {
-  background-color: var(--plumage-ribbon-bg) !important;
-}
-
-.plumage.plumage.is-translucent.plumage-left-sidebar .workspace-split.mod-left-split {
-  background-color: var(--plumage-left-sidebar-bg) !important;
-}
-
-.plumage.plumage.is-translucent.plumage-right-sidebar .workspace-split.mod-right-split {
-  background-color: var(--plumage-right-sidebar-bg) !important;
-}
-
 /* Includes Obsidian's red "sync off" icon, which is hard to see on a coloured bar. */
-.plumage.plumage.plumage-status-bar .status-bar .status-bar-item-icon,
-.plumage.plumage.plumage-status-bar .status-bar .status-bar-item:hover {
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-status-bar .status-bar .status-bar-item-icon,
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-status-bar .status-bar .status-bar-item:hover {
   color: var(--plumage-ink);
 }
 
@@ -248,13 +299,13 @@
   }
 }
 
-.plumage.plumage.plumage-dividers {
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-dividers {
   --divider-color: var(--plumage-plain);
   --divider-color-hover: var(--plumage-plain);
   --tab-outline-color: var(--plumage-plain);
 }
 
-.plumage.plumage.plumage-links {
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-links {
   --link-color: var(--plumage-accent);
   --link-color-hover: var(--plumage-accent);
   --link-external-color: var(--plumage-accent);
@@ -266,12 +317,12 @@
 }
 
 /* Painted directly as well, because Composure sets its own checkbox colour. */
-.plumage.plumage.plumage-links .mod-root input[type="checkbox"]:checked {
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-links .mod-root input[type="checkbox"]:checked {
   background-color: var(--plumage-accent);
   border-color: var(--plumage-accent);
 }
 
-.plumage.plumage.plumage-links .mod-root input[type="checkbox"]:checked::after {
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-links .mod-root input[type="checkbox"]:checked::after {
   background-color: var(--plumage-accent-ink);
 }
 
