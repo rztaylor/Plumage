@@ -458,14 +458,24 @@ button.plumage-look {
 }
 
 /* Colour selector. */
+/* The vault's colour as a lozenge like the presets, above Random and the star. */
+.plumage-colour-row .setting-item-control {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+}
+
 button.plumage-pick {
-  width: 24px;
-  height: 24px;
+  grid-column: 1 / -1;
+  width: 100%;
   padding: 0;
   border: 1px solid var(--background-modifier-border-hover);
-  border-radius: 50%;
   background-color: var(--plumage-swatch);
   box-shadow: none;
+}
+
+button.plumage-pick:hover {
+  background-color: var(--plumage-swatch);
 }
 
 button.plumage-pick:focus-visible {

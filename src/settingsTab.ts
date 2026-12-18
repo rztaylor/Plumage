@@ -169,6 +169,7 @@ export class PlumageSettingTab extends PluginSettingTab {
   private drawColour(setting: Setting): () => void {
     const { plugin } = this;
     setting.setDesc("This is the vault's colour. Choose a preset or saved colour below, click the colour to pick your own, or press Random. The star saves a colour you like.");
+    setting.settingEl.addClass("plumage-colour-row");
     const pick = setting.controlEl.createEl("button", { cls: "plumage-pick", attr: { "aria-label": "Open the colour selector" } });
     pick.addEventListener("click", () => plugin.openSelector());
     setting.addButton((button) => button.setButtonText("Random").onClick(() => plugin.setRandomColor()));
