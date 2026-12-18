@@ -133,7 +133,7 @@ body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-status-bar .status-
   --plumage-hover: var(--plumage-status-bar-hover);
 }
 
-body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-vault-name .workspace-split .workspace-sidedock-vault-profile {
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-vault-name .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-sidedock-vault-profile {
   --plumage-bg: var(--plumage-vault-name-bg);
   --plumage-ink: var(--plumage-vault-name-ink);
   --plumage-muted: var(--plumage-vault-name-muted);
@@ -594,6 +594,11 @@ body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-links .mod-root inp
 
 body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-links .mod-root input[type="checkbox"]:checked::after {
   background-color: var(--plumage-accent-ink);
+}
+
+/* Links in notes are painted directly as well, because some themes colour them from variables of their own. */
+body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-links .mod-root :is(a.internal-link, a.external-link, .cm-hmd-internal-link, .cm-link, .cm-url, .cm-hmd-internal-link .cm-underline, .cm-link .cm-underline, .cm-url .cm-underline) {
+  color: var(--plumage-accent) !important;
 }
 
 /* Settings page. */

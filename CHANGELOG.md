@@ -16,4 +16,5 @@ All notable changes are recorded here. Format follows Keep a Changelog.
 - The open note's tab keeps the theme's own colours, in use or not, on every theme checked.
 - Text, icons and rows inside a coloured sidebar take Plumage's colours, so themes that colour them their own way stay readable.
 - Matched words in search results and backlinks are shown in reverse in a coloured sidebar, so they stay readable.
+- Links in notes take the vault colour on every theme checked, and stay readable on the line being edited.
 - Settings to shade the sidebars differently and to fade the colours when the window is not in use.

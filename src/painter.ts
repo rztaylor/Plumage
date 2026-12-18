@@ -1,4 +1,4 @@
-import { toHex } from "./core/colour";
+import { mix, toHex } from "./core/colour";
 import { elementsOf, type Settings } from "./core/settings";
 import { shadesFor, type Theme } from "./core/shades";
 
@@ -79,18 +79,25 @@ export class Painter {
 /** The theme's own backgrounds. Read with Plumage's classes off, so its colours are never mistaken for the theme's. */
 export function readTheme(doc: Document): Theme {
   const dark = doc.body.hasClass("theme-dark");
+  const note = readColor(doc, "--background-primary") ?? (dark ? "#1c1c1c" : "#ffffff");
+  const line = readColor(doc, "--cursor-line-background", note);
   return {
     surface: readColor(doc, "--background-secondary") ?? (dark ? "#282828" : "#f6f6f6"),
-    note: readColor(doc, "--background-primary") ?? (dark ? "#1c1c1c" : "#ffffff"),
+    note,
+    ...(line && line !== note ? { line } : {}),
   };
 }
 
-function readColor(doc: Document, property: string): string | null {
+/** A colour the theme sets, as hex. A see-through colour is laid over `over`, or not read without it. */
+function readColor(doc: Document, property: string, over?: string): string | null {
   // Read from the theme, not through a class: Obsidian may load styles.css after the plugin starts.
   const value = getComputedStyle(doc.body).getPropertyValue(property);
   const probe = doc.body.createDiv();
   probe.setCssProps({ "background-color": value });
-  const rgb = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(getComputedStyle(probe).backgroundColor);
+  const rgb = /^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/.exec(getComputedStyle(probe).backgroundColor);
   probe.remove();
-  return rgb ? toHex(rgb.slice(1, 4).map(Number)) : null;
+  if (!rgb || value.trim() === "") return null;
+  const hex = toHex(rgb.slice(1, 4).map(Number));
+  if (rgb[4] === undefined) return hex;
+  return over && Number(rgb[4]) > 0 ? mix(hex, over, Number(rgb[4])) : null;
 }
