@@ -60,6 +60,7 @@ Product and design decisions, newest first. Each records what was decided, why, 
 - Decision: the README and the community plugin description both say Plumage is inspired by the Peacock extension for VS Code, using the words "Peacock" and "VS Code".
 - Why: many people know Peacock from VS Code and will search for that name.
 - Limits: say "inspired by", so nobody takes Plumage for an official port or a product of Peacock's author. The short description has a 250-character limit.
+- Changed 2026-12-18 (PLU-30): the user took Peacock out of the short description (`manifest.json` `description`), so it says only what Plumage does. The README and the listing's About text still name it.
 
 ## 2026-12-17: 24 presets named after birds (PLU-1)
 
