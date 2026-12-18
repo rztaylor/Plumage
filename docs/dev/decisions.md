@@ -2,6 +2,13 @@
 
 Product and design decisions, newest first. Each records what was decided, why, and what it rules out.
 
+## 2026-12-18: Saved colours will be shared by all vaults (PLU-8, PLU-32)
+
+- Decision: once vaults share storage (PLU-32, after version 1.0.0), saved colours are one list for every vault on this computer, not one list per vault.
+- Why: the user chose it. A colour saved for one vault is as useful in the next, and the PLU-8 trial showed vaults can share it without reading each other's files.
+- Cost: two vaults editing the list at the same moment can lose one edit, which is acceptable because edits are rare and made by hand. Vaults on another computer do not see the list.
+- Until then: saved colours stay per vault, in `data.json`. PLU-32 merges each vault's list into the shared one.
+
 ## 2026-12-18: Links aim for 4.8:1, not 4.5:1 (PLU-21)
 
 - Decision: the link colour is made readable at 4.8:1 on the note, the sidebar and the line being edited, where the theme says what that line's shade is.

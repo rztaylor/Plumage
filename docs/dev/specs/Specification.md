@@ -112,7 +112,7 @@ How to build it:
 
 - Each vault writes only its own entry, `plumage-vault-<id>`, holding its colour and when it was last open. Reading means listing the keys that start with `plumage-vault-`. With one key per vault, two vaults saving at once cannot overwrite each other.
 - The vault's `data.json` stays the source of truth. The shared entry is a copy, written again each time the vault opens, so losing it costs nothing.
-- Saved colours shared between vaults would be one list that any vault edits, so two edits at the same moment can lose one. Edits are rare and by hand, so last write wins is acceptable; keep a per-vault list as the alternative if it is not.
+- Saved colours are shared between vaults (see "Saved colours will be shared by all vaults" in `docs/dev/decisions.md`). It is one list that any vault edits, so two edits at the same moment can lose one. Edits are rare and by hand, so last write wins is acceptable.
 - Hold only what the feature needs: the colour and a date, not the vault's name or path. Any plugin in any vault can read this store.
 
 Risks and limits:
