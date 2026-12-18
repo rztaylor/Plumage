@@ -286,15 +286,6 @@
   justify-content: flex-start;
 }
 
-.plumage-hex {
-  width: 9ch;
-  font-family: var(--font-monospace);
-}
-
-.plumage-hex.plumage-invalid {
-  border-color: var(--text-error);
-}
-
 .plumage-starred .svg-icon {
   fill: currentColor;
 }

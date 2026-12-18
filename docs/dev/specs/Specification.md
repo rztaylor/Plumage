@@ -39,10 +39,10 @@ When the chosen look has nothing visible, for example Ribbon with the ribbon hid
 
 ## Colour
 
-- Pick from presets, saved colours, a colour picker or a typed hex value, or ask for a random one.
+- Pick from presets, saved colours or the colour selector, which takes a typed hex value, or ask for a random one.
 - 24 presets (`effect-mockups/8-palette.jpg`, or try them in `effect-mockups/palette-demo.html`): Cardinal `#96202f`, Robin `#d63a2e`, Rosefinch `#f2897b`, Oriole `#ec7416`, Kestrel `#9c5221`, Canary `#f2b705`, Warbler `#8b8a22`, Lovebird `#b5d43a`, Parakeet `#5fa82e`, Quetzal `#14804a`, Mallard `#17594a`, Hummingbird `#5dd0a5`, Peacock `#0f9d8a`, Kingfisher `#1296d4`, Bluebird `#7fc1f0`, Jay `#2560d6`, Martin `#2c3f8c`, Starling `#7448e0`, Roller `#b29cf0`, Sunbird `#a92fb8`, Turaco `#6f2a6b`, Flamingo `#e64c88`, Spoonbill `#f3a8c7`, Heron `#64748b`.
 - The presets are distinct in normal vision, but some look alike with red-green colour blindness, for example Jay and Starling. Presets show their names, and the vault's name is always beside its badge, so colour is not the only cue while the left sidebar is open.
-- Random draws from any colour, presets or saved colours, as set; any colour is the default. "Any colour" avoids near-black, near-white and near-grey. It never repeats the current preset or saved colour unless that is the only one, and uses the presets while no colours are saved.
+- Random draws from any colour (the default), or from the presets and saved colours together, as set. "Any colour" avoids near-black, near-white and near-grey. It never repeats the current preset or saved colour and a saved preset is no likelier than any other colour.
 - Text and icons on a solid or tinted surface are black or white, whichever contrasts more. That gives at least 4.5:1 on any colour for full-strength text. Dimmed text on the surface must also reach 4.5:1.
 - Variation between elements: none, value (default), saturation or hue, worked out in OKLCH. It applies to the ribbon, status bar and sidebars, and only while a sidebar is coloured. Otherwise, as in Frame, every element uses the chosen colour itself.
 - When the window is not focused, colours dim. This can be turned off.
