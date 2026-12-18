@@ -472,6 +472,8 @@ button.plumage-pick {
   border: 1px solid var(--background-modifier-border-hover);
   background-color: var(--plumage-swatch);
   box-shadow: none;
+  color: var(--plumage-swatch-ink);
+  font-size: var(--font-ui-smaller);
 }
 
 button.plumage-pick:hover {

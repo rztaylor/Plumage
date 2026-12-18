@@ -17,7 +17,7 @@ A look is a named set of element switches. Frame is the default. Mockup: `effect
 | Frame | Title bar, ribbon, status bar, vault badge |
 | Full plumage | Title bar, ribbon, status bar, both sidebars (tint), edge (line), links and checkboxes |
 
-Changing any element switch turns the look into "Custom", starting from the look it came from.
+The element switches are shown only while the look is "Custom", and change the user's own mix, which starts as Frame.
 
 ## Elements
 
@@ -61,7 +61,7 @@ Obsidian installs plugins per vault, so Plumage can only colour vaults where it 
 
 1. **Colour:** on or off, where random colours come from, current colour, presets and saved colours. The random source comes before the colour, so it is seen before Random is pressed.
 2. **Look:** the four looks and Custom, each with a small picture in the vault's colour.
-3. **Parts of the window:** the element switches.
+3. **Parts of the window:** the element switches, shown only while the look is Custom.
 4. **Adjustments:** variation (only while a sidebar is coloured), dim when not focused.
 5. **New vaults:** what to do without a colour.
 

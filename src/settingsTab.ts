@@ -45,15 +45,17 @@ export class PlumageSettingTab extends PluginSettingTab {
 
   /** Brings the open page up to date with the settings. */
   sync() {
+    if (this.rows.size === 0) return;
+    this.refreshDomState();
+    // After, not before: a row that has just come into view is drawn off the page, where a dropdown measures as empty.
     this.rows.forEach((update) => update());
-    if (this.rows.size > 0) this.refreshDomState();
   }
 
   /** Settings can have a window of its own, so sidebars may open or close while the page is up. */
   layoutChanged() {
     if (this.rows.size === 0) return;
-    this.updateWarning();
     this.refreshDomState();
+    this.rows.forEach((update) => update());
   }
 
   getSettingDefinitions(): SettingDefinitionItem[] {
@@ -101,6 +103,8 @@ export class PlumageSettingTab extends PluginSettingTab {
       {
         type: "group",
         heading: "Parts of the window",
+        // Only for the user's own mix: the other looks are fixed.
+        visible: () => this.plugin.settings.look === "custom",
         items: (Object.keys(PARTS) as ElementName[]).map((name) => this.row(PARTS[name], (setting) => this.drawPart(setting, name))),
       },
       {
@@ -187,7 +191,10 @@ export class PlumageSettingTab extends PluginSettingTab {
     });
     return () => {
       const { color, favourites } = plugin.settings;
-      pick.setCssProps({ "--plumage-swatch": color ?? "transparent" });
+      const name = color ? (presetName(color) ?? color) : "";
+      pick.setText(name);
+      pick.setAttribute("aria-label", name ? `${name}. Open the colour selector` : "Open the colour selector");
+      pick.setCssProps({ "--plumage-swatch": color ?? "transparent", "--plumage-swatch-ink": color ? inkFor(color) : "inherit" });
       star(color !== null && favourites.includes(color), color !== null && presetName(color) !== null);
     };
   }

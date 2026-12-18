@@ -32,7 +32,7 @@ If the parts a look colours are hidden, a note under the looks says so.
 
 ## Parts of the window
 
-Change any part and the look becomes **Custom**. This starts from the look you were using and replaces your previous custom mix.
+Shown only while the look is **Custom**. Choose **Custom** to get your own mix, which starts as Frame, then switch each part as you like. The other looks are fixed.
 
 ## Adjustments
 
