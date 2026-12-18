@@ -61,7 +61,7 @@ Obsidian installs plugins per vault, so Plumage can only colour vaults where it 
 
 1. **Colour:** on or off, where random colours come from, current colour, presets and saved colours. The random source comes before the colour, so it is seen before Random is pressed.
 2. **Look:** the four looks and Custom, each with a small picture in the vault's colour.
-3. **Parts of the window:** the element switches, shown only while the look is Custom.
+3. **Parts of the window:** shown only while the look is Custom. One card per element, with a picture of that element alone, its current choice, and a dot per choice. Pressing a card steps to the next choice; a card that is not off has a border.
 4. **Adjustments:** variation (only while a sidebar is coloured), dim when not focused.
 5. **New vaults:** what to do without a colour.
 

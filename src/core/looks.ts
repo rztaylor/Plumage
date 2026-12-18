@@ -18,7 +18,8 @@ export const CHOICES = {
 export type ElementName = keyof typeof CHOICES;
 export type Elements = { [K in ElementName]: (typeof CHOICES)[K][number] };
 
-const NOTHING: Elements = {
+/** No part coloured. */
+export const NOTHING: Elements = {
   edge: "off",
   titleBar: "off",
   ribbon: "off",

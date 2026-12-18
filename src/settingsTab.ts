@@ -1,6 +1,6 @@
 import { type App, PluginSettingTab, type Setting, type SettingDefinitionItem, type SettingDefinitionRender } from "obsidian";
 import { inkFor } from "./core/colour";
-import { CHOICES, LOOK_NAMES, LOOKS, showing, type ElementName, type Elements, type Look } from "./core/looks";
+import { CHOICES, LOOK_NAMES, LOOKS, NOTHING, showing, type ElementName, type Elements, type Look } from "./core/looks";
 import type { Variation } from "./core/oklch";
 import { presetName, PRESETS } from "./core/presets";
 import type { RandomSource } from "./core/random";
@@ -23,10 +23,10 @@ const PARTS: Record<ElementName, { name: string; desc?: string; aliases?: string
   vaultName: { name: "Vault name", desc: "At the foot of the left sidebar.", aliases: ["badge"] },
   activeTab: { name: "Active tab" },
   dividers: { name: "Dividers", desc: "The lines between panes.", aliases: ["borders"] },
-  links: { name: "Links and checkboxes", desc: "Made lighter or darker where needed, so they stay readable in the note." },
+  links: { name: "Links", desc: "Links and checkboxes, made lighter or darker where needed, so they stay readable in the note.", aliases: ["checkboxes"] },
 };
 
-const CHOICE_NAMES = { off: "Off", tint: "Tint", solid: "Solid", line: "Line", glow: "Line with glow", badge: "Badge" } as const;
+const CHOICE_NAMES = { off: "Off", tint: "Tint", solid: "Solid", line: "Line", glow: "Glow", badge: "Badge", false: "Off", true: "On" } as const;
 const VARIATION_NAMES: Record<Variation, string> = { none: "None", value: "Darker", saturation: "Softer", hue: "Neighbouring hue" };
 const RANDOM_NAMES: Record<RandomSource, string> = { any: "Any colour", presets: "Presets & Saved" };
 const NEW_VAULT_NAMES: Record<NewVault, string> = { ask: "Ask me", random: "Use a random colour", nothing: "Do nothing" };
@@ -105,7 +105,16 @@ export class PlumageSettingTab extends PluginSettingTab {
         heading: "Parts of the window",
         // Only for the user's own mix: the other looks are fixed.
         visible: () => this.plugin.settings.look === "custom",
-        items: (Object.keys(PARTS) as ElementName[]).map((name) => this.row(PARTS[name], (setting) => this.drawPart(setting, name))),
+        items: [
+          this.row(
+            {
+              name: "Parts",
+              desc: "Click a part to step through its choices. The dots show how many it has.",
+              aliases: Object.values(PARTS).flatMap((part) => [part.name, ...(part.aliases ?? [])]),
+            },
+            (setting) => this.drawParts(setting),
+          ),
+        ],
       },
       {
         type: "group",
@@ -247,15 +256,14 @@ export class PlumageSettingTab extends PluginSettingTab {
     return () => {
       for (const { look, card, picture } of cards) {
         press(card, look === this.plugin.settings.look);
-        this.drawMini(picture, look);
+        this.drawMini(picture, look === "custom" ? this.plugin.settings.custom : LOOKS[look]);
       }
     };
   }
 
   /** A small drawing of the window, coloured by the same rules as the real one. */
-  private drawMini(picture: HTMLElement, look: Look) {
+  private drawMini(picture: HTMLElement, elements: Elements) {
     const { settings } = this.plugin;
-    const elements = look === "custom" ? settings.custom : LOOKS[look];
     const theme = readTheme(this.app.workspace.containerEl.doc);
     const shades = shadesFor(settings.color ?? EXAMPLE, elements, settings.variation, theme, false);
     picture.empty();
@@ -269,16 +277,40 @@ export class PlumageSettingTab extends PluginSettingTab {
         el.createDiv(`plumage-mini-${elements.vaultName}`).setCssProps({ "background-color": shades.plain });
       }
     }
+    const tab = shades.surfaces["active-tab"];
+    if (tab) picture.createDiv("plumage-mini-tab").setCssProps({ "background-color": tab.bg });
+    picture.toggleClass("plumage-mini-dividers", elements.dividers);
+    picture.setCssProps({ "--plumage-mini-divider": shades.plain });
     if (elements.edge !== "off") picture.createDiv(`plumage-mini-edge plumage-mini-${elements.edge}`).setCssProps({ color: shades.plain });
   }
 
-  private drawPart<K extends ElementName>(setting: Setting, name: K): () => void {
-    const choices: readonly Elements[ElementName][] = CHOICES[name];
-    const get = () => this.elements()[name];
-    const set = (choice: Elements[ElementName]) => this.plugin.setElement(name, choice as Elements[K]);
-    if (typeof choices[0] === "boolean") return this.drawToggle(setting, () => get() === true, set);
-    const names = Object.fromEntries(choices.map((choice) => [String(choice), CHOICE_NAMES[choice as keyof typeof CHOICE_NAMES]]));
-    return this.drawChoice(setting, names, () => String(get()), (choice) => set(choice as Elements[ElementName]));
+  /** A card for each part, drawn with that part alone. Pressing one steps to its next choice, and the dots show where it is. */
+  private drawParts(setting: Setting): () => void {
+    const grid = wideRow(setting, "plumage-looks plumage-parts");
+    const cards = (Object.keys(PARTS) as ElementName[]).map((name) => {
+      const choices: readonly Elements[ElementName][] = CHOICES[name];
+      const card = grid.createEl("button", { cls: "plumage-look plumage-part" });
+      const picture = card.createDiv({ cls: "plumage-mini", attr: { "aria-hidden": "true" } });
+      card.createSpan({ text: PARTS[name].name });
+      const choice = card.createSpan("plumage-part-choice");
+      const dots = card.createDiv({ cls: "plumage-dots", attr: { "aria-hidden": "true" } });
+      const all = choices.map(() => dots.createSpan("plumage-dot"));
+      card.addEventListener("click", () => {
+        const next = choices[(choices.indexOf(this.elements()[name]) + 1) % choices.length];
+        this.plugin.setElement(name, next);
+      });
+      return () => {
+        const now = this.elements()[name];
+        const at = choices.indexOf(now);
+        const text = CHOICE_NAMES[String(now) as keyof typeof CHOICE_NAMES];
+        choice.setText(text);
+        all.forEach((dot, i) => dot.toggleClass("is-active", i === at));
+        press(card, at > 0);
+        card.setAttribute("aria-label", `${PARTS[name].desc ?? PARTS[name].name}: ${text}, choice ${at + 1} of ${choices.length}. Press to change.`);
+        this.drawMini(picture, { ...NOTHING, [name]: now });
+      };
+    });
+    return () => cards.forEach((update) => update());
   }
 
   private drawChoice<T extends string>(setting: Setting, names: Record<T, string>, get: () => T, set: (value: T) => void): () => void {

@@ -431,6 +431,49 @@ button.plumage-look {
   box-shadow: inset 0 0 0 2px currentColor, inset 0 0 5px 2px currentColor;
 }
 
+.plumage-mini > .plumage-mini-tab {
+  position: absolute;
+  top: 3%;
+  left: 36%;
+  width: 22%;
+  height: 13%;
+  border-radius: 2px 2px 0 0;
+}
+
+.plumage-mini-dividers > .plumage-mini-left-sidebar {
+  border-right: 2px solid var(--plumage-mini-divider);
+}
+
+.plumage-mini-dividers > .plumage-mini-right-sidebar {
+  border-left: 2px solid var(--plumage-mini-divider);
+}
+
+/* Parts of the window: cards that step through their choices. */
+button.plumage-part {
+  gap: var(--size-2-2);
+}
+
+.plumage-part-choice {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.plumage-dots {
+  display: flex;
+  gap: var(--size-2-2);
+}
+
+.plumage-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--text-faint);
+}
+
+.plumage-dot.is-active {
+  background-color: var(--text-normal);
+}
+
 .plumage-warning .setting-item-name {
   color: var(--text-warning);
 }

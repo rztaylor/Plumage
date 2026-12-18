@@ -32,7 +32,9 @@ If the parts a look colours are hidden, a note under the looks says so.
 
 ## Parts of the window
 
-Shown only while the look is **Custom**. Choose **Custom** to get your own mix, which starts as Frame, then switch each part as you like. The other looks are fixed.
+Shown only while the look is **Custom**. Choose **Custom** to get your own mix, which starts as Frame. The other looks are fixed.
+
+Each part has a card with a small picture of the window showing that part alone. Click a card to step to its next choice, such as Off, Tint, Solid. The dots under the name show how many choices the part has and which one is in use, and a card with a border is switched on.
 
 ## Adjustments
 
