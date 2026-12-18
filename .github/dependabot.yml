@@ -11,6 +11,12 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
+    ignore:
+      # The obsidian package requires one exact version of each, so they only move when obsidian does.
+      - dependency-name: "@codemirror/*"
+      # eslint-plugin-obsidianmd's own parts support eslint 9 only. Remove once it supports the next major.
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
