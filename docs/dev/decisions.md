@@ -2,6 +2,12 @@
 
 Product and design decisions, newest first. Each records what was decided, why, and what it rules out.
 
+## 2026-12-18: Links aim for 4.8:1, not 4.5:1 (PLU-21)
+
+- Decision: the link colour is made readable at 4.8:1 on the note, the sidebar and the line being edited, where the theme says what that line's shade is.
+- Why: some themes tint the line being edited with a rule of their own, which Plumage cannot read. Blue Topaz's 5% tint brought links to 4.42:1. The margin covers a light tint like that.
+- Cost: on some themes and colours a link is a shade lighter or darker than it would be at 4.5:1. The user accepted this.
+
 ## 2026-12-18: Plumage forces its colours over a theme's own (PLU-14)
 
 - Decision: on every part of the window that Plumage colours, its background and text win over the theme's, with `!important` where a theme needs it. This replaces the rule from PLU-2 that `!important` is used only where Obsidian uses it.
