@@ -1,4 +1,5 @@
 import { parseHex } from "./colour.ts";
+import { presetName } from "./presets.ts";
 import { LOOKS, readElements, type ElementName, type Elements, type Look, type LookName } from "./looks.ts";
 import { VARIATIONS, type Variation } from "./oklch.ts";
 import { RANDOM_SOURCES, type RandomSource } from "./random.ts";
@@ -57,6 +58,11 @@ export function elementsOf(settings: Settings): Elements {
 /** Changes one element, which turns the look into "custom" starting from the look it came from. */
 export function withElement<K extends ElementName>(settings: Settings, name: K, choice: Elements[K]): Settings {
   return { ...settings, look: "custom", custom: { ...elementsOf(settings), [name]: choice } };
+}
+
+/** Whether the vault's colour can be saved: presets are always on offer, and a saved colour is saved already. */
+export function canSave({ color, favourites }: Settings): boolean {
+  return color !== null && presetName(color) === null && !favourites.includes(color);
 }
 
 export function withFavourite(settings: Settings, color: string): Settings {

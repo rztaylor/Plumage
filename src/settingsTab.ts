@@ -4,7 +4,7 @@ import { CHOICES, LOOK_NAMES, LOOKS, showing, type ElementName, type Elements, t
 import type { Variation } from "./core/oklch";
 import { presetName, PRESETS } from "./core/presets";
 import type { RandomSource } from "./core/random";
-import { elementsOf, type NewVault, withFavourite, withoutFavourite } from "./core/settings";
+import { canSave, elementsOf, type NewVault, withFavourite, withoutFavourite } from "./core/settings";
 import { shadesFor } from "./core/shades";
 import type PlumagePlugin from "./main";
 import { readTheme } from "./painter";
@@ -168,28 +168,26 @@ export class PlumageSettingTab extends PluginSettingTab {
 
   private drawColour(setting: Setting): () => void {
     const { plugin } = this;
+    setting.setDesc("This is the vault's colour. Choose a preset or saved colour below, click the colour to pick your own, or press Random. The star saves a colour you like.");
     const pick = setting.controlEl.createEl("button", { cls: "plumage-pick", attr: { "aria-label": "Open the colour selector" } });
     pick.addEventListener("click", () => plugin.openSelector());
     setting.addButton((button) => button.setButtonText("Random").onClick(() => plugin.setRandomColor()));
-    let star: (saved: boolean, disabled: boolean) => void = () => {};
+    let star: (saved: boolean, preset: boolean) => void = () => {};
     setting.addExtraButton((button) => {
       button.setIcon("star").onClick(() => {
-        const { color, favourites } = plugin.settings;
-        if (!color) return;
-        const change = favourites.includes(color) ? withoutFavourite : withFavourite;
-        plugin.update({ favourites: change(plugin.settings, color).favourites });
+        const { color } = plugin.settings;
+        if (color && canSave(plugin.settings)) plugin.update({ favourites: withFavourite(plugin.settings, color).favourites });
       });
-      star = (saved, disabled) => {
-        button.setDisabled(disabled).setTooltip(saved ? "Remove from saved colours" : "Save this colour");
+      star = (saved, preset) => {
+        button.setDisabled(!canSave(plugin.settings));
+        button.setTooltip(saved ? "Already in your saved colours" : preset ? "Presets do not need saving" : "Save this colour");
         button.extraSettingsEl.toggleClass("plumage-starred", saved);
       };
     });
     return () => {
       const { color, favourites } = plugin.settings;
       pick.setCssProps({ "--plumage-swatch": color ?? "transparent" });
-      star(color !== null && favourites.includes(color), color === null);
-      const now = color ? (presetName(color) ?? `Your own colour, ${color}`) : "None yet. Pick one, or press Random";
-      setting.setDesc(`${now}. Use the star to save randomly generated or manually entered colours that you like.`);
+      star(color !== null && favourites.includes(color), color !== null && presetName(color) !== null);
     };
   }
 

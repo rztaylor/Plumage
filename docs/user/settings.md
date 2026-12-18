@@ -6,7 +6,7 @@ Open Obsidian's settings and choose **Plumage**. Changes show at once, and belon
 
 - **Colour this vault:** turn it off to go back to the plain theme. Your colour is kept, and choosing a colour turns it on again.
 - **Random colours come from:** what **Random** picks from. **Any colour** is the default. **Presets & Saved** keeps to the presets and the colours you saved.
-- **Vault colour:** press the round button to open the colour selector, where you can also type a hex colour, or press **Random**. Use the star to save randomly generated or manually entered colours that you like.
+- **Vault colour:** choose a preset or saved colour below, click the colour to open the colour selector and pick your own, or press **Random**. The star saves a colour of your own; it is greyed out for a preset or a colour that is already saved. A preset or saved colour that is in use has a border.
 - **Presets:** 24 colours named after birds.
 - **Saved colours:** colours you kept with the star. Press × to remove one.
 
@@ -22,8 +22,8 @@ By keyboard, Tab moves between controls and the arrow keys change a value. Hold 
 
 | Look | What it colours |
 |---|---|
-| Ribbon | The ribbon, and a badge beside the vault's name |
 | Halo | A glowing line round the window, and the badge |
+| Ribbon | The ribbon, and a badge beside the vault's name |
 | Frame | The title bar, ribbon, status bar and badge |
 | Full plumage | Nearly everything, with softer sidebars |
 | Custom | Your own mix |

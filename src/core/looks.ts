@@ -32,8 +32,8 @@ const NOTHING: Elements = {
 };
 
 export const LOOKS = {
-  ribbon: { ...NOTHING, ribbon: "solid", vaultName: "badge" },
   halo: { ...NOTHING, edge: "glow", vaultName: "badge" },
+  ribbon: { ...NOTHING, ribbon: "solid", vaultName: "badge" },
   frame: { ...NOTHING, titleBar: "solid", ribbon: "solid", statusBar: "solid", vaultName: "badge" },
   full: {
     ...NOTHING,
@@ -51,9 +51,10 @@ export type LookName = keyof typeof LOOKS;
 /** "custom" is the user's own mix, kept beside the look's name. */
 export type Look = LookName | "custom";
 
+/** From least colour to most, which is the order they are offered in. */
 export const LOOK_NAMES: Record<Look, string> = {
-  ribbon: "Ribbon",
   halo: "Halo",
+  ribbon: "Ribbon",
   frame: "Frame",
   full: "Full plumage",
   custom: "Custom",

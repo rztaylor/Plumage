@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { LOOKS } from "../src/core/looks.ts";
-import { elementsOf, onOpen, readSettings, withElement, withFavourite, withoutFavourite } from "../src/core/settings.ts";
+import { PRESETS } from "../src/core/presets.ts";
+import { canSave, elementsOf, onOpen, readSettings, withElement, withFavourite, withoutFavourite } from "../src/core/settings.ts";
 
 const DEFAULTS = {
   on: true, color: null, favourites: [], randomFrom: "any", look: "frame", custom: LOOKS.frame, variation: "value",
@@ -67,4 +68,12 @@ test("a vault with a colour, colours turned off or an unreadable file is left al
     assert.equal(onOpen({ on: false, newVault }), "nothing");
   }
   assert.equal(onOpen(undefined), "nothing");
+});
+
+test("only a colour of the user's own that is not saved yet can be saved", () => {
+  const settings = withFavourite(readSettings(null), "#112233");
+  assert.equal(canSave({ ...settings, color: "#445566" }), true);
+  assert.equal(canSave({ ...settings, color: "#112233" }), false);
+  assert.equal(canSave({ ...settings, color: PRESETS[0].color }), false);
+  assert.equal(canSave({ ...settings, color: null }), false);
 });

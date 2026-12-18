@@ -12,8 +12,8 @@ A look is a named set of element switches. Frame is the default. Mockup: `effect
 
 | Look | Elements coloured |
 |---|---|
-| Ribbon | Ribbon, vault badge |
 | Halo | Edge (line with glow), vault badge |
+| Ribbon | Ribbon, vault badge |
 | Frame | Title bar, ribbon, status bar, vault badge |
 | Full plumage | Title bar, ribbon, status bar, both sidebars (tint), edge (line), links and checkboxes |
 
