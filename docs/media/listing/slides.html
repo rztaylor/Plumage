@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!--
+  Feature slides for Plumage's carousel in the Obsidian community directory: five, 1200 by 800 each,
+  the size Obsidian asks for desktop images. Preview in a browser: no query shows every slide,
+  ?slide=N shows one. Render with node scripts/render-media.mjs, which writes slide-N.png beside this file.
+
+  Captures are in captures/; docs/media/README.md says how each was taken.
+  Each slide's accent is one of Plumage's bird presets, or the colour its capture shows.
+  Styles stay in this file so the page looks the same in any viewer.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plumage listing slides</title>
+<style>
+/* An Obsidian window from a capture. Captures come from Electron's capturePage, which leaves out macOS's
+   window buttons, so they are drawn here where macOS puts them. Sizes are in cqw, so they follow the
+   window's width on the page. */
+.win {
+  position: absolute; overflow: hidden; border-radius: 10px; container-type: inline-size;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 24px 70px rgba(0, 0, 0, 0.65);
+}
+.win img { display: block; width: 100%; }
+.win::before {
+  content: ""; position: absolute; top: 1.4cqw; left: 1.4cqw; width: 1.2cqw; height: 1.2cqw; border-radius: 50%;
+  background: #ff5f57;
+  box-shadow: 2cqw 0 0 #febc2e, 4cqw 0 0 #28c840;
+}
+/* A part of a window cut from a capture, such as a section of settings: no window buttons. */
+.win.panel::before { content: none; }
+
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: #000; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: #fff;
+  }
+  .slide { position: relative; width: 1200px; height: 800px; overflow: hidden; background: #050506; }
+  body.one .slide:not(.shown) { display: none; }
+  body:not(.one) .slide { margin-bottom: 24px; }
+
+  /* A soft glow behind the captures, in the slide's accent. */
+  .slide::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 620px 520px at 870px 410px, var(--glow), transparent 70%);
+  }
+
+  .copy {
+    position: absolute; left: 72px; top: 0; bottom: 0; width: 455px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  h1 { font-size: 58px; line-height: 1.07; font-weight: 700; letter-spacing: -0.025em; }
+  h1 em { font-style: normal; color: var(--accent); }
+  p.sub { margin-top: 26px; font-size: 24px; line-height: 1.42; color: #a3a3ab; letter-spacing: -0.005em; }
+
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 40px; font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
+  /* The directory icon (PLU-27, docs/dev/listing.md): Lucide feather on the purple tile, about the form's purple. */
+  .tile {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    background-color: var(--tile, #7c4dff);
+    background-image: linear-gradient(rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.18));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+
+  /* The 24 presets, in the order Plumage shows them. */
+  .swatches { margin-top: 32px; display: grid; grid-template-columns: repeat(12, 30px); gap: 6px; }
+  .swatches span { height: 30px; border-radius: 7px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+  p.note { margin-top: 14px; font-size: 18px; color: #8b8b94; }
+
+  /* Labels over captures (looks, themes, on and off). */
+  .label {
+    position: absolute; font-size: 16px; font-weight: 600; letter-spacing: 0.01em;
+    padding: 6px 13px; border-radius: 999px; background: #232329; color: #e4e4ea;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 6px 18px rgba(0, 0, 0, 0.5);
+  }
+  .label.on { background: var(--accent); color: #0b0b0c; }
+  /* A label in the colour its window shows, with text that stays readable on it. */
+  .label.c { background: var(--c); color: var(--t, #fff); }
+</style>
+</head>
+<body>
+
+<!-- 1. The promise: three vaults on one theme, each in its own colour, and the presets. -->
+<section class="slide" id="slide-1" style="--accent: #2fc4ae; --glow: rgba(15, 157, 138, 0.26)">
+  <div class="copy">
+    <div class="brand">
+      <span class="tile"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg></span>
+      Plumage
+    </div>
+    <h1>Every vault in <em>its own colour</em></h1>
+    <p class="sub">Tell your windows apart, even when they share a theme.<br>Inspired by Peacock for VS&nbsp;Code.</p>
+    <div class="swatches">
+      <span style="background:#96202f"></span><span style="background:#d63a2e"></span><span style="background:#f2897b"></span><span style="background:#ec7416"></span><span style="background:#9c5221"></span><span style="background:#f2b705"></span><span style="background:#8b8a22"></span><span style="background:#b5d43a"></span><span style="background:#5fa82e"></span><span style="background:#14804a"></span><span style="background:#17594a"></span><span style="background:#5dd0a5"></span>
+      <span style="background:#0f9d8a"></span><span style="background:#1296d4"></span><span style="background:#7fc1f0"></span><span style="background:#2560d6"></span><span style="background:#2c3f8c"></span><span style="background:#7448e0"></span><span style="background:#b29cf0"></span><span style="background:#a92fb8"></span><span style="background:#6f2a6b"></span><span style="background:#e64c88"></span><span style="background:#f3a8c7"></span><span style="background:#64748b"></span>
+    </div>
+    <p class="note">24 bird presets, or any colour you like.</p>
+  </div>
+  <div class="win" style="left: 560px; top: 100px; width: 450px"><img src="captures/work-frame-dark.jpg" alt=""></div>
+  <div class="win" style="left: 625px; top: 215px; width: 450px"><img src="captures/personal-frame-dark.jpg" alt=""></div>
+  <div class="win" style="left: 690px; top: 330px; width: 450px"><img src="captures/research-frame-dark.jpg" alt=""></div>
+</section>
+
+<!-- 2. The range of looks: one vault in each of the four, each in a different preset. -->
+<section class="slide" id="slide-2" style="--accent: #4cb8ef; --glow: rgba(18, 150, 212, 0.22)">
+  <div class="copy">
+    <h1>From a faint halo to <em>full plumage</em></h1>
+    <p class="sub">Four looks, from a thin line round the window to nearly every part coloured.</p>
+  </div>
+  <span class="label c" style="left: 556px; top: 128px; --c: #ec7416; --t: #0b0b0c">Halo</span>
+  <div class="win" style="left: 556px; top: 166px; width: 290px"><img src="captures/work-halo-oriole-dark.jpg" alt=""></div>
+  <span class="label c" style="left: 862px; top: 128px; --c: #1296d4; --t: #0b0b0c">Ribbon</span>
+  <div class="win" style="left: 862px; top: 166px; width: 290px"><img src="captures/work-ribbon-kingfisher-dark.jpg" alt=""></div>
+  <span class="label c" style="left: 556px; top: 412px; --c: #7448e0">Frame</span>
+  <div class="win" style="left: 556px; top: 450px; width: 290px"><img src="captures/work-frame-starling-dark.jpg" alt=""></div>
+  <span class="label c" style="left: 862px; top: 412px; --c: #14804a">Full plumage</span>
+  <div class="win" style="left: 862px; top: 450px; width: 290px"><img src="captures/work-full-quetzal-dark.jpg" alt=""></div>
+</section>
+
+<!-- 3. Mix your own: a window in a custom mix, with the settings that made it. -->
+<section class="slide" id="slide-3" style="--accent: #ff7bab; --glow: rgba(230, 76, 136, 0.2)">
+  <div class="copy">
+    <h1>Or <em>mix your own</em></h1>
+    <p class="sub">Choose which parts of the window take the colour, and how strongly.</p>
+  </div>
+  <div class="win" style="left: 682px; top: 90px; width: 470px"><img src="captures/work-custom-flamingo-dark.jpg" alt=""></div>
+  <div class="win panel" style="left: 556px; top: 300px; width: 400px"><img src="captures/settings-looks-parts-dark.jpg" alt=""></div>
+</section>
+
+<!-- 4. Over any theme: three vaults on three community themes. Labels sit on each window's top-right corner. -->
+<section class="slide" id="slide-4" style="--accent: #c2b0ff; --glow: rgba(116, 72, 224, 0.2)">
+  <div class="copy">
+    <h1>Your colour, <em>over any theme</em></h1>
+    <p class="sub">Checked on the 20 most downloaded themes: Plumage's colour wins over the theme's own.</p>
+  </div>
+  <div class="win" style="left: 560px; top: 100px; width: 450px"><img src="captures/work-border-dark.jpg" alt=""></div>
+  <div class="win" style="left: 625px; top: 215px; width: 450px"><img src="captures/personal-minimal-dark.jpg" alt=""></div>
+  <div class="win" style="left: 690px; top: 330px; width: 450px"><img src="captures/research-things-dark.jpg" alt=""></div>
+  <span class="label" style="right: 206px; top: 84px">Border</span>
+  <span class="label" style="right: 141px; top: 199px">Minimal</span>
+  <span class="label" style="right: 76px; top: 314px">Things</span>
+</section>
+
+<!-- 5. The reassurance: off and on, side by side, in light. -->
+<section class="slide" id="slide-5" style="--accent: #ff7a6e; --glow: rgba(214, 58, 46, 0.18)">
+  <div class="copy">
+    <h1>Turn it off, <em>nothing has changed</em></h1>
+    <p class="sub">Plumage never touches your notes, your theme or Obsidian's settings.</p>
+  </div>
+  <span class="label" style="left: 556px; top: 82px">Plumage off</span>
+  <div class="win" style="left: 556px; top: 120px; width: 420px"><img src="captures/personal-off-light.jpg" alt=""></div>
+  <span class="label on" style="left: 1036px; top: 296px">Plumage on</span>
+  <div class="win" style="left: 732px; top: 334px; width: 420px"><img src="captures/personal-on-light.jpg" alt=""></div>
+</section>
+
+<script>
+  const n = new URLSearchParams(location.search).get("slide");
+  if (n) {
+    document.body.classList.add("one");
+    document.getElementById(`slide-${n}`).classList.add("shown");
+  } else {
+    // Showing them all: shrink the slides to fit a narrow window, so each is seen whole.
+    const fit = () => { document.body.style.zoom = String(Math.min(1, document.documentElement.clientWidth / 1200)); };
+    fit();
+    addEventListener("resize", fit);
+  }
+</script>
+</body>
+</html>
