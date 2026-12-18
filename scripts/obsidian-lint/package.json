@@ -6,7 +6,7 @@
   "devDependencies": {
     "@codemirror/state": "^6",
     "@codemirror/view": "^6",
-    "@types/node": "^24",
+    "@types/node": "^26",
     "eslint": "^9",
     "eslint-plugin-obsidianmd": "^0.6",
     "obsidian": "^1",
