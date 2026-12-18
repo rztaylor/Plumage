@@ -65,7 +65,7 @@ Obsidian installs plugins per vault, so Plumage can only colour vaults where it 
 4. **Adjustments:** variation (only while a sidebar is coloured), dim when not focused.
 5. **New vaults:** what to do without a colour.
 
-The colour selector has a visual area, HSV sliders, and RGB, HSV and hex fields that stay in step. The window shows the colour at once; only Done saves it, and closing it any other way goes back.
+The colour selector has a visual area, three bars that switch between HSV and RGB, and RGB, HSV and hex fields that stay in step. The switch is remembered until Obsidian restarts. The window shows the colour at once; only Done saves it, and closing it any other way goes back.
 
 A look whose coloured parts are all hidden says so under the looks, as does one that colours a hidden ribbon.
 
