@@ -41,8 +41,8 @@ Change any part and the look becomes **Custom**. This starts from the look you w
 
 ## New vaults
 
-When Plumage opens in a vault with no colour, it picks a random one and tells you which. **When this vault has no colour** changes that to asking you, or doing nothing.
+When Plumage opens in a vault with no colour, it asks you to choose one. **When this vault has no colour** changes that to picking a random colour and telling you which, or doing nothing.
 
-Settings belong to one vault, so a new vault starts with a random colour whatever you chose elsewhere. To use your own choice, copy `.obsidian/plugins/plumage/data.json` into the new vault and delete its `color` line.
+Settings belong to one vault, so a new vault asks whatever you chose elsewhere. To use your own choice, copy `.obsidian/plugins/plumage/data.json` into the new vault and delete its `color` line.
 
 Plumage never changes your notes, your theme or Obsidian's own settings.

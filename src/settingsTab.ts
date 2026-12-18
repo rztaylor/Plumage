@@ -29,7 +29,7 @@ const PARTS: Record<ElementName, { name: string; desc?: string; aliases?: string
 const CHOICE_NAMES = { off: "Off", tint: "Tint", solid: "Solid", line: "Line", glow: "Line with glow", badge: "Badge" } as const;
 const VARIATION_NAMES: Record<Variation, string> = { none: "None", value: "Darker", saturation: "Softer", hue: "Neighbouring hue" };
 const RANDOM_NAMES: Record<RandomSource, string> = { any: "Any colour", presets: "Presets & Saved" };
-const NEW_VAULT_NAMES: Record<NewVault, string> = { random: "Use a random colour", ask: "Ask me", nothing: "Do nothing" };
+const NEW_VAULT_NAMES: Record<NewVault, string> = { ask: "Ask me", random: "Use a random colour", nothing: "Do nothing" };
 
 /** Draws a row and returns a function that brings it up to date, so a change never redraws the page under the user. */
 type Draw = (setting: Setting) => () => void;

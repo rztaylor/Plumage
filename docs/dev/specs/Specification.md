@@ -49,7 +49,7 @@ When the chosen look has nothing visible, for example Ribbon with the ribbon hid
 
 ## Vaults without a colour
 
-When the vault opens without a colour: assign a random one and say so in a notice (default), ask, or do nothing.
+When the vault opens without a colour: ask (default), assign a random one and say so in a notice, or do nothing.
 
 - A vault with a colour, with colours turned off, or with a settings file that cannot be read is left alone.
 - Asking shows the presets and Random. "Not now" changes nothing, and it asks again next time.

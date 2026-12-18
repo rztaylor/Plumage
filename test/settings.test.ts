@@ -6,7 +6,7 @@ import { canSave, elementsOf, onOpen, readSettings, withElement, withFavourite, 
 
 const DEFAULTS = {
   on: true, color: null, favourites: [], randomFrom: "any", look: "frame", custom: LOOKS.frame, variation: "value",
-  dimUnfocused: true, newVault: "random",
+  dimUnfocused: true, newVault: "ask",
 };
 
 test("missing or unusable data gives the defaults", () => {
@@ -16,7 +16,7 @@ test("missing or unusable data gives the defaults", () => {
 test("good settings are kept", () => {
   const saved = {
     on: false, color: "#0f9d8a", favourites: ["#112233"], randomFrom: "presets", look: "custom",
-    custom: { ...LOOKS.full, activeTab: true }, variation: "hue", dimUnfocused: false, newVault: "ask",
+    custom: { ...LOOKS.full, activeTab: true }, variation: "hue", dimUnfocused: false, newVault: "random",
   };
   assert.deepEqual(readSettings(saved), saved);
 });
@@ -54,11 +54,11 @@ test("a favourite is saved once and can be removed", () => {
 });
 
 test("a vault without a colour gets what was chosen for new vaults", () => {
-  assert.equal(onOpen(null), "random");
-  assert.equal(onOpen({}), "random");
-  assert.equal(onOpen({ newVault: "ask" }), "ask");
+  assert.equal(onOpen(null), "ask");
+  assert.equal(onOpen({}), "ask");
+  assert.equal(onOpen({ newVault: "random" }), "random");
   assert.equal(onOpen({ newVault: "nothing" }), "nothing");
-  assert.equal(onOpen({ newVault: "maybe" }), "random");
+  assert.equal(onOpen({ newVault: "maybe" }), "ask");
 });
 
 test("a vault with a colour, colours turned off or an unreadable file is left alone", () => {

@@ -5,7 +5,7 @@ import { VARIATIONS, type Variation } from "./oklch.ts";
 import { RANDOM_SOURCES, type RandomSource } from "./random.ts";
 
 /** What a vault without a colour gets when it opens. */
-export const NEW_VAULT_CHOICES = ["random", "ask", "nothing"] as const;
+export const NEW_VAULT_CHOICES = ["ask", "random", "nothing"] as const;
 export type NewVault = (typeof NEW_VAULT_CHOICES)[number];
 
 export interface Settings {
@@ -37,7 +37,7 @@ export function readSettings(data: unknown): Settings {
     custom: readElements(saved.custom),
     variation: VARIATIONS.find((variation) => variation === saved.variation) ?? "value",
     dimUnfocused: saved.dimUnfocused !== false,
-    newVault: NEW_VAULT_CHOICES.find((choice) => choice === saved.newVault) ?? "random",
+    newVault: NEW_VAULT_CHOICES.find((choice) => choice === saved.newVault) ?? "ask",
   };
 }
 

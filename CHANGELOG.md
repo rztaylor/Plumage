@@ -7,7 +7,7 @@ All notable changes are recorded here. Format follows Keep a Changelog.
 ### Added
 
 - Give a vault its own colour: one of 24 presets named after birds, a colour you pick or type, or a random one. Save colours you like for later.
-- A vault without a colour gets a random one when it opens. Plumage can ask or do nothing instead.
+- A vault without a colour asks you to choose one when it opens. Plumage can pick a random colour or do nothing instead.
 - Turn the colours off for a vault without losing the one you chose.
 - A colour selector with a visual area, bars for HSV or RGB, hex, and a pipette for picking from the screen. The window shows the colour before you keep it.
 - Four looks, from Halo to Full plumage, and a switch for each part of the window.
