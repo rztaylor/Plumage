@@ -1,0 +1,43 @@
+# Media
+
+Pictures of Plumage for the README and the community directory listing. All are real captures of the current build, retaken when the plugin changes.
+
+## How they are made
+
+- **Vaults:** `media-vaults/Work`, `Personal` and `Research`, with made-up notes. Before the first capture, link the plugin into each, as in `test-vault`: in `<vault>/.obsidian/plugins/plumage/`, links to the repository's `main.js`, `manifest.json` and `styles.css`. Then `npm run build` and open each folder as a vault.
+- **Colours:** Work is Peacock (`#0f9d8a`), Personal is Cardinal (`#96202f`), Research is Canary (`#f2b705`). The Frame look unless the table says otherwise.
+- **Window:** 1000 by 760 at 2x (a Retina display), captured with Electron's `capturePage` through the `obsidian` command line, for example `obsidian vault=Work eval code="…"`. That capture leaves out the macOS window buttons, so each page draws them in its own styles.
+- **Fading:** "Fade when the window is not in use" is turned off while capturing, so each window looks as it does in use, then turned back on. Only the custom parts capture shows the setting, and it shows it on.
+- **Files:** scaled to 1400 wide, JPEG at quality 86, progressive, with libjpeg-turbo's `cjpeg`, which writes no metadata. Each is under 300 KB.
+- **Composites:** `hero.html` places three captures; `node scripts/render-media.mjs` renders it to `hero.jpg`, and renders the listing slides when they exist.
+
+## Captures
+
+In `listing/captures/`. Default theme unless the table says otherwise.
+
+| File | Shows | Vault and setup | Mode |
+|---|---|---|---|
+| `work-frame-dark.jpg` | Frame, the default look | Work, Q1 planning | Dark |
+| `personal-frame-dark.jpg` | Frame | Personal, Garden plan | Dark |
+| `research-frame-dark.jpg` | Frame | Research, Structural colour in feathers | Dark |
+| `work-halo-dark.jpg` | Halo look | Work | Dark |
+| `work-ribbon-dark.jpg` | Ribbon look | Work | Dark |
+| `work-full-dark.jpg` | Full plumage look | Work | Dark |
+| `work-prompt-light.jpg` | The "Choose a colour for this vault" prompt on first open | Work, no colour yet | Light |
+| `work-prompt-dark.jpg` | The same prompt | Work, no colour yet | Dark |
+| `work-selector-dark.jpg` | The colour selector, with `#6a4cff` (not a preset) being tried in the window behind | Work | Dark |
+| `settings-colour-dark.jpg` | Settings: colour, presets and two saved colours (`#6a4cff`, `#e0a458`) | Work's settings window | Dark |
+| `settings-parts-dark.jpg` | Settings: looks and the custom parts cards | Work, Custom look: glowing edge, solid title bar, ribbon and status bar, tinted left sidebar, badge, links | Dark |
+| `work-border-dark.jpg` | Frame over a community theme | Work, Border theme | Dark |
+| `personal-minimal-dark.jpg` | Frame over a community theme | Personal, Minimal theme | Dark |
+| `research-things-dark.jpg` | Frame over a community theme | Research, Things theme | Dark |
+| `personal-on-light.jpg` | Colours on | Personal | Light |
+| `personal-off-light.jpg` | The same window with "Colour this vault" off | Personal | Light |
+
+## Composites
+
+| File | Shows | Made from |
+|---|---|---|
+| `hero.jpg` | Three vaults on the same theme, each in its own colour | `hero.html`: the three `*-frame-dark.jpg` captures |
+
+Not checked: Windows and Linux, which draw the title bar differently.

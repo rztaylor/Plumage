@@ -6,3 +6,6 @@ data.json
 test-vault/.obsidian/workspace*.json
 test-vault/.obsidian/plugins/
 test-vault/.obsidian/themes/
+media-vaults/*/.obsidian/workspace*.json
+media-vaults/*/.obsidian/plugins/
+media-vaults/*/.obsidian/themes/
