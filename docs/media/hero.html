@@ -1,35 +1,28 @@
 <!DOCTYPE html>
-<!-- The README's hero: three vaults on the same theme, each in its own colour.
-     Render with: node scripts/render-media.mjs -->
+<!-- The README's hero: listing slides 1 and 2 side by side, one vault per colour and the four looks.
+     Render with: node scripts/render-media.mjs, which renders the slides first.
+     Styles stay in this file so the page looks the same in any viewer. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Plumage hero</title>
 <style>
-/* An Obsidian window from a capture, for the hero and the listing slides.
-   Captures come from Electron's capturePage, which leaves out macOS's window buttons, so they are drawn
-   here where macOS puts them. Sizes are in cqw, so they follow the window's width on the page. */
-.win {
-  position: absolute; overflow: hidden; border-radius: 10px; container-type: inline-size;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 28px 80px rgba(0, 0, 0, 0.6);
-}
-.win img { display: block; width: 100%; }
-.win::before {
-  content: ""; position: absolute; top: 1.4cqw; left: 1.4cqw; width: 1.2cqw; height: 1.2cqw; border-radius: 50%;
-  background: #ff5f57;
-  box-shadow: 2cqw 0 0 #febc2e, 4cqw 0 0 #28c840;
-}
-/* A settings window: its title row is part of the capture and its buttons sit lower. */
-.win.settings::before { top: 1.1cqw; }
-
   * { box-sizing: border-box; margin: 0; }
-  body { width: 1600px; height: 1000px; overflow: hidden; position: relative;
-    background: radial-gradient(ellipse 900px 700px at 50% 45%, #2a2d33, #121316); }
+  html, body { background: #050506; }
+  body { width: 1800px; height: 600px; overflow: hidden; display: flex; }
+  img { display: block; width: 900px; height: 600px; }
+  /* A hairline between the two slides, so the change of glow reads as a join, not a smudge. */
+  img + img { border-left: 2px solid #1d1d22; width: 900px; }
 </style>
 </head>
 <body>
-  <div class="win" style="left: 70px; top: 60px; width: 860px"><img src="listing/captures/work-frame-dark.jpg" alt=""></div>
-  <div class="win" style="left: 370px; top: 190px; width: 860px"><img src="listing/captures/personal-frame-dark.jpg" alt=""></div>
-  <div class="win" style="left: 670px; top: 320px; width: 860px"><img src="listing/captures/research-frame-dark.jpg" alt=""></div>
+  <img src="listing/slide-1.png" alt="">
+  <img src="listing/slide-2.png" alt="">
+<script>
+  // In a narrow window, shrink the hero to fit so it is seen whole. Rendering at 1800 wide leaves it as is.
+  const fit = () => { document.body.style.zoom = String(Math.min(1, document.documentElement.clientWidth / 1800)); };
+  fit();
+  addEventListener("resize", fit);
+</script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Render the README hero (docs/media/hero.html) and, when present, the listing slides
-// (docs/media/listing/slides.html) with a headless Chromium, and check their size.
+// Render the listing slides (docs/media/listing/slides.html), then the README hero made from two of
+// them (docs/media/hero.html), with a headless Chromium, and check their size.
 // The pages use the captures in docs/media/listing/captures/ (see docs/media/README.md).
 //
 // Usage: node scripts/render-media.mjs
@@ -68,23 +68,22 @@ function render(url, out, width, height, maxBytes) {
   console.log(`${name}  ${w}x${h}  ${(bytes / 1024).toFixed(0)} KB`);
 }
 
+// The slides first: the hero is made from two of them.
+const slides = join(media, "listing", "slides.html");
+const page = pathToFileURL(slides).href;
+const ids = [...readFileSync(slides, "utf8").matchAll(/<section class="slide[^"]*" id="slide-([\w-]+)"/g)].map((m) => m[1]);
+for (const id of ids) {
+  // The directory accepts up to 5 MB per image.
+  render(`${page}?slide=${id}`, join(media, "listing", `slide-${id}.png`), 1200, 800, 5 * 1024 * 1024);
+}
+
 // The hero goes in the README, so it is kept small as a JPEG (libjpeg-turbo's cjpeg, which writes no metadata).
 const heroPng = join(media, "hero.png");
-render(pathToFileURL(join(media, "hero.html")).href, heroPng, 1600, 1000, 4 * 1024 * 1024);
+render(pathToFileURL(join(media, "hero.html")).href, heroPng, 1800, 600, 4 * 1024 * 1024);
 const heroJpg = join(media, "hero.jpg");
 execFileSync("cjpeg", ["-quality", "86", "-progressive", "-optimize", "-outfile", heroJpg, heroPng]);
 rmSync(heroPng);
 const heroBytes = statSync(heroJpg).size;
 if (heroBytes > 300 * 1024) throw new Error(`docs/media/hero.jpg is ${heroBytes} bytes, over 300 KB`);
 console.log(`docs/media/hero.jpg  ${(heroBytes / 1024).toFixed(0)} KB`);
-
-const slides = join(media, "listing", "slides.html");
-if (existsSync(slides)) {
-  const page = pathToFileURL(slides).href;
-  const ids = [...readFileSync(slides, "utf8").matchAll(/<section class="slide[^"]*" id="slide-([\w-]+)"/g)].map((m) => m[1]);
-  for (const id of ids) {
-    // The directory accepts up to 5 MB per image.
-    render(`${page}?slide=${id}`, join(media, "listing", `slide-${id}.png`), 1200, 800, 5 * 1024 * 1024);
-  }
-}
 console.log(`Rendered with ${browser}`);
