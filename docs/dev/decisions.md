@@ -6,7 +6,7 @@ Product and design decisions, newest first. Each records what was decided, why, 
 
 - Decision: Plumage keeps using the browser's local storage, directly, for what vaults share: each vault's colour and the day it was last open, the saved colours, and the order of names in window titles. Settings stay in the vault's `data.json`.
 - Why: it is the only storage every vault on the computer can read. Obsidian's plugin data and its own local storage calls are both kept per vault, so neither can show one vault another's colour. The directory's scan of 1.1.0 lists this as a recommendation ("Local Storage: Persists data in localStorage or sessionStorage instead of the Obsidian plugin data APIs"); the user checked that the scorecard was not affected and chose to keep it.
-- Known limit: the recommendation will appear on each scan. What is stored holds no vault names or paths, and the README says what it is.
+- Known limit: the recommendation will appear on each scan. What is stored holds no vault names or paths, and the README says what it is, that it is local storage, and why.
 - Rules out: removing the sharing between vaults to clear the recommendation, and sharing through a file outside the vault.
 
 ## 2026-12-18: The window title order is built as an extra (PLU-42)

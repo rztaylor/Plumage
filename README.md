@@ -98,6 +98,8 @@ A vault's settings are in the vault, in Plumage's `data.json`. So that your vaul
 - **Your saved colours**, so a colour saved in one vault is there in the others.
 - **The order of names in window titles**, once you choose one, so every vault uses the same.
 
+These notes are in the Obsidian app's local storage, not in Plumage's plugin data. Plugin data belongs to one vault, so another vault cannot read it; local storage is the one place all your vaults share. The community directory's review of Plumage notes this use of local storage, and this is the reason for it.
+
 Plumage never reads another vault's files, and nothing leaves the computer. Other plugins in your vaults could read these notes, which is why they hold only colours, a date and that one choice. A vault not opened for six months is forgotten: its note is deleted, so a vault you no longer have does not hold on to its colour. If the notes are lost, each vault writes its own again when it next opens.
 
 ## Manual install
