@@ -65,7 +65,7 @@ Painting the parts directly works, so keep it. It holds on 19 of 20 themes, and 
 Two changes are worth making:
 
 1. **Set text and icon colours directly too.** Inside each part, Plumage relies on replacing Obsidian's variables, and themes that colour an element themselves ignore that. The specification says a theme cannot change a background without its text. That is not yet true, and PLU-17 and PLU-19 would make it so.
-2. **Decide whether to use `!important` for Border.** Until now it is used only where Obsidian uses it. Border uses it for its own backgrounds, so PLU-14 needs either an exception or a note that Border is not supported.
+2. **Force Plumage's colours over the theme's.** Decided on 2026-12-18: see `decisions.md`. Until then `!important` was used only where Obsidian uses it. Border uses it for its own backgrounds, so PLU-14 applies the new rule.
 
 Fix PLU-14, PLU-15 and PLU-17 before the first release: they show in Frame, the default look.
 

@@ -2,6 +2,14 @@
 
 Product and design decisions, newest first. Each records what was decided, why, and what it rules out.
 
+## 2026-12-18: Plumage forces its colours over a theme's own (PLU-14)
+
+- Decision: on every part of the window that Plumage colours, its background and text win over the theme's, with `!important` where a theme needs it. This replaces the rule from PLU-2 that `!important` is used only where Obsidian uses it.
+- Why: the user installed Plumage to get the colour. Where a theme conflicts, they can turn Plumage off for that vault, or use Custom to choose which parts change. A half-applied colour is worse than either: in Border the title bar kept the theme's grey but took icons chosen for the vault colour.
+- Limits: one rule for all themes, with no selectors for a named theme. Background and text are forced together. A part that is switched off is left to the theme. Anything a theme does that changes how the colour shows, such as Border's blending in dark mode, is reset on coloured parts.
+- Cost: a CSS snippet cannot restyle a part Plumage has coloured unless it also uses `!important`. Switching that part off in Custom does the same job.
+- Not done yet: PLU-14 makes the change. It may also fix much of PLU-17 and PLU-19; check that when it lands.
+
 ## 2026-12-17: Plumage has its own colour selector (PLU-13)
 
 - Decision: build a small selector with RGB, HSV and hex instead of using Obsidian's `ColorComponent`. No library.
@@ -17,7 +25,7 @@ Product and design decisions, newest first. Each records what was decided, why, 
 
 ## 2026-12-17: Surfaces are painted directly, not through Obsidian's variables (PLU-2)
 
-- Decision: Plumage sets the background and text of the title bar, ribbon and status bar on those elements, with selectors strong enough to beat a theme. `!important` is used only where Obsidian uses it, for translucent windows.
+- Decision: Plumage sets the background and text of the title bar, ribbon and status bar on those elements, with selectors strong enough to beat a theme. `!important` is used only where Obsidian uses it, for translucent windows. (Replaced on 2026-12-18: see the decision above on forcing colours.)
 - Why: in the trial, overriding variables failed on two of three themes. Minimal and Composure set the same variables on inner elements, so our text colour landed on their background (1.2:1 in Composure light). Painted directly, all three themes and the default passed in light and dark.
 - Cost: the selectors depend on Obsidian's class names, so check them after major Obsidian updates.
 
