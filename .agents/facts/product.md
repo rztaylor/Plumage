@@ -1,6 +1,6 @@
 # Product
 
-- Name: Plumage. Plugin id `plumage`; permanent once released. Not used in the community plugin list on 2026-12-17.
+- Name: Plumage. Plugin id `plumage`; permanent, since 1.0.0 is released. Not used in the community plugin list on 2026-12-17.
 - Shape: Obsidian community plugin, desktop only. Licence MIT.
 - Audience: people with several vaults open at once, often on the same theme.
 - Must do: assign a preset, chosen or random colour to a vault; colour a user-selected set of UI elements, from subtle to strong; optionally vary the colour per element; optionally assign a colour automatically to a vault without one.
@@ -8,4 +8,6 @@
 
 ## Direction
 
-Design approved, not built. Looks agreed: Ribbon, Halo, Frame (the default) and Full plumage. Spec: `docs/dev/specs/Specification.md`.
+Released: 1.0.x, desktop only, tested on macOS (see `.agents/facts/release.md`). Built as the spec describes: presets, saved and random colours, the colour selector, the looks Halo, Ribbon, Frame (the default) and Full plumage, and a custom mix. Spec: `docs/dev/specs/Specification.md`.
+
+Next: listing in the community directory (PLU-30), sharing saved colours and taken colours between vaults (PLU-32), and checking Windows and Linux. Phones and tablets come later, after a check on a real device.

@@ -6,4 +6,6 @@ Owns: load and unload order, and registering everything through the plugin so un
 
 Does not own: colour maths or settings rules (`core/`).
 
-Imports from any folder; nothing imports it.
+Imports from any folder. The UI files import its `PlumagePlugin` type only (`askModal.ts`, `commands.ts`, `pickers.ts`, `selector.ts`, `settingsTab.ts`), never its code.
+
+Methods the UI files may call: `settings` (read only), `update`, `setColor`, `setRandomColor`, `setElement`, `openSelector` and `preview`. Every change to settings goes through these, so saving and repainting stay in one place.

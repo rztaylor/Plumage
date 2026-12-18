@@ -1,6 +1,6 @@
 # Plumage specification
 
-Status: approved 2026-12-17. Being built.
+Status: approved 2026-12-17. Built and released in 1.0.0 (2026-12-18), except the sections under Later.
 
 ## Purpose
 
