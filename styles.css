@@ -408,6 +408,18 @@ body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar:not(.plum
   opacity: 1 !important;
 }
 
+/* Matched words in search results and backlinks are drawn the other way round: the sidebar's colour on its text colour.
+   That keeps the same contrast as the rest of the sidebar and stands out from the text around it. */
+:is(
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tab-container,
+  body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-right-sidebar .workspace-split.mod-right-split .workspace-tab-container
+) :is(.search-result-file-matched-text, .search-result-file-match mark, .tree-item-self mark) {
+  background-color: var(--plumage-ink) !important;
+  background-image: none !important;
+  color: var(--plumage-bg) !important;
+  opacity: 1 !important;
+}
+
 /* Icons drawn with their own colour take the colour of what holds them. */
 :is(
   body.plumage.plumage.plumage.plumage.plumage.plumage.plumage-left-sidebar .workspace-split.mod-left-split .workspace-tab-container,
