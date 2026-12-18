@@ -8,7 +8,9 @@ Chosen by the user on 2026-12-18 (PLU-27), from three options each.
 
 Also `manifest.json`'s `description`, which the directory reads from the default branch.
 
-> Give each vault its own colour, so you can tell your windows apart even when they share a theme. Inspired by Peacock for VS Code.
+> Give each vault its own colour, so you can tell your windows apart even when they share a theme.
+
+On 2026-12-18 the user dropped "Inspired by Peacock for VS Code." from it, after the listing went live: the About text and the README still name Peacock, so the search term stays on the page.
 
 Not chosen: "Colour each vault's window, from a faint halo to full plumage, so you always know which vault you're in. Inspired by Peacock for VS Code." and "Tell your vaults apart at a glance: each gets its own colour on the title bar, ribbon and status bar. Inspired by VS Code's Peacock."
 
@@ -20,7 +22,7 @@ One paragraph of plain text: the sidebar drops line breaks and shows no formatti
 
 Not chosen: one opening with the problem ("Several vaults open, all on the same theme? …") and a shorter one ("Every vault in its own colour, from a faint halo to full plumage. …").
 
-Both texts name Peacock and VS Code, as the decision log requires, and say "inspired by" so nobody takes Plumage for a port.
+The About text names Peacock and VS Code, as the decision log requires, and say "inspired by" so nobody takes Plumage for a port.
 
 ## Categories
 
