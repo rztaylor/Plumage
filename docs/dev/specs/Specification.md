@@ -1,0 +1,86 @@
+# Plumage specification
+
+Status: approved 2026-12-17. Not built yet.
+
+## Purpose
+
+Give each Obsidian vault its own colour, so several windows on the same theme can be told apart at a glance.
+
+## Looks
+
+A look is a named set of element switches. Frame is the default. Mockup: `effect-mockups/7-agreed-looks.jpg`.
+
+| Look | Elements coloured |
+|---|---|
+| Ribbon | Ribbon, vault badge |
+| Halo | Edge (line with glow), vault badge |
+| Frame | Title bar, ribbon, status bar, vault badge |
+| Full plumage | Title bar, ribbon, status bar, both sidebars, edge (line), links and checkboxes |
+
+Changing any element switch turns the look into "Custom", starting from the look it came from.
+
+## Elements
+
+| Element | Choices | Notes |
+|---|---|---|
+| Edge | Off, line, line with glow | Glow: 3px line and a 6px fade. Never blocks clicks. |
+| Title bar | Off, tint, solid | The tab strip; also the separate title bar when the window frame setting shows one. |
+| Ribbon | Off, tint, solid | Nothing to colour when the user hides the ribbon. |
+| Left sidebar, right sidebar | Off, tint, solid | Separate switches. |
+| Status bar | Off, tint, solid | |
+| Vault name | Off, badge, solid | The badge shows the vault's first letter. |
+| Active tab | Off, on | Custom only. |
+| Dividers | Off, on | Custom only. |
+| Links and checkboxes | Off, on | Lightness adjusted to stay readable on the note. |
+
+The note background is never coloured.
+
+When the chosen look has nothing visible, for example Ribbon with the ribbon hidden and the left sidebar closed, settings say so. Plumage does not change Obsidian's own settings to fix it.
+
+## Colour
+
+- Pick from presets, favourites, a colour picker or a typed hex value, or ask for a random one.
+- 24 presets (`effect-mockups/8-palette.jpg`, or try them in `effect-mockups/palette-demo.html`): Cardinal `#96202f`, Robin `#d63a2e`, Rosefinch `#f2897b`, Oriole `#ec7416`, Kestrel `#9c5221`, Canary `#f2b705`, Warbler `#8b8a22`, Lovebird `#b5d43a`, Parakeet `#5fa82e`, Quetzal `#14804a`, Mallard `#17594a`, Hummingbird `#5dd0a5`, Peacock `#0f9d8a`, Kingfisher `#1296d4`, Bluebird `#7fc1f0`, Jay `#2560d6`, Martin `#2c3f8c`, Starling `#7448e0`, Roller `#b29cf0`, Sunbird `#a92fb8`, Turaco `#6f2a6b`, Flamingo `#e64c88`, Spoonbill `#f3a8c7`, Heron `#64748b`.
+- The presets are distinct in normal vision, but some look alike with red-green colour blindness, for example Jay and Starling. Presets show their names, and the vault badge shows a letter, so colour is never the only cue in the four looks except Full plumage, which shows the vault name.
+- Random draws from presets, favourites or any colour, as set. "Any colour" avoids near-black, near-white and near-grey.
+- Text and icons on a solid or tinted surface are black or white, whichever contrasts more. That gives at least 4.5:1 on any colour for full-strength text. Dimmed text on the surface must also reach 4.5:1.
+- Variation between elements: none, value (default), saturation or hue, worked out in OKLCH. In Frame every element uses the chosen colour itself; variation shows in the ribbon, sidebars and status bar of Full plumage and Custom.
+- When the window is not focused, colours dim. This can be turned off.
+
+## Vaults without a colour
+
+On load, if the vault has no colour: assign a random one and say so in a notice (default), ask, or do nothing.
+
+Obsidian installs plugins per vault, so Plumage can only colour vaults where it is installed and enabled. A vault folder copied with its settings keeps the original's colour.
+
+## Settings
+
+1. **Colour:** current colour, presets, favourites, random.
+2. **Look:** the four looks, then the element switches.
+3. **Adjustments:** variation, dim when not focused.
+4. **New vaults:** what to do without a colour, and where random colours come from.
+
+Changes apply at once. Settings are searchable in Obsidian's settings search.
+
+Settings are stored in the vault's `data.json`. Favourites are therefore per vault in the first version.
+
+## Commands
+
+Choose colour, random colour, lighten, darken, copy colour, save colour to favourites, change look, turn colours on or off. No default hotkeys.
+
+## Behaviour
+
+- Works in light and dark, and follows a theme change without a reload.
+- Colours popout windows too.
+- Overrides Obsidian's CSS variables where possible. A community theme that fixes its own colours may hide some effects; the README says which themes were checked.
+- Never writes to notes, the theme or Appearance settings. Turning Plumage off restores the vault exactly.
+- No network use.
+
+## Later
+
+Each needs a trial before it is promised:
+
+- Avoid colours the user's other vaults already use, and share favourites between vaults. Depends on whether vaults can share storage safely.
+- A badge with the user's own letters or emoji.
+- A coloured taskbar icon on Windows. Probably needs unofficial APIs.
+- Mobile.

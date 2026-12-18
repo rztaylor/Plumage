@@ -1,0 +1,29 @@
+# Decisions
+
+Product and design decisions, newest first. Each records what was decided, why, and what it rules out.
+
+## 2026-12-17: The README and directory listing name VS Code's Peacock as the inspiration (PLU-11)
+
+- Decision: the README and the community plugin description both say Plumage is inspired by the Peacock extension for VS Code, using the words "Peacock" and "VS Code".
+- Why: many people know Peacock from VS Code and will search for that name.
+- Limits: say "inspired by", so nobody takes Plumage for an official port or a product of Peacock's author. The short description has a 250-character limit.
+
+## 2026-12-17: 24 presets named after birds (PLU-1)
+
+- Decision: 24 preset colours, each named after an easily recognised bird. `#0f9d8a` is Peacock; its first name, Teal, read as a plain colour name. The list is in `specs/Specification.md`.
+- Why: the user asked for more than 12. Measured, 24 stay distinct in normal vision, keep text at 4.5:1 or better, and show on light and dark themes.
+- Known limit: some pairs look alike with red-green colour blindness, and the darkest and palest are faint as a Halo line on a matching theme.
+
+## 2026-12-17: The looks are Ribbon, Halo, Frame and Full plumage (PLU-1)
+
+- Decision: the subtle look is Ribbon (icon strip and vault badge), replacing Whisper. Halo uses the Firm glow: a 3px line with a 6px fade.
+- Why: the user chose them from three mockups of each (`effect-mockups/5-halo-options.jpg`, `6-subtle-options.jpg`).
+- Known limit: Ribbon shows little when the user hides Obsidian's ribbon. Settings say so instead of changing Obsidian's settings.
+- Rules out: the Thin and Neon glows, and the Tinted bar and Name tag looks. Their elements remain available as switches.
+
+## 2026-12-17: Frame is the default look; Whisper is dropped (PLU-1)
+
+- Decision: a vault gets the Frame look by default: title bar, ribbon, status bar and vault badge. Full plumage (everything, softer sidebars) is also kept. Whisper is dropped. Halo stays only with a more compact glow.
+- Why: the user liked Frame and Full plumage as mocked up. Whisper highlighted the top of the tab and the top of the tab bar at once. Halo's first glow faded too far into the window.
+- Rules out: looks that put two highlights along the top edge, and a wide, soft edge glow.
+- Mockups are in `docs/dev/specs/effect-mockups/`. Sheet 2 shows the superseded Whisper and Halo.

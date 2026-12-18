@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Plumage preset demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#15171b;color:#eceef1;font:14px/1.45 system-ui,sans-serif;padding:22px}
+h1{font-size:21px;margin:0 0 4px}p{margin:0 0 16px;color:#a3abb5}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+button{font:inherit;color:inherit;background:#23272e;border:1px solid #363c46;border-radius:8px;padding:6px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#eceef1;color:#15171b;border-color:#eceef1}button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-bottom:18px}
+.sw button{border:0;padding:9px 10px;text-align:left;font-weight:600}.sw button small{display:block;font-weight:400}
+.sw button[aria-pressed=true]{outline:3px solid #fff;outline-offset:2px}
+#one{max-width:1000px}#all{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}#all b{display:block;margin-top:6px}
+.f{position:relative;width:100%;aspect-ratio:1000/600;overflow:hidden;border-radius:10px;container-type:inline-size;box-shadow:0 8px 26px #0007}
+.w{position:absolute;inset:0;font-size:1.35cqw;line-height:1.5;display:grid;grid-template:6.4% 1fr/4.4% 21% 1fr 18%;background:var(--n);color:var(--t)}
+.w>*{overflow:hidden}.w .tb{display:flex;align-items:center;gap:1em;padding:0 1em;background:var(--s);border-right:1px solid var(--l)}
+.w .dots{position:absolute;left:1.2%;top:2.4%;display:flex;gap:.55cqw;z-index:2}.w .dots i{width:1cqw;height:1cqw;border-radius:50%}
+.w .tab{align-self:end;background:var(--n);color:var(--t);border-radius:.7em .7em 0 0;padding:.35em 2.4em .35em 1em}
+.w .side{background:var(--s);padding:1em 1.2em;border-right:1px solid var(--l);position:relative}.w .side div{padding:.25em .6em;border-radius:.4em}.w .in{margin-left:1em}
+.w .sel{background:color-mix(in srgb,currentColor 15%,transparent)}
+.w .rib{background:var(--s);border-right:1px solid var(--l);display:flex;flex-direction:column;align-items:center;gap:1.1em;padding-top:1.4em}.w .rib i{width:1.3em;height:1.3em;border:.14em solid currentColor;border-radius:.35em}.w .rib i:nth-child(2){border-radius:50%}
+.w .v{position:absolute;left:1em;right:1em;bottom:.8em;display:flex;gap:.6em;align-items:center;font-weight:600}.w .bd{width:1.7em;height:1.7em;border-radius:.45em;display:grid;place-items:center;font-weight:700}
+.w .note{padding:2em 12%}.w h2{font-size:1.8em;margin:0 0 .5em}.w h3{font-size:1.25em;margin:1em 0 .3em}.w u{color:var(--a)}.w .c{display:inline-block;width:1em;height:1em;border-radius:.25em;background:var(--a);vertical-align:-.12em;margin-right:.5em}.w .c.o{background:none;border:.1em solid currentColor;opacity:.6}
+.w .st{position:absolute;right:0;bottom:0;background:var(--s);padding:.3em 1em;border-radius:.6em 0 0 0;font-size:.9em;z-index:2}
+.w .e{position:absolute;inset:0;pointer-events:none;border-radius:10px;z-index:3}
+</style>
+<h1>Plumage preset demo</h1><p>Click a colour, a look, or light and dark. This is a drawing of Obsidian, not the plugin running.</p>
+<div class="bar" id="looks"></div><div class="bar" id="modes"></div><div class="sw" id="sw"></div><div id="one"></div><div id="all" hidden></div>
+<script>
+const P=[["Cardinal", "#96202f"], ["Robin", "#d63a2e"], ["Rosefinch", "#f2897b"], ["Oriole", "#ec7416"], ["Kestrel", "#9c5221"], ["Canary", "#f2b705"], ["Warbler", "#8b8a22"], ["Lovebird", "#b5d43a"], ["Parakeet", "#5fa82e"], ["Quetzal", "#14804a"], ["Mallard", "#17594a"], ["Hummingbird", "#5dd0a5"], ["Peacock", "#0f9d8a"], ["Kingfisher", "#1296d4"], ["Bluebird", "#7fc1f0"], ["Jay", "#2560d6"], ["Martin", "#2c3f8c"], ["Starling", "#7448e0"], ["Roller", "#b29cf0"], ["Sunbird", "#a92fb8"], ["Turaco", "#6f2a6b"], ["Flamingo", "#e64c88"], ["Spoonbill", "#f3a8c7"], ["Heron", "#64748b"]];let S={i:17,look:'Frame',mode:'dark',view:'one'};
+const LOOKS={Ribbon:{rib:1,badge:1},Halo:{edge:'glow',badge:1},Frame:{tb:1,rib:1,st:1,badge:1},'Full plumage':{tb:1,rib:1,st:1,side:1,edge:'line',links:1}};
+const lin=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
+const lum=h=>{const[r,g,b]=lin(h);return .2126*r+.7152*g+.0722*b};
+const ink=h=>1.05/(lum(h)+.05)>=(lum(h)+.05)/.05?'#fff':'#000';
+const hex=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));
+const mix=(a,b,t)=>'#'+hex(a).map((x,i)=>Math.round(x*t+hex(b)[i]*(1-t)).toString(16).padStart(2,'0')).join('');
+function win([name,c],look,mode){const L=LOOKS[look],d=mode=='dark',s=d?'#282828':'#f6f6f6',deep=mix(c,'#000000',.86);
+ const sd=mix(deep,s,d?.45:.4),p=(on,b)=>on?`background:${b};color:${ink(b)}`:'';
+ const a=L.links?(d?mix(c,'#ffffff',lum(c)<.25?.5:.85):mix(c,'#000000',lum(c)>.2?.55:.9)):(d?'#a68af9':'#7c5cff');
+ const e=L.edge=='glow'?`box-shadow:inset 0 0 0 .3cqw ${c},inset 0 0 .6cqw .3cqw ${c}99`:L.edge?`box-shadow:inset 0 0 0 .45cqw ${c}`:'';
+ return `<div class="f"><div class="w" style="--n:${d?'#1c1c1c':'#fff'};--s:${s};--t:${d?'#dadada':'#222'};--l:${d?'#ffffff1c':'#0000001a'};--a:${a}">
+<div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+<div class="tb" style="${p(L.tb,c)};border:0"></div><div class="tb" style="${p(L.tb,c)}"></div><div class="tb" style="${p(L.tb,c)}"><span class="tab">Kitchen refit</span><span>Garden plan</span></div><div class="tb" style="${p(L.tb,c)}"></div>
+<div class="rib" style="${p(L.rib,L.side?deep:c)}"><i></i><i></i><i></i></div>
+<div class="side" style="${p(L.side,sd)}"><div>Archive</div><div>Projects</div><div class="in sel">Kitchen refit</div><div class="in">Garden plan</div><div>Journal</div><div>People</div><span class="v">${L.badge?`<span class="bd" style="${p(1,c)}">${name[0]}</span>`:''}${name}</span></div>
+<div class="note"><h2>Kitchen refit</h2>Measurements are done. Next is the worktop, see <u>Worktop samples</u>.<h3>This week</h3><span class="c"></span>Call the electrician<br><span class="c o"></span>Compare three quotes</div>
+<div class="side" style="${p(L.side,sd)}"><div>Kitchen refit</div><div class="in">This week</div></div>
+<div class="st" style="${p(L.st,L.side?deep:c)}">64 words &nbsp; 371 characters</div><div class="e" style="${e}"></div></div></div>`}
+const $=id=>document.getElementById(id);
+function btn(box,label,on,fn,style,html){const b=document.createElement('button');if(html)b.innerHTML=html;else b.textContent=label;b.setAttribute('aria-pressed',on);b.style.cssText=style||'';b.onclick=()=>{fn();draw()};box.append(b)}
+function draw(){for(const id of['looks','modes','sw'])$(id).replaceChildren();
+ for(const l in LOOKS)btn($('looks'),l,S.look==l,()=>S.look=l);
+ for(const m of['dark','light'])btn($('modes'),m=='dark'?'Dark':'Light',S.mode==m,()=>S.mode=m);
+ btn($('modes'),'Show all 24',S.view=='all',()=>S.view=S.view=='all'?'one':'all');
+ P.forEach(([n,h],i)=>btn($('sw'),n,S.i==i&&S.view=='one',()=>{S.i=i;S.view='one'},`background:${h};color:${ink(h)}`,`${n}<small>${h}</small>`));
+ $('one').hidden=S.view!='one';$('all').hidden=S.view!='all';
+ $('one').innerHTML=S.view=='one'?win(P[S.i],S.look,S.mode):'';
+ $('all').innerHTML=S.view=='all'?P.map(p=>`<div>${win(p,S.look,S.mode)}<b>${p[0]}</b></div>`).join(''):''}
+const q=new URLSearchParams(location.hash.slice(1));for(const k of['look','mode','view'])if(q.get(k))S[k]=q.get(k);if(q.get('i'))S.i=+q.get('i');
+draw();
+</script></html>
