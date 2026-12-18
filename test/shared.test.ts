@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { PRESETS } from "../src/core/presets.ts";
 import { apart, isClose, MIN_APART, randomColor } from "../src/core/random.ts";
-import { entryFor, joinSaved, othersColours, readEntry, readSaved, STALE_DAYS, writeSaved } from "../src/core/shared.ts";
+import { entryFor, joinSaved, othersColours, readEntry, readSaved, STALE_DAYS, staleKeys, writeSaved } from "../src/core/shared.ts";
 
 function seeded(seed: number) {
   return () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -109,6 +109,19 @@ test("other vaults' colours leave out this vault, stale entries and anything tha
   assert.deepEqual(othersColours(new Map(), "plumage-vault-me", NOW), []);
   // A clock put back does not hide a vault.
   assert.deepEqual(othersColours(new Map([["plumage-vault-a", entryFor("#0f9d8a", NOW)]]), null, daysAgo(30)), ["#0f9d8a"]);
+});
+
+test("only other vaults' entries older than six months are to be deleted", () => {
+  const entries = new Map([
+    ["plumage-vault-me", entryFor("#111111", daysAgo(400))],
+    ["plumage-vault-a", entryFor("#0f9d8a", daysAgo(3))],
+    ["plumage-vault-b", entryFor("#d63a2e", daysAgo(STALE_DAYS))],
+    ["plumage-vault-old", entryFor("#2560d6", daysAgo(STALE_DAYS + 1))],
+    ["plumage-vault-older", entryFor("#2560d6", daysAgo(900))],
+    ["plumage-vault-bad", "{"],
+  ]);
+  assert.deepEqual(staleKeys(entries, "plumage-vault-me", NOW), ["plumage-vault-old", "plumage-vault-older"]);
+  assert.deepEqual(staleKeys(new Map(), null, NOW), []);
 });
 
 test("the saved list is read back as written, and a damaged one is no list", () => {

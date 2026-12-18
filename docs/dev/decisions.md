@@ -7,7 +7,7 @@ Product and design decisions, newest first. Each records what was decided, why, 
 - Decision: Random avoids a colour less than 0.12 from another vault's in Oklab, where hue, lightness and strength all count. A light blue and a navy are different colours.
 - Why: the user chose it over a rule on hue alone. It leaves about 15 clearly different colours rather than about 12, and matches the presets, which already offer light and dark versions of a hue as separate colours.
 - Cost: two vaults can share a hue. Plumage darkens sidebars and fades a window that is not in use, so a light and a dark version of one hue are harder to tell apart than two hues.
-- Other choices made with it: an entry is ignored after 180 days unopened; when every colour is close to a taken one, Random draws from those furthest away rather than giving up.
+- Other choices made with it: an entry is deleted after 180 days unopened, and settings neither list other vaults' colours nor offer a button to clear them (the user tried both and chose to have none); when every colour is close to a taken one, Random draws from those furthest away rather than giving up.
 
 ## 2026-12-18: Saved colours will be shared by all vaults (PLU-8, PLU-32)
 

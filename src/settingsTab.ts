@@ -1,4 +1,4 @@
-import { type App, PluginSettingTab, type Setting, setTooltip, type SettingDefinitionItem, type SettingDefinitionRender } from "obsidian";
+import { type App, PluginSettingTab, type Setting, type SettingDefinitionItem, type SettingDefinitionRender } from "obsidian";
 import { inkFor } from "./core/colour";
 import { CHOICES, LOOK_NAMES, LOOKS, NOTHING, showing, type ElementName, type Elements, type Look } from "./core/looks";
 import type { Variation } from "./core/oklch";
@@ -94,7 +94,6 @@ export class PlumageSettingTab extends PluginSettingTab {
           this.row({ name: "Vault colour", aliases: ["hex", "rgb", "hsv", "color", "picker", "selector", "eyedropper", "random", "star", "save"] }, (setting) => this.drawColour(setting)),
           this.row({ name: "Presets", aliases: PRESETS.map((preset) => preset.name) }, (setting) => this.drawPresets(setting)),
           this.row({ name: "Saved colours", aliases: ["favourites", "favorites"] }, (setting) => this.drawFavourites(setting)),
-          this.row({ name: "Colours of your other vaults", aliases: ["taken", "used", "shared", "forget", "avoid"] }, (setting) => this.drawOthers(setting)),
         ],
       },
       {
@@ -255,35 +254,6 @@ export class PlumageSettingTab extends PluginSettingTab {
         }
       }
       grid.querySelectorAll<HTMLElement>(".plumage-swatch").forEach((button, i) => press(button, favourites[i] === color));
-    };
-  }
-
-  /** The colours Random keeps clear of, as dots: they are for looking at, and choosing one would defeat them. */
-  private drawOthers(setting: Setting): () => void {
-    const dots = setting.controlEl.createDiv({ cls: "plumage-others", attr: { role: "list" } });
-    let forget = (_none: boolean) => {};
-    setting.addButton((button) => {
-      button.setButtonText("Forget").onClick(() => this.plugin.forgetOthers());
-      forget = (none) => void button.setDisabled(none).setTooltip(none ? "" : "Forget these colours. A vault that is open, or opened later, is noticed again.");
-    });
-    let drawn: string | null = null;
-    return () => {
-      const colours = this.plugin.othersColours();
-      if (colours.join() === drawn) return;
-      drawn = colours.join();
-      setting.setDesc(
-        colours.length > 0
-          ? "Random keeps clear of these, so two vaults do not end up looking alike. A vault not opened for six months is left out."
-          : "No other vault on this computer has a Plumage colour yet. When one does, Random keeps clear of it.",
-      );
-      dots.empty();
-      for (const colour of colours) {
-        const name = presetName(colour) ?? colour;
-        const dot = dots.createSpan({ cls: "plumage-dot", attr: { role: "listitem", "aria-label": name } });
-        dot.setCssProps({ "--plumage-swatch": colour });
-        setTooltip(dot, name === colour ? colour : `${name} ${colour}`);
-      }
-      forget(colours.length === 0);
     };
   }
 
