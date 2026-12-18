@@ -4,7 +4,7 @@ import { CHOICES, LOOK_NAMES, LOOKS, NOTHING, showing, type ElementName, type El
 import type { Variation } from "./core/oklch";
 import { presetName, PRESETS } from "./core/presets";
 import type { RandomSource } from "./core/random";
-import { canSave, elementsOf, type NewVault, withFavourite, withoutFavourite } from "./core/settings";
+import { canSave, elementsOf, type NewVault } from "./core/settings";
 import { shadesFor } from "./core/shades";
 import type PlumagePlugin from "./main";
 import { readTheme } from "./painter";
@@ -190,10 +190,7 @@ export class PlumageSettingTab extends PluginSettingTab {
     setting.addButton((button) => button.setButtonText("Random").onClick(() => plugin.setRandomColor()));
     let star: (saved: boolean, preset: boolean) => void = () => {};
     setting.addExtraButton((button) => {
-      button.setIcon("star").onClick(() => {
-        const { color } = plugin.settings;
-        if (color && canSave(plugin.settings)) plugin.update({ favourites: withFavourite(plugin.settings, color).favourites });
-      });
+      button.setIcon("star").onClick(() => void plugin.saveFavourite());
       star = (saved, preset) => {
         button.setDisabled(!canSave(plugin.settings));
         button.setTooltip(saved ? "Already in your saved colours" : preset ? "Presets do not need saving" : "Save this colour");
@@ -232,7 +229,7 @@ export class PlumageSettingTab extends PluginSettingTab {
           const remove = item.createEl("button", { cls: "plumage-remove", text: "×", attr: { "aria-label": `Remove ${name}` } });
           remove.setCssProps({ "--plumage-swatch-ink": inkFor(favourite) });
           remove.addEventListener("click", () => {
-            this.plugin.update({ favourites: withoutFavourite(this.plugin.settings, favourite).favourites });
+            this.plugin.removeFavourite(favourite);
             // The button is gone, so keep keyboard users in the list.
             (grid.querySelector("button") ?? setting.settingEl).focus();
           });
