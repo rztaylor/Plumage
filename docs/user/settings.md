@@ -12,7 +12,7 @@ Open Obsidian's settings and choose **Plumage**. Changes show at once, and belon
 
 ### The colour selector
 
-Drag in the large area, move the sliders, or type RGB, HSV or hex values. Everything stays in step, and the window shows the colour as you go. The pipette picks a colour from anywhere on the screen.
+Drag in the large area, move the bars, or type RGB, HSV or hex values. The **HSV / RGB** switch chooses which three bars you get. Everything stays in step, and the window shows the colour as you go. The pipette picks a colour from anywhere on the screen.
 
 **Done** keeps the colour. **Cancel** or Escape goes back to the one you had.
 
