@@ -68,7 +68,7 @@ export class PlumageSettingTab extends PluginSettingTab {
           this.row(
             {
               name: "Random colours come from",
-              desc: "What Random picks from. Use the star to save randomly generated colours that you like, then choose Saved colours to pick only from those. With none saved, the presets are used.",
+              desc: "What Random picks from. Use the star to save randomly generated or manually entered colours that you like, then choose Saved colours to pick only from those. With none saved, the presets are used.",
               aliases: ["shuffle"],
             },
             (setting) => this.drawChoice(setting, RANDOM_NAMES, () => this.plugin.settings.randomFrom, (randomFrom) => this.plugin.update({ randomFrom })),
@@ -221,7 +221,7 @@ export class PlumageSettingTab extends PluginSettingTab {
     let drawn = "";
     return () => {
       const { color, favourites } = this.plugin.settings;
-      setting.setDesc(favourites.length > 0 ? "" : "None yet. The star beside the vault colour saves it here.");
+      setting.setDesc(favourites.length > 0 ? "" : "None yet. Use the star beside the vault colour to save colours that you like.");
       if (favourites.join() !== drawn) {
         drawn = favourites.join();
         grid.empty();
