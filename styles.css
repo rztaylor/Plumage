@@ -467,10 +467,12 @@ button.plumage-part {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: var(--text-faint);
+  background-color: var(--text-muted);
+  opacity: 0.55;
 }
 
 .plumage-dot.is-active {
+  opacity: 1;
   background-color: var(--text-normal);
 }
 
