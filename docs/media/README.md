@@ -60,4 +60,4 @@ Not checked: Windows and Linux, which draw the title bar differently.
 | 4 | Your colour, over any theme | `work-border`, `personal-minimal`, `research-things` |
 | 5 | Turn it off, nothing has changed | `personal-off-light.jpg`, `personal-on-light.jpg` |
 
-The tile on slide 1 is the Lucide feather on Peacock, until the listing's icon is chosen (PLU-27).
+The tile on slide 1 and the hero is the listing icon: the Lucide feather on purple (PLU-27, `docs/dev/listing.md`).
