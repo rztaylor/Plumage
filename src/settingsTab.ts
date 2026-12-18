@@ -258,14 +258,16 @@ export class PlumageSettingTab extends PluginSettingTab {
     };
   }
 
-  /** The colours Random keeps clear of, as dots: they are for looking at, and choosing one would defeat them. */
+  /** The colours Random keeps clear of, drawn like the presets but not as buttons: choosing one would defeat them. */
   private drawOthers(setting: Setting): () => void {
-    const dots = setting.controlEl.createDiv({ cls: "plumage-others", attr: { role: "list" } });
+    setting.settingEl.addClass("plumage-others-row");
     let forget = (_none: boolean) => {};
     setting.addButton((button) => {
       button.setButtonText("Forget").onClick(() => this.plugin.forgetOthers());
       forget = (none) => void button.setDisabled(none).setTooltip(none ? "" : "Forget these colours. A vault that is open, or opened later, is noticed again.");
     });
+    // Under the name and the button, across the whole row.
+    const chips = setting.settingEl.createDiv({ cls: "plumage-swatches plumage-others", attr: { role: "list" } });
     let drawn: string | null = null;
     return () => {
       const colours = this.plugin.othersColours();
@@ -276,12 +278,11 @@ export class PlumageSettingTab extends PluginSettingTab {
           ? "Random keeps clear of these, so two vaults do not end up looking alike. A vault not opened for six months is left out."
           : "No other vault on this computer has a Plumage colour yet. When one does, Random keeps clear of it.",
       );
-      dots.empty();
+      chips.empty();
       for (const colour of colours) {
-        const name = presetName(colour) ?? colour;
-        const dot = dots.createSpan({ cls: "plumage-dot", attr: { role: "listitem", "aria-label": name } });
-        dot.setCssProps({ "--plumage-swatch": colour });
-        setTooltip(dot, name === colour ? colour : `${name} ${colour}`);
+        const chip = chips.createDiv({ cls: "plumage-chip", text: presetName(colour) ?? colour, attr: { role: "listitem" } });
+        chip.setCssProps({ "--plumage-swatch": colour, "--plumage-swatch-ink": inkFor(colour) });
+        if (presetName(colour)) setTooltip(chip, colour);
       }
       forget(colours.length === 0);
     };

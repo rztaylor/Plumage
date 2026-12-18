@@ -821,15 +821,34 @@ button.plumage-part {
   background-color: var(--plumage-swatch);
 }
 
-/* The colours of other vaults, beside the button that forgets them. */
-.plumage-others {
-  display: flex;
-  flex: none;
+/* The colours of other vaults: chips like the presets, under the row's name and its button. */
+.plumage-others-row {
   flex-wrap: wrap;
-  justify-content: flex-end;
-  max-width: 12em;
-  gap: var(--size-4-1);
-  font-size: var(--font-ui-large);
+  row-gap: var(--size-4-3);
+}
+
+/* Without this the description claims a whole line and pushes the button under it. */
+.plumage-others-row .setting-item-info {
+  flex-basis: 0;
+}
+
+.plumage-others-row .setting-item-control {
+  flex: none;
+}
+
+.plumage-others {
+  flex: none;
+}
+
+.plumage-chip {
+  display: flex;
+  align-items: center;
+  height: var(--input-height);
+  padding: 0 var(--size-4-3);
+  border-radius: var(--button-radius);
+  background-color: var(--plumage-swatch);
+  color: var(--plumage-swatch-ink);
+  font-size: var(--font-ui-small);
 }
 
 .plumage-note {
