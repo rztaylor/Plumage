@@ -6,7 +6,7 @@ All notable changes are recorded here. Format follows Keep a Changelog.
 
 ### Added
 
-- Random colours, and the colour a new vault is given automatically, keep clear of the colours your other vaults on this computer already use. Plumage's settings show those colours, and Forget clears them. A vault not opened for six months is left out.
+- Random colours, and the colour a new vault is given automatically, keep clear of the colours your other vaults on this computer already use. A vault not opened for six months is forgotten, so its colour is free again.
 - Saved colours are now one list shared by every vault on this computer. The colours each vault had saved join it the first time the vault opens.
 
 ### Changed

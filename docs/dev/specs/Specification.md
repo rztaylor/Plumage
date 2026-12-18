@@ -59,7 +59,7 @@ Obsidian installs plugins per vault, so Plumage can only colour vaults where it 
 
 ## Settings
 
-1. **Colour:** on or off, where random colours come from, current colour, presets, saved colours, and the colours of the user's other vaults with a button to forget them. The random source comes before the colour, so it is seen before Random is pressed.
+1. **Colour:** on or off, where random colours come from, current colour, presets and saved colours. The random source comes before the colour, so it is seen before Random is pressed.
 2. **Look:** the four looks and Custom, each with a small picture in the vault's colour.
 3. **Parts of the window:** shown only while the look is Custom. One card per element, with a picture of that element alone, its current choice, and a dot per choice. Pressing a card steps to the next choice; a card that is not off has a border, and one that is off draws its element in grey.
 4. **Adjustments:** variation (only while a sidebar is coloured), dim when not focused.
@@ -103,8 +103,8 @@ Built in 1.1.0 (PLU-32), on the findings of the trial recorded below.
 
 - **Colours in use.** A coloured vault keeps an entry, `plumage-vault-<id>`, in the storage all vault windows share: `{"color": "#rrggbb", "seen": "yyyy-mm-dd"}`. It is written when the vault opens and when its colour changes, and removed while the vault has no colour or its colours are off. Each vault writes only its own entry.
 - **Random keeps clear.** Random and the automatic colour for a vault without one do not pick a colour close to another vault's. Close means less than 0.12 apart in Oklab (`MIN_APART`), which counts hue, lightness and strength: about 15 colours fit that far from each other. From presets and saved colours, the close ones are left out of the draw. If every colour is close to a taken one, the draw is from those furthest from the taken ones.
-- **Seen at once.** The entries are read afresh at each draw, and a `storage` event brings an open settings page up to date, so no vault needs a restart.
-- **Stale entries.** An entry not refreshed for 180 days is ignored. Forget, in settings, removes every other vault's entry; an open vault that sees its entry removed writes it again.
+- **Seen at once.** The entries are read afresh at each draw, and a `storage` event brings the saved colours in an open settings page up to date, so no vault needs a restart.
+- **Stale entries.** An entry not refreshed for 180 days is ignored, and deleted by the next vault to open. This is the one case where a vault removes another's entry; a vault that was only away writes its entry again when it opens. There is no list of other vaults' colours in settings and no button to clear them: the user chose to have none. An open vault that sees its own entry removed writes it again.
 - **Saved colours.** One list, `plumage-saved`: `{"id": "...", "colours": [...]}`. A vault remembers, in its own per-computer storage (`app.saveLocalStorage`), the id of the list it has joined. Opening with a list it has joined, it takes the list as it is, so a colour removed elsewhere stays removed. Meeting a list it has not joined (the first open after upgrading, or after the store was emptied), it adds its own saved colours to it. With no list, it starts one from its own. Each vault keeps a copy in `data.json`, which is what makes losing the store harmless.
 - **Synced settings.** A `data.json` that arrives from another computer does not replace the saved colours shown, and showing the shared list is not written back, so two computers that sync the file do not correct each other in turn.
 - **Without the store.** If storage cannot be read or written, or Obsidian does not say which vault this is, nothing is shared: Random draws as it did in 1.0, saved colours stay in the vault, and no error is shown.

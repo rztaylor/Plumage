@@ -821,17 +821,6 @@ button.plumage-part {
   background-color: var(--plumage-swatch);
 }
 
-/* The colours of other vaults, beside the button that forgets them. */
-.plumage-others {
-  display: flex;
-  flex: none;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  max-width: 12em;
-  gap: var(--size-4-1);
-  font-size: var(--font-ui-large);
-}
-
 .plumage-note {
   margin-inline-start: auto;
   color: var(--text-muted);

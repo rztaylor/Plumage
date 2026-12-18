@@ -81,7 +81,7 @@ A vault's settings are in the vault, in Plumage's `data.json`. So that your vaul
 - **Each vault's colour and the day it was last open**, so Random in another vault can pick something different. Not the vault's name or where it is.
 - **Your saved colours**, so a colour saved in one vault is there in the others.
 
-Plumage never reads another vault's files, and nothing leaves the computer. Other plugins in your vaults could read these notes, which is why they hold only colours and a date. A vault not opened for six months is left out, and **Forget** in Plumage's settings clears the other vaults' colours at any time. If the notes are lost, each vault writes its own again when it next opens.
+Plumage never reads another vault's files, and nothing leaves the computer. Other plugins in your vaults could read these notes, which is why they hold only colours and a date. A vault not opened for six months is forgotten: its note is deleted, so a vault you no longer have does not hold on to its colour. If the notes are lost, each vault writes its own again when it next opens.
 
 ## Manual install
 

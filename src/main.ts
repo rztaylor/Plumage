@@ -34,6 +34,7 @@ export default class PlumagePlugin extends Plugin {
     workspace.onLayoutReady(() => {
       this.painter.add(workspace.containerEl.doc);
       workspace.iterateAllLeaves((leaf) => this.painter.add(leaf.view.containerEl.doc));
+      this.sharing.forgetStale();
       this.sharing.announce(this.settings);
       this.colourNewVault(onOpen(data));
     });
@@ -60,10 +61,10 @@ export default class PlumagePlugin extends Plugin {
   private otherVaultChanged(event: StorageEvent) {
     const what = this.sharing.changed(event);
     if (what === "nothing") return;
-    // Our note was removed, by Forget in another vault or by hand, and this vault still has its colour.
+    // Our note was removed, by hand or with the whole store, and this vault still has its colour.
     if (what === "own") this.sharing.announce(this.settings);
-    const saved = what === "colours" ? null : this.sharing.joinSaved(this.settings.favourites);
-    if (saved && saved.join() !== this.settings.favourites.join()) {
+    const saved = this.sharing.joinSaved(this.settings.favourites);
+    if (saved.join() !== this.settings.favourites.join()) {
       // Kept in this vault's file too, so the colours survive if the shared list is lost.
       this.settings = { ...this.settings, favourites: saved };
       this.save();
@@ -105,17 +106,6 @@ export default class PlumagePlugin extends Plugin {
     const color = randomColor({ source, favourites, current, taken: this.sharing.taken() });
     this.update({ color, on: true });
     return color;
-  }
-
-  /** The colours other vaults on this computer use, which a random colour keeps clear of. */
-  othersColours(): string[] {
-    return this.sharing.taken();
-  }
-
-  /** Forgets the colours of other vaults. Those that are open say theirs again at once. */
-  forgetOthers() {
-    this.sharing.forgetOthers();
-    this.refresh();
   }
 
   /** Adds the vault's colour to the saved colours, for every vault. Returns false, changing nothing, if it has none or it cannot be saved. */

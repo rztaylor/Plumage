@@ -1,6 +1,6 @@
 import type { App } from "obsidian";
 import type { Settings } from "./core/settings";
-import { ENTRY_PREFIX, entryFor, joinSaved, othersColours, readSaved, SAVED_KEY, writeSaved } from "./core/shared";
+import { ENTRY_PREFIX, entryFor, joinSaved, othersColours, readSaved, SAVED_KEY, staleKeys, writeSaved } from "./core/shared";
 import { sharedStore, vaultId } from "./obsidian";
 
 /** Where this vault remembers, on this computer only, which shared list of saved colours it has joined. */
@@ -37,11 +37,9 @@ export class Sharing {
     return othersColours(sharedStore.all(ENTRY_PREFIX), this.own, new Date());
   }
 
-  /** Forgets every other vault's colour. A vault that is open notes its colour again at once. */
-  forgetOthers() {
-    for (const key of sharedStore.all(ENTRY_PREFIX).keys()) {
-      if (key !== this.own) sharedStore.remove(key);
-    }
+  /** Deletes the entries of vaults not opened for six months, so a vault that is gone does not hold its colour for ever. */
+  forgetStale() {
+    for (const key of staleKeys(sharedStore.all(ENTRY_PREFIX), this.own, new Date())) sharedStore.remove(key);
   }
 
   /**
@@ -69,12 +67,12 @@ export class Sharing {
   }
 
   /** What another vault changed, if the event is one of ours. Our own changes do not come back as events. */
-  changed(event: StorageEvent): "nothing" | "colours" | "saved" | "own" {
+  changed(event: StorageEvent): "nothing" | "saved" | "own" {
     if (!sharedStore.owns(event)) return "nothing";
     // No key means the whole store was emptied.
     if (event.key === null) return "own";
     if (event.key === SAVED_KEY) return "saved";
-    if (event.key === this.own) return event.newValue === null ? "own" : "nothing";
-    return event.key.startsWith(ENTRY_PREFIX) ? "colours" : "nothing";
+    // Another vault's colour needs nothing done: the colours are read afresh at each random draw.
+    return event.key === this.own && event.newValue === null ? "own" : "nothing";
   }
 }

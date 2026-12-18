@@ -9,7 +9,7 @@ import { parseHex } from "./colour.ts";
 export const ENTRY_PREFIX = "plumage-vault-";
 export const SAVED_KEY = "plumage-saved";
 
-/** A vault not opened for this long no longer keeps its colour to itself: it was probably deleted or moved. */
+/** A vault not opened for this long is forgotten: it was probably deleted or moved. If it opens again it says its colour again. */
 export const STALE_DAYS = 180;
 
 const DAY = 86400000;
@@ -44,6 +44,15 @@ export function othersColours(entries: ReadonlyMap<string, string>, own: string 
     if (entry && today - Date.parse(entry.seen) <= STALE_DAYS * DAY) colours.add(entry.color);
   }
   return [...colours];
+}
+
+/** The keys of other vaults' entries that are older than `STALE_DAYS`, to be deleted. Anything unreadable is left alone: it may not be ours. */
+export function staleKeys(entries: ReadonlyMap<string, string>, own: string | null, now: Date): string[] {
+  const today = Date.parse(now.toISOString().slice(0, 10));
+  return [...entries].filter(([key, raw]) => {
+    const entry = key === own ? null : readEntry(raw);
+    return entry !== null && today - Date.parse(entry.seen) > STALE_DAYS * DAY;
+  }).map(([key]) => key);
 }
 
 /** The saved colours every vault shares. `id` names this list, so a vault can tell a list it has joined from a new one. */
