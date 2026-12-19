@@ -7,10 +7,11 @@ All notable changes are recorded here. Format follows Keep a Changelog.
 ### Fixed
 
 - A window opened from a note keeps its own shade: full colour while it has focus and faded while it does not. Before, it could take the main window's shade whenever focus moved between them.
+- The Settings window is left alone. Before, on Windows, the strip behind its window buttons took the vault's colour and the rest of its title bar did not.
 
 ### Changed
 
-- Checked on Windows 11. Every look works with Obsidian's default frame style. The native frame's title bar is drawn by Windows and keeps its own colour. Known bugs: with the Obsidian frame style the row with the window title stays grey, and the Settings window's title bar is coloured only behind its buttons. Linux has not been checked.
+- Checked on Windows 11. Every look works with Obsidian's default frame style. The native frame's title bar is drawn by Windows and keeps its own colour. Known bug: with the Obsidian frame style the row with the window title stays grey. Linux has not been checked.
 
 ## [1.1.0] - 2026-12-18
 
