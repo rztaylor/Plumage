@@ -4,6 +4,8 @@ All notable changes are recorded here. Format follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-19
+
 ### Fixed
 
 - A note opened in its own window now fades and brightens on its own: full colour while you work in it, faded while you work elsewhere. Before, it could take the main window's shade as you moved between the two.
