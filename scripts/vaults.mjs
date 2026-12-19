@@ -10,7 +10,7 @@
 //   npm run vaults                      after npm run build
 //   npm run vaults -- --watch           copy again whenever a file changes (with npm run dev)
 //   npm run vaults -- --copy | --link   choose copies or links on any platform
-import { copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync, readlinkSync, rmSync, symlinkSync, watch } from "node:fs";
+import { copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync, readlinkSync, renameSync, rmSync, symlinkSync, watch } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
@@ -52,8 +52,11 @@ function install(file, vault) {
   const current = entry(dest);
   if (link) {
     if (current?.isSymbolicLink() && resolve(dirname(dest), readlinkSync(dest)) === source) return "linked";
-    if (current) rmSync(dest);
-    symlinkSync(target, dest, "file");
+    // Make the link beside the file, then move it over: if links are not allowed, the file stays as it was.
+    const temp = `${dest}.plumage-new`;
+    rmSync(temp, { force: true });
+    symlinkSync(target, temp, "file");
+    renameSync(temp, dest);
     return "linked";
   }
   if (current?.isSymbolicLink()) rmSync(dest);
