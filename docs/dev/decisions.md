@@ -2,6 +2,13 @@
 
 Product and design decisions, newest first. Each records what was decided, why, and what it rules out.
 
+## 2026-12-19: Plumage's classes go on the html element too (PLU-51)
+
+- Decision: the painter puts the `plumage` classes on each window's `<html>` element, beside the values. `styles.css` selects `:root.plumage… > body`, so every rule still reaches the body and what is inside it, and the edge is still the body's `::after`.
+- Why: Obsidian copies the main window's body classes into the Settings window, which Plumage does not paint. With the classes on the body, the Settings window took Plumage's rules without its values, which on Windows coloured only the strip behind its window buttons. On `<html>` nothing is copied, so the Settings window is left alone on every system.
+- Checked: on macOS every look, in light and dark, focused and unfocused, is identical to the pixel to how it was before.
+- Rules out: any Plumage class or value on the body.
+
 ## 2026-12-19: A window's colour values go on its html element (PLU-49)
 
 - Decision: the painter sets Plumage's `--plumage-*` values on each window's `<html>` element, not on its body.
