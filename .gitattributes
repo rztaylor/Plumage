@@ -1,0 +1,17 @@
+# Text files are stored and checked out with LF on every platform, whatever core.autocrlf says. Obsidian
+# writes the vaults' files with LF, so a CRLF checkout on Windows would show them as changed.
+* text=auto eol=lf
+
+# Binary files: never converted or diffed as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+
+# Third-party themes in the demo vaults are checked out byte for byte as committed (Minimal has CRLF),
+# so they never differ from what their authors published.
+media-vaults/*/.obsidian/themes/** -text

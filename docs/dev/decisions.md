@@ -2,6 +2,13 @@
 
 Product and design decisions, newest first. Each records what was decided, why, and what it rules out.
 
+## 2026-12-19: The vaults get the plugin from a script, not from committed links (PLU-52)
+
+- Decision: no plugin file is committed inside a vault. `npm run vaults` (`scripts/vaults.mjs`) puts `main.js`, `manifest.json` and `styles.css` into `test-vault` and each media vault: relative symbolic links on macOS and Linux, copies on Windows. `.gitattributes` checks out every text file with LF, and the demo vaults' third-party themes byte for byte.
+- Why: the media vaults' `manifest.json` and `styles.css` were committed as symbolic links. With `core.symlinks` off, Windows' default, Git writes them as small text files holding the link's path, and Obsidian cannot load the plugin; real links need Developer Mode or an administrator. `main.js` had to be linked by hand anyway, since it is not committed. With `core.autocrlf` on, the vaults' files came out with CRLF, which Obsidian saved back as LF, so they showed as changed.
+- Cost: on a clone made before this, pulling deletes the media vaults' two committed links; `npm run vaults` makes them again, with `main.js` beside them. On Windows the copies go stale after a build, so run it again or use `--watch`.
+- Rules out: committing links or copies of the plugin inside a vault.
+
 ## 2026-12-19: Plumage's classes go on the html element too (PLU-51)
 
 - Decision: the painter puts the `plumage` classes on each window's `<html>` element, beside the values. `styles.css` selects `:root.plumage… > body`, so every rule still reaches the body and what is inside it, and the edge is still the body's `::after`.
