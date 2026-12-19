@@ -64,8 +64,11 @@ try {
   for (const f of ["src", "tsconfig.json", "manifest.json", "LICENSE"]) cpSync(join(root, f), join(dir, f), { recursive: true });
   for (const f of TOOLS) cpSync(join(root, "scripts", "obsidian-lint", f), join(dir, f));
   console.log(`Installing the lint tools in ${dir} …`);
-  execFileSync(npm, ["ci", "--ignore-scripts", "--silent", "--no-audit", "--no-fund"], { cwd: dir, stdio: "inherit" });
-  const run = spawnSync(join(dir, "node_modules", ".bin", "eslint"), ["src"], { cwd: dir, stdio: "inherit" });
+  // Windows runs npm.cmd only through a shell (Node refuses .cmd files without one); the arguments are fixed.
+  execFileSync(npm, ["ci", "--ignore-scripts", "--silent", "--no-audit", "--no-fund"], { cwd: dir, stdio: "inherit", shell: process.platform === "win32" });
+  // Run eslint's own entry with this node, not node_modules/.bin/eslint, which is a shell script on Windows.
+  const run = spawnSync(process.execPath, [join(dir, "node_modules", "eslint", "bin", "eslint.js"), "src"], { cwd: dir, stdio: "inherit" });
+  if (run.error) throw run.error;
   process.exitCode = strict ? 1 : (run.status ?? 1);
 } finally {
   if (keep) console.log(`Scratch folder kept: ${dir}`);
