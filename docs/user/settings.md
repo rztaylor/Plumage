@@ -14,7 +14,7 @@ Window menus, the Dock and window switchers list each window by its title and cu
 - **Random colours come from:** what **Random** picks from. **Any colour** is the default. **Presets & Saved** keeps to the presets and the colours you saved. Either way, Random keeps clear of the colours your other vaults use, so two vaults do not end up looking alike. The colour a vault gets automatically when it has none does the same. A colour counts as taken when it looks much the same: a light blue and a navy are different, two mid blues are not. Once your vaults have used up every clearly different colour, Random picks the one furthest from them all. A vault that has not been opened for six months is forgotten, so its colour is free again.
 - **Vault colour:** choose a preset or saved colour below, click the colour to open the colour selector and pick your own, or press **Random**. The star saves a colour of your own; it is greyed out for a preset or a colour that is already saved. A preset or saved colour that is in use has a border.
 - **Presets:** 24 colours named after birds.
-- **Saved colours:** colours you kept with the star. Press × to remove one. Every vault on this computer shows the same list: save or remove a colour in one vault and the others follow at once. The first time a vault opens with this version, the colours it had saved join the list.
+- **Saved colours:** colours you kept with the star. Press × to remove one. Every vault on this computer shows the same list: save or remove a colour in one vault and the others follow at once. The first time a vault opens with Plumage 1.1.0 or later, the colours it had saved join the list.
 
 Only vaults on this computer, in the same copy of Obsidian, see each other. The [README](https://github.com/rztaylor/Plumage/blob/main/README.md#what-plumage-stores-on-this-computer) says what is stored for this.
 
@@ -37,6 +37,8 @@ By keyboard, Tab moves between controls and the arrow keys change a value. Hold 
 | Custom | Your own mix |
 
 If the parts a look colours are hidden, a note under the looks says so.
+
+On Windows, Obsidian offers three window frame styles (Appearance, Window frame style). With Hidden, the default, and Obsidian frame, the title bar takes the vault's colour. With Native frame, Windows draws the title bar itself, so it keeps the Windows colour; the parts below it are still coloured.
 
 ## Parts of the window
 
