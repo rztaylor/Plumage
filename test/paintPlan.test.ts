@@ -97,3 +97,23 @@ test("the stylesheet has a rule for every class and uses every property", () => 
   for (const name of PAINT_CLASSES) assert.match(css, new RegExp(`\\.${name}(?![\\w-])`), `no rule for .${name}`);
   for (const name of PAINT_PROPS) assert.match(css, new RegExp(`var\\(${name}(?![\\w-])`), `${name} is never used`);
 });
+
+test("the title bar colours the whole title row of the Obsidian frame style, and only that style's", () => {
+  const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selectors, body]) => ({
+    selectors: selectors.split(",").map((s) => s.trim()),
+    body,
+  }));
+  const row = ":root.plumage.plumage.plumage.plumage.plumage.plumage.plumage-title-bar > body.is-frameless:not(.is-hidden-frameless) .titlebar";
+  const has = (declaration: RegExp) => rules.some((r) => r.selectors.includes(row) && declaration.test(r.body));
+  assert.ok(has(/--plumage-bg:\s*var\(--plumage-title-bar-bg\)/), "the title row does not take the title bar's shades");
+  assert.ok(has(/background:\s*var\(--plumage-bg\)\s*!important/), "the title row's background is not painted");
+  assert.ok(has(/--titlebar-text-color:\s*var\(--plumage-ink\)/), "the window title does not use the ink colour");
+  assert.ok(has(/--titlebar-text-color-focused:\s*var\(--plumage-ink\)/), "the focused window title does not use the ink colour");
+  // With the Hidden frame style, .titlebar is a transparent layer over the tab row: painting it would cover the tabs.
+  for (const r of rules) {
+    for (const s of r.selectors) {
+      if (/\.titlebar(?![\w-])/.test(s)) assert.match(s, /body\.is-frameless:not\(\.is-hidden-frameless\) \.titlebar$/, `${s} reaches the Hidden frame style`);
+    }
+  }
+});
