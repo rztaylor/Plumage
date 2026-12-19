@@ -6,13 +6,13 @@ All notable changes are recorded here. Format follows Keep a Changelog.
 
 ### Fixed
 
-- A window opened from a note keeps its own shade: full colour while it has focus and faded while it does not. Before, it could take the main window's shade whenever focus moved between them.
-- The Settings window is left alone. Before, on Windows, the strip behind its window buttons took the vault's colour and the rest of its title bar did not.
-- With the Obsidian frame style, the whole title row, window title included, takes the vault's colour in Frame, Full plumage and a custom mix with the title bar. Before, on Windows, it stayed grey and only the window buttons were coloured.
+- A note opened in its own window now fades and brightens on its own: full colour while you work in it, faded while you work elsewhere. Before, it could take the main window's shade as you moved between the two.
+- Obsidian's Settings window is no longer coloured. Before, on Windows, the strip behind its minimise, maximise and close buttons took the vault's colour while the rest of its title bar stayed grey.
+- With Obsidian's own window frame (Appearance, Window frame style: Obsidian frame), the whole top row, window title included, now takes the vault's colour. Before, on Windows, it stayed grey and only the window buttons were coloured.
 
 ### Changed
 
-- Checked on Windows 11. Every look works with each of Obsidian's frame styles. The native frame's title bar is drawn by Windows and keeps its own colour. Linux has not been checked.
+- Plumage is now checked on Windows 11 as well as macOS. Every look works with each window frame style. With the Native frame, Windows draws the title bar itself, so it keeps the Windows colour. Linux has not been checked yet.
 
 ## [1.1.0] - 2026-12-18
 
@@ -40,7 +40,7 @@ All notable changes are recorded here. Format follows Keep a Changelog.
 
 ### Fixed
 
-- Plumage passes the community directory's release check. The pictures in Plumage's settings and the way it reads your theme's colours now style elements through CSS, as the directory requires; nothing you see changes.
+- Plumage passes the community directory's release check. Nothing you see changes.
 
 ## [1.0.0] - 2026-12-18
 
