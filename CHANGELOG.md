@@ -4,6 +4,10 @@ All notable changes are recorded here. Format follows Keep a Changelog.
 
 ## [Unreleased]
 
+### Changed
+
+- Checked on Windows 11. Every look works with Obsidian's default frame style. The native frame's title bar is drawn by Windows and keeps its own colour. Known bugs: with the Obsidian frame style the row with the window title stays grey, the Settings window's title bar is coloured only behind its buttons, and a popout window can show the main window's shade. Linux has not been checked.
+
 ## [1.1.0] - 2026-12-18
 
 ### Added

@@ -82,7 +82,7 @@ The default theme and the 20 most downloaded community themes, in light and dark
 ## Known limits
 
 - **Desktop only.** Plumage has not been tried on phones or tablets yet.
-- **Checked on macOS.** Windows and Linux draw the title bar their own way and have not been checked yet. If something looks wrong there, please [open an issue](https://github.com/rztaylor/Plumage/issues) with a screenshot.
+- **Checked on macOS and Windows 11.** On Windows, the native frame style's title bar is drawn by Windows, so Plumage cannot colour it. With the Obsidian frame style, the row with the window title stays grey, and a popout window can show the main window's shade; both are known bugs. Linux has not been checked yet. If something looks wrong, please [open an issue](https://github.com/rztaylor/Plumage/issues) with a screenshot.
 - **Needs Obsidian 1.13 or later.**
 - **Each vault has its own look.** A new vault doesn't know the look you chose elsewhere. Saved colours and the title order are shared, and Random avoids your other vaults' colours, but only between vaults on the same computer.
 - **The title order** changes the main window and popout windows. Obsidian's separate Settings window keeps its own title.
