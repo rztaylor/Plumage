@@ -2,6 +2,12 @@
 
 Product and design decisions, newest first. Each records what was decided, why, and what it rules out.
 
+## 2026-12-19: A window's colour values go on its html element (PLU-49)
+
+- Decision: the painter sets Plumage's `--plumage-*` values on each window's `<html>` element, not on its body.
+- Why: Obsidian copies the main window's body `style` attribute into popout windows and the Settings window whenever it changes. With the values on the body, every repaint of the main window gave a popout the main window's shade, faded while it had focus. Obsidian does not copy the `<html>` style. Checked on macOS and seen on Windows 11.
+- Rules out: putting per-window values on the body. Body classes are copied too, so anything that must differ between windows cannot be a body class either.
+
 ## 2026-12-18: Keep the shared storage the directory's scan remarks on (PLU-47)
 
 - Decision: Plumage keeps using the browser's local storage, directly, for what vaults share: each vault's colour and the day it was last open, the saved colours, and the order of names in window titles. Settings stay in the vault's `data.json`.

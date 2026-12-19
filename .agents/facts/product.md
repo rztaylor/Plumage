@@ -12,4 +12,4 @@ Released: 1.0.x, desktop only, tested on macOS (see `.agents/facts/release.md`).
 
 Built for 1.1.0 (PLU-32): random colours avoid the colours of other vaults on the same computer, and saved colours are shared between them. Also for 1.1.0 (PLU-42): an option to put the vault's name first in window titles, an extra that stays off the listing's slides.
 
-Checked on Windows 11 (PLU-48): works with the default frame style, with known bugs in the Obsidian frame style, the Settings window and popouts. Next: listing in the community directory (PLU-30), and checking Linux. Phones and tablets come later, after a check on a real device.
+Checked on Windows 11 (PLU-48): works with the default frame style, with known bugs in the Obsidian frame style and the Settings window. Next: listing in the community directory (PLU-30), and checking Linux. Phones and tablets come later, after a check on a real device.
