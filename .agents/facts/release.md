@@ -10,4 +10,4 @@
 - Rehearse a release without publishing: push the commit to the `release-dry-run` branch (`git push -f origin HEAD:release-dry-run`). The workflow runs every step for `manifest.json`'s version, reports version and changelog problems without stopping, and creates no release. Delete the branch afterwards.
 - CI and the release workflow print the release files' SHA-256; compare with a local `npm run build` to confirm the build is reproducible.
 - Keep the build reproducible: no dates, absolute paths or random ids in the bundle.
-- Release testing for 1.0.0 was on macOS only; the release notes say so. Windows 11 was checked on 1.1.0 (PLU-48, `docs/dev/evidence/windows-check/`). Linux is not checked.
+- Release testing for 1.0.0 was on macOS only; the release notes say so. Windows 11 was checked on 1.1.0 (PLU-48, `docs/dev/windows-check.md`). Linux is not checked.
