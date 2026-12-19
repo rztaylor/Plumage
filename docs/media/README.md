@@ -47,7 +47,7 @@ In `listing/captures/`. Default theme unless the table says otherwise.
 |---|---|---|
 | `hero.jpg` | The README's hero, 1800 by 600, in three columns: three vaults each in its own colour; one headline joining slides 1 and 2, with the 24 presets; the four looks | `hero.html`, from the three `*-frame-dark.jpg` and the four look captures of slide 2 |
 
-Not checked: Linux. These media were captured on macOS. Windows is checked separately, in `docs/dev/evidence/windows-check/` (PLU-48).
+Not checked: Linux. These media were captured on macOS. Windows is checked separately, in `docs/dev/windows-check.md` (PLU-48).
 
 ## Listing slides
 

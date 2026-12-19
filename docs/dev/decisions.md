@@ -2,6 +2,12 @@
 
 Product and design decisions, newest first. Each records what was decided, why, and what it rules out.
 
+## 2026-12-19: Evidence stays on the ticket, not in the repository (PLU-54)
+
+- Decision: screenshots and logs that show a check was done go on the ticket. The repository keeps a written record only where it lasts beyond the ticket, such as `docs/dev/theme-check.md` and `docs/dev/windows-check.md`. A machine without the board hands evidence over on an `evidence/PLU-xx` branch that is never merged.
+- Why: the Windows checks (PLU-48, PLU-50, PLU-51, PLU-52) committed 170 files, 5 MB, to `docs/dev/evidence/` because that machine cannot reach the board. They were removed; git history still holds them.
+- Rules out: committing screenshots as evidence.
+
 ## 2026-12-19: The vaults get the plugin from a script, not from committed links (PLU-52)
 
 - Decision: no plugin file is committed inside a vault. `npm run vaults` (`scripts/vaults.mjs`) puts `main.js`, `manifest.json` and `styles.css` into `test-vault` and each media vault: relative symbolic links on macOS and Linux, copies on Windows. `.gitattributes` checks out every text file with LF, and the demo vaults' third-party themes byte for byte.
