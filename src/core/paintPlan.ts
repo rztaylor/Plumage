@@ -4,9 +4,9 @@ import { elementsOf, type Settings } from "./settings.ts";
 import { shadesFor, SURFACE_NAMES, type Surface, type Theme } from "./shades.ts";
 
 export interface PaintPlan {
-  /** Classes for the window's body. */
+  /** Classes for the window's <html> element. */
   classes: string[];
-  /** Custom properties for the window's body. */
+  /** Custom properties for the window's <html> element. */
   props: Record<string, string>;
 }
 

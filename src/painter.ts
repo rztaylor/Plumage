@@ -43,17 +43,18 @@ export class Painter {
     if (!state) return;
     const plan = paintPlan(this.settings(), () => readTheme(doc), doc.body.hasClass("is-focused"));
     if (!plan) return;
-    // The values go on <html>, not <body>: Obsidian copies the main window's body style into popout and Settings
-    // windows whenever it changes, which would give them the main window's shade. Classes may be copied; values not.
+    // Everything goes on <html>, not <body>: Obsidian copies the main window's body classes and style into popout and
+    // Settings windows whenever they change, which would colour the Settings window and give popouts the wrong shade.
     doc.documentElement.setCssProps(plan.props);
-    doc.body.addClasses(plan.classes);
+    doc.documentElement.addClasses(plan.classes);
     state.applied = Object.keys(plan.props);
   }
 
   private clear(doc: Document) {
     const applied = this.windows.get(doc)?.applied ?? [];
     doc.documentElement.setCssProps(Object.fromEntries(applied.map((prop) => [prop, ""])));
-    doc.body.removeClasses([...doc.body.classList].filter((name) => name === "plumage" || name.startsWith("plumage-")));
+    const html = doc.documentElement;
+    html.removeClasses([...html.classList].filter((name) => name === "plumage" || name.startsWith("plumage-")));
   }
 }
 
