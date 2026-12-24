@@ -4,6 +4,8 @@ All notable changes are recorded here. Format follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-24
+
 ### Fixed
 
 - Pressing Escape in the colour selector's eyedropper no longer shows "Could not pick a colour from the screen." It did when the selector was opened from Plumage's settings or in a note's own window, although nothing had gone wrong.
