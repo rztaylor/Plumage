@@ -1,4 +1,5 @@
 import { Modal, Notice, Setting } from "obsidian";
+import { isCancelled } from "./core/cancelled";
 import { channels, inkFor, parseHex, toHex } from "./core/colour";
 import { pickHex, pickHsv, readNumber, type Picked } from "./core/hsv";
 import { presetName } from "./core/presets";
@@ -221,7 +222,7 @@ export class ColourSelector extends Modal {
             if (hex) this.pick(pickHex(hex, this.picked.hsv));
           } catch (error) {
             // Pressing Escape ends it too, and needs no message.
-            if (!(error instanceof DOMException && error.name === "AbortError")) new Notice("Could not pick a colour from the screen.");
+            if (!isCancelled(error)) new Notice("Could not pick a colour from the screen.");
           }
         }),
       );
