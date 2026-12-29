@@ -8,8 +8,8 @@
 
 ## Direction
 
-Released: 1.0.x, desktop only, tested on macOS (see `.agents/facts/release.md`). Built as the spec describes: presets, saved and random colours, the colour selector, the looks Halo, Ribbon, Frame (the default) and Full plumage, and a custom mix. Spec: `docs/dev/specs/Specification.md`.
+Released: 1.0.x and 1.1.x, desktop only, checked on macOS and Windows 11 (see `.agents/facts/release.md`). Listed in the community directory since 2026-12-18 (PLU-30). Built as the spec describes: presets, saved and random colours, the colour selector, the looks Halo, Ribbon, Frame (the default) and Full plumage, and a custom mix. Spec: `docs/dev/specs/Specification.md`.
 
 Built for 1.1.0 (PLU-32): random colours avoid the colours of other vaults on the same computer, and saved colours are shared between them. Also for 1.1.0 (PLU-42): an option to put the vault's name first in window titles, an extra that stays off the listing's slides.
 
-Checked on Windows 11 (PLU-48): works with every frame style. The Obsidian frame style's title row stayed grey until PLU-50 fixed it; that fix is not yet checked on macOS. Next: listing in the community directory (PLU-30), and checking Linux. Phones and tablets come later, after a check on a real device.
+Checked on Windows 11 (PLU-48): works with every frame style. The Obsidian frame style's title row stayed grey until PLU-50 fixed it; on macOS that fix was checked only with the default Hidden frame style, which it leaves unchanged, not with the Obsidian frame style. Next: checking Linux. Phones and tablets come later, after a check on a real device.
